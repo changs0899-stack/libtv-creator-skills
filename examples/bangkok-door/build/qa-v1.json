@@ -1,0 +1,50 @@
+{
+  "version": "v1",
+  "file": "bangkok-door-v1.mp4",
+  "bytes": 1328241,
+  "sha256": "dce876018d5e0e25e282da1fec7cee768e60e115034bd7d8a94f8dfe77882ef8",
+  "duration": "Duration: 00:00:30.00, start: 0.000000, bitrate: 354 kb/s",
+  "video": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920, 154 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+  "audio": "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 190 kb/s (default)",
+  "decode_errors": "",
+  "voice": [
+    {
+      "shot": 1,
+      "seconds": 3.91,
+      "file": "shot-01.wav"
+    },
+    {
+      "shot": 2,
+      "seconds": 4.72,
+      "file": "shot-02.wav"
+    },
+    {
+      "shot": 3,
+      "seconds": 4.72,
+      "file": "shot-03.wav"
+    },
+    {
+      "shot": 4,
+      "seconds": 4.72,
+      "file": "shot-04.wav"
+    },
+    {
+      "shot": 5,
+      "seconds": 4.72,
+      "file": "shot-05.wav"
+    },
+    {
+      "shot": 6,
+      "seconds": 4.72,
+      "file": "shot-06.wav"
+    }
+  ],
+  "checks": {
+    "six_shots": true,
+    "thai_srt": true,
+    "duration_30s": true,
+    "vertical_1080x1920": true,
+    "aac_audio": true,
+    "decode_clean": true
+  }
+}
