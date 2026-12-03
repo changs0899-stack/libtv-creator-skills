@@ -1,0 +1,21 @@
+{
+  "version": "v2",
+  "bytes": 8852675,
+  "duration": "Duration: 00:00:30.00, start: 0.000000, bitrate: 2360 kb/s",
+  "video": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920 [SAR 1:1 DAR 9:16], 2176 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+  "audio": "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 175 kb/s (default)",
+  "decode_errors": "",
+  "narrated_shots": [
+    1,
+    3,
+    5,
+    6
+  ],
+  "checks": {
+    "duration_30s": true,
+    "vertical_1080x1920": true,
+    "aac": true,
+    "decode_clean": true,
+    "six_ai_frames": true
+  }
+}
