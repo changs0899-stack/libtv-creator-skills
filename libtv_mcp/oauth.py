@@ -127,8 +127,8 @@ def login(port: int = 8765, open_browser: bool = True, scopes: list[str] | None 
 
     server = HTTPServer(("127.0.0.1", port), CallbackHandler)
     server.callback_params = {}  # type: ignore[attr-defined]
-    print("打开以下链接完成 LibTV 授权：")
-    print(auth_url)
+    print("打开以下链接完成 LibTV 授权：", flush=True)
+    print(auth_url, flush=True)
     if open_browser:
         threading.Timer(0.4, lambda: webbrowser.open(auth_url)).start()
     print(f"等待回调 {redirect_uri} ...")
