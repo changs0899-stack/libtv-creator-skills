@@ -1,0 +1,14 @@
+{
+  "file": "D:\\AI工具\\DeepSeek文档\\libtv-breakdown\\github\\libtv-creator-skills\\examples\\bangkok-door\\v3\\merged-master.wav",
+  "seconds": 30.0,
+  "parts": [
+    "part-A.wav",
+    "part-B.wav",
+    "part-C.wav"
+  ],
+  "format": {
+    "channels": 1,
+    "sampleWidth": 2,
+    "sampleRate": 44100
+  }
+}
