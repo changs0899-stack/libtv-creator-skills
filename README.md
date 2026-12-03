@@ -95,8 +95,13 @@ python -m studio.adapters.voice_studio profiles
 python -m studio.adapters.voice_studio speak --text "..." --voice PROFILE_ID --language th --out out.wav
 
 # 中文歌转泰语：先准备泰语演唱 guide，再运行 Seed-VC
+# 新 checkout 先应用 BigVGAN / WAV 保存兼容补丁（幂等）
+python scripts/patch_seedvc.py --root PATH_TO_SEED_VC
+# 轻量依赖清单见 studio/seedvc-requirements.txt；运行时复用 CUDA torch
 python -m studio.adapters.seed_vc --source guide-th.wav --out svc-out --seed-vc PATH_TO_SEED_VC --run
 ```
+
+本机已验证：JJLin 300 步 checkpoint + candidate-1，44.1kHz 输出，10 步冒烟推理 RTF 约 0.66–0.74。正式歌曲建议 30 步并逐首试听。
 
 示例包含《门在身后》的泰语字幕、旁白时间轴、平台元数据和《ประตูข้างหลัง》泰语译配歌词。JJlun 权重、参考音频和生成音频保留在本地/私有声库，不进入代码仓库。
 
