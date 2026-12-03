@@ -1,0 +1,38 @@
+[
+  {
+    "index": 1,
+    "start": 0.0,
+    "end": 3.5,
+    "text": "ตอน 00:17 น. ฉันเดินเข้าไปในซอยที่ไม่มีชื่อ",
+    "language": "th",
+    "voice": "JJLin-Alpha",
+    "targetDurationSec": 3.5
+  },
+  {
+    "index": 2,
+    "start": 3.5,
+    "end": 7.0,
+    "text": "ใต้เท้า มีบางอย่างกำลังเรืองแสง",
+    "language": "th",
+    "voice": "JJLin-Alpha",
+    "targetDurationSec": 3.5
+  },
+  {
+    "index": 3,
+    "start": 7.0,
+    "end": 10.5,
+    "text": "กุญแจดอกหนึ่ง ราวกับรอฉันมานาน",
+    "language": "th",
+    "voice": "JJLin-Alpha",
+    "targetDurationSec": 3.5
+  },
+  {
+    "index": 4,
+    "start": 10.5,
+    "end": 15.0,
+    "text": "แต่ข้างหลังฉัน มีประตูบานนี้ตั้งแต่เมื่อไหร่?",
+    "language": "th",
+    "voice": "JJLin-Alpha",
+    "targetDurationSec": 4.5
+  }
+]
