@@ -23,7 +23,7 @@ description: 把 OpenMontage Drama Studio、AI Video Production Editor、ChatCut
 2. 选择主干：中文短剧/Skill 市场优先 OpenMontage；本地专业电影感流程优先 AI Video Production Editor。
 3. 所有交换数据先落到 `studio/project.schema.json`：角色、场景、道具、镜头、资产、任务、时间线、导出配方。
 4. 上游应用保持独立目录与许可证；通过 MCP、REST、CLI、文件导入导出连接，不做无边界的大合并。
-5. 先打通一个 4 镜项目的往返：剧本/分镜进入 → 生成 1 张图和 1 段视频 → 时间线 → 一种导出配方。
+5. 先打通一个 4 镜项目的往返：用 `studio.cli export-ai-editor` 生成 version 2 项目目录，再通过 AI Editor 本地 REST 调用 `project_open`、`project_get_overview`、`project_open_phase`。运行时连接信息在 `~/.ai-video-production-editor/studio-connect.json`，`GET /api/health` 可检查服务，`POST /api/tools/<name>` 调用工具。随后再生成 1 张图和 1 段视频 → 时间线 → 一种导出配方。
 6. 再接入 Provider：文本、图像、视频、TTS、音乐分别定义接口；每个任务记录模型、参数、成本、任务 ID 和产物。
 7. 每个镜头做连续性检查：角色脸/服装、场景结构、道具、视线与轴线；不通过则进入重拍队列。
 8. 最后接剪辑导出：本地 FFmpeg、剪映草稿、Premiere XML 或 ChatCut；导出前核对时长、字幕、音轨和分辨率。
