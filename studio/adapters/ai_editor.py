@@ -1,0 +1,105 @@
+"""Export unified project JSON into an AI Video Production Editor folder.
+
+The upstream format is version 2 with storyBible + projectHub.shotPrompts.
+Media paths are left empty until generated assets are attached; this exporter
+only carries script, references as text, shots and prompts.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def export_project(unified_path: str | Path, out_dir: str | Path) -> dict:
+    src = Path(unified_path)
+    project = json.loads(src.read_text(encoding="utf-8"))
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    characters = project.get("characters") or []
+    locations = project.get("locations") or []
+    props = project.get("props") or []
+    char_by_id = {c.get("id"): c for c in characters}
+    loc_by_id = {loc.get("id"): loc for loc in locations}
+
+    shots = sorted(project.get("shots") or [], key=lambda s: s.get("index", 0))
+    shot_records = []
+    script_lines = []
+
+    for shot in shots:
+        refs = shot.get("referenceIds") or []
+        char_names = [char_by_id[r].get("name", r) for r in refs if r in char_by_id]
+        environment = next((loc_by_id[r].get("name") for r in refs if r in loc_by_id), None)
+        dialogue = shot.get("dialogue") or []
+        if isinstance(dialogue, list):
+            voices = []
+            for d in dialogue:
+                if isinstance(d, dict):
+                    text = d.get("text") or d.get("line") or ""
+                    who = d.get("character") or d.get("speaker") or ""
+                    voices.append(f"{who}：{text}" if who else text)
+                else:
+                    voices.append(str(d))
+            voiceover = "\n".join(v for v in voices if v)
+        else:
+            voiceover = str(dialogue)
+
+        visual = shot.get("visual") or shot.get("imagePrompt") or ""
+        prompt = shot.get("imagePrompt") or visual
+        motion = shot.get("videoPrompt") or ""
+        shot_records.append({
+            "shot": int(shot.get("index") or len(shot_records) + 1),
+            "prompt": prompt,
+            "description": visual,
+            "characters": char_names,
+            "environment": environment,
+            "motionPrompt": motion,
+            "voiceoverText": voiceover,
+        })
+        script_lines.append(
+            f"镜头 {shot.get('index')}｜{shot.get('durationSec', 5)}s｜"
+            f"{shot.get('shotSize', '')}｜{shot.get('cameraMove', '')}\n"
+            f"{visual}\n" + (f"台词/旁白：{voiceover}\n" if voiceover else "")
+        )
+
+    script = (project.get("script") or {}).get("sourceText") or "\n\n".join(script_lines)
+    plot_beats = "\n".join(f"{s.get('index')}. {s.get('visual', '')}" for s in shots)
+    guidelines = (
+        f"画幅：{project.get('aspectRatio', '9:16')}；风格：{project.get('style', 'cinematic')}。"
+        "保持角色脸型、发型、服装、道具与场景方向一致；每个镜头只执行一个主要动作。"
+    )
+
+    project_file = {
+        "version": 2,
+        "name": project.get("title", "Untitled"),
+        "savedAt": datetime.now(timezone.utc).isoformat(),
+        "storyBible": {
+            "title": project.get("title", "Untitled"),
+            "logline": project.get("logline", ""),
+            "characters": [
+                {"name": c.get("name", ""), "description": c.get("description", "")}
+                for c in characters
+            ],
+            "plotBeats": plot_beats,
+            "script": script,
+            "productionGuidelines": guidelines,
+        },
+        "references": [],
+        "avatars": [],
+        "mediaItems": [],
+        "timelineClips": [],
+        "timelineTracks": [],
+        "waveformCache": {},
+        "projectHub": {"shotPrompts": shot_records},
+        "metadata": {
+            "exportedFrom": "unified-project-v1",
+            "locations": locations,
+            "props": props,
+        },
+    }
+    (out / "project.json").write_text(json.dumps(project_file, ensure_ascii=False, indent=2), encoding="utf-8")
+    scripts_dir = out / "scripts"
+    scripts_dir.mkdir(exist_ok=True)
+    (scripts_dir / "script.txt").write_text(script, encoding="utf-8")
+    return {"out": str(out), "shots": len(shot_records), "projectJson": str(out / "project.json")}
