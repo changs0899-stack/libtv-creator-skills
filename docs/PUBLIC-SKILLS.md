@@ -26,12 +26,13 @@
 
 ## 已写好的等价能力
 
-没有取得上面两个模板的内部正文，但本仓库已经提供可独立使用的实现：
+没有取得上面两个模板的内部正文，但本仓库已经提供可独立使用的同名等价技能：
 
-- 角色三视图/锁脸提示词：`skills/ai-video/references/prompt-library.md` 第 1 节。
-- 分镜提示词合成：同文件第 10 节。
-- 分镜表字段与检查清单：`skills/ai-video/references/storyboard-template.md`。
-- 完整视频 SOP：`skills/ai-video/SKILL.md`。
+- `skills/character-design-sheet/SKILL.md`：角色三视图、锁脸与一致性检查。
+- `skills/storyboard-prompt-builder/SKILL.md`：剧本/分镜表合成图片与视频提示词。
+- 完整视频 SOP 与更多模板：`skills/ai-video/SKILL.md` 及其 `references/`。
+
+这些实现依据公开名称、界面字段与实际创作流程重新编写，后续可用账号内实测结果继续校准。
 
 ## 获取账号内 Skills 的正确顺序
 
