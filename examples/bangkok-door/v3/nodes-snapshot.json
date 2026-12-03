@@ -1,0 +1,89 @@
+{
+  "project": {
+    "name": "ประตูข้างหลัง / Bangkok Door v3",
+    "path": "D:\\AI工具\\DeepSeek文档\\ai-film-studio\\projects\\bangkok-v3-ai-editor",
+    "savedToDisk": true,
+    "hasContent": true
+  },
+  "shotCount": 6,
+  "shots": [
+    {
+      "shot": 1,
+      "description": null,
+      "prompt": "Asset binding: Ming / 阿明 + Yaowarat Rain Alley + transparent umbrella. Cinematic wide shot from behind, slow push-in, rain and neon reflections, 9:16, teal shadows and amber accents, 35mm grain.",
+      "characters": [
+        "阿明 / Ming"
+      ],
+      "environment": "Yaowarat Rain Alley",
+      "products": null,
+      "motionPrompt": "Audio part-A 00:00-00:10. Ming walks slowly forward, umbrella sways, rain and ripples move naturally. Camera low and slow push-in. Lip-sync not required; voiceover Thai line at 00:00.25.",
+      "voiceoverText": "คืนฝนตกที่เยาวราช ผมเข้าไปในซอยไร้ชื่อ"
+    },
+    {
+      "shot": 2,
+      "description": null,
+      "prompt": "Asset binding: Yaowarat Rain Alley + Brass Key reflection. Close-up of boots and puddle, warm golden glow under water, rain rings, macro detail, suspenseful negative space.",
+      "characters": [
+        "阿明 / Ming"
+      ],
+      "environment": "Yaowarat Rain Alley",
+      "products": null,
+      "motionPrompt": "Audio part-A. Footsteps stop, raindrops create ripples, golden light pulses subtly. Camera tilts down slowly. No lip-sync.",
+      "voiceoverText": null
+    },
+    {
+      "shot": 3,
+      "description": null,
+      "prompt": "Asset binding: Ming / 阿明 + Brass Key + Yaowarat Rain Alley. Hand and face close-up, warm key light against cold blue rim, restrained expression, shallow depth of field.",
+      "characters": [
+        "阿明 / Ming"
+      ],
+      "environment": "Yaowarat Rain Alley",
+      "products": null,
+      "motionPrompt": "Audio part-B 00:10-00:20. Fingers close around the key, eyes lift with restrained emotion. Slow push-in. Thai voiceover at 00:08.7; no singing lip-sync.",
+      "voiceoverText": "กุญแจดอกนี้…ยายเคยบอกว่ารอผมอยู่"
+    },
+    {
+      "shot": 4,
+      "description": null,
+      "prompt": "Asset binding: Grandma Dessert Shop + grandmother silhouette + coconut dessert bowls. Dreamlike memory through rain, warm tungsten glow, soft focus, tender nostalgia, no horror.",
+      "characters": [
+        "外婆 / Grandma"
+      ],
+      "environment": "Grandma Dessert Shop",
+      "products": null,
+      "motionPrompt": "Audio part-B. Grandmother moves gently behind the counter, steam rises from dessert bowls, rain runs down the window. Slow dissolve and subtle handheld breath. No lip-sync.",
+      "voiceoverText": null
+    },
+    {
+      "shot": 5,
+      "description": null,
+      "prompt": "Asset binding: Ming / 阿明 + Old Acoustic Guitar + Grandma Dessert Shop + Brass Key. Medium shot, Ming sits on a wooden stool at the warm doorway, rain behind him, fingers on guitar strings.",
+      "characters": [
+        "阿明 / Ming"
+      ],
+      "environment": "Grandma Dessert Shop",
+      "products": [
+        "Old Acoustic Guitar",
+        "Brass Key"
+      ],
+      "motionPrompt": "Audio part-C 00:20-00:30, chorus starts around 00:20. Ming tunes once, breathes, then strums four slow chords in 4/4. Right-hand finger placement and left-hand chord changes visible; expression restra",
+      "voiceoverText": "ประตูข้างหลัง แสงในฝ่ามือ"
+    },
+    {
+      "shot": 6,
+      "description": null,
+      "prompt": "Asset binding: Ming / 阿明 + Old Acoustic Guitar + Grandma Dessert Shop + grandmother. Two-shot from outside the rain looking into warm light, Ming playing and singing in the foreground, grandmother softly blurred inside.",
+      "characters": [
+        "阿明 / Ming",
+        "外婆 / Grandma"
+      ],
+      "environment": "Grandma Dessert Shop",
+      "products": [
+        "Old Acoustic Guitar"
+      ],
+      "motionPrompt": "Audio part-C. Ming performs Thai chorus lines at 00:24-00:30 with accurate lip-sync, natural breathing and emotional restraint; strumming continues in 4/4. Grandmother smiles faintly in the background",
+      "voiceoverText": "ลมคืนนี้ พาความทรงจำกลับมา / ทุกช่องแสง มีบ้านที่รอเราอยู่"
+    }
+  ]
+}
