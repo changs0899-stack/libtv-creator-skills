@@ -4,16 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "libtv-creator-skills"
-version = "0.1.0"
-description = "AI video and song creation skills plus an OAuth-ready LibTV Remote MCP client"
+version = "0.2.0"
+description = "Reusable AI video/song skills with an offline skill router and project scaffolder"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "LibTV Creator Skills contributors"}]
+authors = [{name = "Creator Skills contributors"}]
 dependencies = []
 
 [project.scripts]
 libtv-mcp = "libtv_mcp.cli:main"
+creator-agent = "agent.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["libtv_mcp*"]
+include = ["agent*", "libtv_mcp*"]
