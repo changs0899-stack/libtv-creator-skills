@@ -105,6 +105,16 @@ python -m studio.adapters.seed_vc --source guide-th.wav --out svc-out --seed-vc 
 
 示例包含《门在身后》的泰语字幕、旁白时间轴、平台元数据和《ประตูข้างหลัง》泰语译配歌词。JJlun 权重、参考音频和生成音频保留在本地/私有声库，不进入代码仓库。
 
+### 曼谷完整样片流水线
+
+`examples/bangkok-door/` 提供 30 秒泰语样片的方案、6 镜数据和版本记录。一键重建概念分镜、泰语 TTS、配乐、字幕和 MP4：
+
+```bash
+python -m localization.produce_bangkok_sample
+```
+
+输出在 `examples/bangkok-door/build/`：MP4、GIF、SRT、配音和 QA JSON。媒体文件保留本地，代码、脚本、字幕与 QA 记录同步到仓库。
+
 ## 可选：LibTV MCP
 
 有 LibTV 账号时，`libtv_mcp/` 提供 OAuth PKCE 登录、`tools/list`、`tools/call` 和工具 Schema 导出。没有账号时，视频/歌曲技能与 Agent 仍可独立使用。
