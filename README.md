@@ -115,6 +115,15 @@ python -m localization.produce_bangkok_sample
 
 输出在 `examples/bangkok-door/build/`：MP4、GIF、SRT、配音和 QA JSON。媒体文件保留本地，代码、脚本、字幕与 QA 记录同步到仓库。
 
+### v3 选角、资产与视频节点
+
+`examples/bangkok-door/v3/` 包含阿明选角卡、三模型测试脚本、三视图/人物场景合图提示词、四组生产提示词、6 个节点快照和 A/B/C 音频时间线。配置 FAL key 后运行：
+
+```bash
+python examples/bangkok-door/v3/run_model_matrix.py
+python examples/bangkok-door/v3/merge_audio_parts.py
+```
+
 ## 可选：LibTV MCP
 
 有 LibTV 账号时，`libtv_mcp/` 提供 OAuth PKCE 登录、`tools/list`、`tools/call` 和工具 Schema 导出。没有账号时，视频/歌曲技能与 Agent 仍可独立使用。
