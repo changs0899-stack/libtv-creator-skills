@@ -1,0 +1,23 @@
+[
+  {
+    "model": "nano-banana-2.1",
+    "endpoint": "google/nano-banana-2.1",
+    "seconds": 0.9,
+    "status": "error",
+    "error": "RuntimeError('FAL HTTP 403: {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}')"
+  },
+  {
+    "model": "seedream-5.0-pro",
+    "endpoint": "bytedance/seedream/v5/pro/text-to-image",
+    "seconds": 0.6,
+    "status": "error",
+    "error": "RuntimeError('FAL HTTP 403: {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}')"
+  },
+  {
+    "model": "gpt-image-2.5-flare",
+    "endpoint": "openai/gpt-image-2.5/flare/text-to-image",
+    "seconds": 0.6,
+    "status": "error",
+    "error": "RuntimeError('FAL HTTP 403: {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}')"
+  }
+]
