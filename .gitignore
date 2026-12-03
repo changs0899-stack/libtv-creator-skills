@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+.env
+.env.*
+token.json
+*secret*
+*credential*
+
+# Generated media stays out of the code repository.
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.gif
+*.png
+*.jpg
+*.jpeg
