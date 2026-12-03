@@ -8,6 +8,7 @@ from .skills import Skill, discover_skills
 # Stronger keywords first. The router is offline and deterministic; an LLM
 # planner can later replace/augment this without changing the Skill format.
 RULES: list[tuple[str, list[str]]] = [
+    ("studio-orchestrator", ["工作台", "一体化", "openmontage", "chatcut", "jjyb", "影视制作", "合并项目", "剪辑导出"]),
     ("libtv-ai-song", ["歌曲", "歌词", "写歌", "音乐", "配乐", "bgm", "suno", "主题曲", "片尾曲", "ost"]),
     ("character-design-sheet", ["三视图", "锁脸", "角色设定", "人物设定", "角色一致性", "角色参考", "character"]),
     ("storyboard-prompt-builder", ["分镜", "镜头", "storyboard", "图生视频提示词", "视频提示词", "运镜", "景别"]),
@@ -17,7 +18,7 @@ RULES: list[tuple[str, list[str]]] = [
 ]
 
 ORDER = [
-    "skill-creator", "libtv-ai-video", "storyboard-prompt-builder",
+    "studio-orchestrator", "skill-creator", "libtv-ai-video", "storyboard-prompt-builder",
     "character-design-sheet", "libtv-ai-song", "libtv-recon",
 ]
 
