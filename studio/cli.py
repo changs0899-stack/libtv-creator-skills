@@ -66,6 +66,13 @@ def cmd_init(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export_ai_editor(args: argparse.Namespace) -> int:
+    from .adapters.ai_editor import export_project
+    result = export_project(args.project, args.out)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="film-studio", description="Unified AI film studio contract and selector")
     sub = p.add_subparsers(dest="command", required=True)
@@ -89,6 +96,11 @@ def main() -> None:
     sp.add_argument("--logline", default="")
     sp.add_argument("--out", default=".")
     sp.set_defaults(func=cmd_init)
+
+    sp = sub.add_parser("export-ai-editor", help="export unified project JSON to AI Video Production Editor format")
+    sp.add_argument("project")
+    sp.add_argument("--out", required=True)
+    sp.set_defaults(func=cmd_export_ai_editor)
 
     args = p.parse_args()
     raise SystemExit(args.func(args))
