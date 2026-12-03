@@ -1,0 +1,34 @@
+# Install into an isolated --target directory with --no-deps.
+# Reuse an existing CUDA torch/torchaudio environment (for example VoiceStudio's
+# Python 3.11 + torch cu128); do not install torch==2.4/cu126 on RTX 50-series.
+librosa==0.10.2
+munch==4.0.0
+hydra-core==1.3.2
+lazy_loader
+numba
+llvmlite
+audioread
+soxr
+decorator
+pooch
+msgpack
+descript-audio-codec==1.0.0
+descript-audiotools==0.7.2
+argbind
+julius
+flatten-dict
+ffmpy
+importlib_resources
+tensorboard
+absl-py
+markdown
+werkzeug
+randomname
+markdown2
+pyloudnorm
+pystoi
+torch-stoi
+rich
+matplotlib
+ipython
+docstring-parser
