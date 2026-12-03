@@ -1,0 +1,55 @@
+{
+  "components": [
+    {
+      "id": "openmontage-drama",
+      "repo": "charliewwdev/OpenMontage",
+      "role": "libtv_like_product_shell",
+      "license": "AGPL-3.0",
+      "stack": ["React", "FastAPI", "PostgreSQL", "Redis", "MinIO"],
+      "strengths": ["七阶段短剧流程", "角色/场景/道具", "Skill 市场", "无限画布", "资产与任务队列", "TTS 与时间线"],
+      "integration": "standalone_web_app_plus_shared_project_json",
+      "requirements": ["Docker recommended", "model keys or ComfyUI"]
+    },
+    {
+      "id": "ai-video-production-editor",
+      "repo": "LudwigKienle/ai-video-production-editor",
+      "role": "professional_production_engine",
+      "license": "GPL-3.0-or-later",
+      "stack": ["Electron", "React", "TypeScript", "Node"],
+      "strengths": ["剧本/导演/选角", "分镜与连续性检查", "重拍队列", "3D previs", "剪辑/调色/音频", "ComfyUI 与本地模型", "MCP/REST"],
+      "integration": "desktop_app_mcp_rest_or_process_adapter",
+      "requirements": ["Node ^20.19 or >=22.12", "provider keys or local ComfyUI"]
+    },
+    {
+      "id": "chatcut",
+      "repo": "ChatCut-Inc/agent-plugin",
+      "role": "editing_and_premiere_export",
+      "license": "Apache-2.0",
+      "stack": ["Agent skills", "MCP", "ChatCut Desktop"],
+      "strengths": ["字幕与口播剪辑", "B-roll 与动态图形", "Premiere/DaVinci 时间线", "Agent 驱动"],
+      "integration": "mcp_or_agent_skill",
+      "requirements": ["ChatCut account", "ChatCut Desktop for some exports"]
+    },
+    {
+      "id": "jjyb-autocut",
+      "repo": "jianjieyiban/JJYB_AI_VideoAutoCut",
+      "role": "commentary_remix_and_jianying_export",
+      "license": "JJYB personal-use source-available; commercial use requires written authorization",
+      "stack": ["Flask", "PyWebView", "SQLite", "FFmpeg"],
+      "strengths": ["原创解说", "智能混剪与卡点", "多引擎 TTS", "音画同步", "剪映草稿", "本地项目数据"],
+      "integration": "separate_local_process_or_api_adapter",
+      "requirements": ["Windows", "Python", "FFmpeg"],
+      "commercial": false
+    },
+    {
+      "id": "openmontage-agent",
+      "repo": "OpenMontageInc/OpenMontage",
+      "role": "agent_pipeline_reference",
+      "license": "AGPL-3.0",
+      "stack": ["Python", "tools", "pipelines", "production knowledge"],
+      "strengths": ["多生产 pipeline", "工具注册", "质量门", "预算控制", "provider 选择", "审计记录"],
+      "integration": "reference_for_orchestrator_or_separate_pipeline_runner",
+      "requirements": ["Python", "optional provider keys"]
+    }
+  ]
+}
