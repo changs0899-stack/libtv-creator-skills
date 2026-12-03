@@ -10,7 +10,10 @@
 - 通用 `call` 命令，可调用导出的任意工具。
 - `skills/ai-video`：剧本 → 资产 → 分镜 → 分镜图 → 视频 → 声音 → 剪辑完整技能。
 - `skills/ai-song`：作词、曲风提示词、Suno/LibTV 生成、短片裁切与混音技能。
+- `skills/libtv-recon`：公开面取证、MCP 工具导出、功能矩阵与 GitHub 同步技能。
 - `examples/door-behind`：15 秒悬疑短片《门在身后》的剧本、分镜 CSV/SRT、逐镜提示词和歌词。
+- `docs/FEATURE-MATRIX.md`：已识别功能与验证状态；`docs/PUBLIC-SKILLS.md`：公开 Skill 线索；
+  `docs/RECON-ROADMAP.md`：逐步还原路线图。
 
 > 这是个人创作工具包，不是 LibTV 官方项目，也不是“全部功能的免费复刻”。
 > MCP 授权与生成额度属于你的 LibTV 账号；视频、图片、音乐等任务按账号当前规则消耗积分/会员。
