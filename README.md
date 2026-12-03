@@ -12,6 +12,7 @@
 | `storyboard-prompt-builder` | 剧本/分镜表 → 分镜图提示词 + 视频运动提示词 |
 | `skill-creator` | 创建、自测、改写和同步自己的 SKILL |
 | `libtv-recon` | 从公开页面或授权 MCP 中提炼可复用技能 |
+| `studio-orchestrator` | 统一 OpenMontage、AI Video Production Editor、ChatCut、JJYB 的项目与导出流程 |
 
 每个技能都在 `skills/<name>/SKILL.md`，可直接放入 DSH / 通用 Agent 的技能目录。
 
@@ -48,6 +49,23 @@ creator-agent new video demo --idea "产品广告"
 ## 示例
 
 `examples/door-behind/` 包含《门在身后》的剧本、分镜 CSV/SRT、逐镜提示词和歌词，可直接复制到新项目。
+
+## 一体化影视工作台
+
+`studio/` 提供统一项目 JSON Schema 与组件选择器，把多个上游项目连接起来：
+
+```bash
+# 查看候选组件与许可证
+python -m studio.cli components
+
+# 生成 LibTV 式组合方案：OpenMontage 产品外壳 + AI Editor 制作引擎
+python -m studio.cli plan --goal libtv-like --out studio-plan.json
+
+# 初始化一个统一项目（4 个镜头）
+python -m studio.cli init-project "我的短片" --format short_drama --aspect 9:16 --out projects/demo
+```
+
+上游应用保持独立目录和原有许可证；通过 MCP、REST、CLI 或 JSON/文件适配连接。详见 `skills/studio-orchestrator/SKILL.md`。
 
 ## 可选：LibTV MCP
 
