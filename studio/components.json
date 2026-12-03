@@ -50,6 +50,26 @@
       "strengths": ["多生产 pipeline", "工具注册", "质量门", "预算控制", "provider 选择", "审计记录"],
       "integration": "reference_for_orchestrator_or_separate_pipeline_runner",
       "requirements": ["Python", "optional provider keys"]
+    },
+    {
+      "id": "voicestudio",
+      "repo": "debpalash/VoiceStudio",
+      "role": "local_thai_tts_and_voice_cloning",
+      "license": "see upstream",
+      "stack": ["Python", "OmniVoice", "CUDA"],
+      "strengths": ["600+ languages", "voice profiles", "local WAV generation", "OpenAI-compatible speech API"],
+      "integration": "studio.adapters.voice_studio via http://localhost:3900",
+      "requirements": ["VoiceStudio running", "CUDA recommended"]
+    },
+    {
+      "id": "jjlin-seedvc",
+      "repo": "changs0899-stack/jj-lin-voice-library",
+      "role": "singing_voice_conversion",
+      "license": "private voice library; model use stays local",
+      "stack": ["Seed-VC", "44.1kHz SVC", "PyTorch CUDA"],
+      "strengths": ["300-step checkpoint", "candidate reference audio", "Chinese/English/Thai source language follows the guide"],
+      "integration": "studio.adapters.seed_vc; weights loaded from local private library",
+      "requirements": ["clean singing guide vocal", "Seed-VC checkout", "RMVPE/CAMPPlus runtime models"]
     }
   ]
 }
