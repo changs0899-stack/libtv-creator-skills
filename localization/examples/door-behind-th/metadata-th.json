@@ -1,0 +1,34 @@
+{
+  "title_zh": "门在身后",
+  "title_th": "ประตูที่อยู่ข้างหลังฉัน",
+  "logline_th": "หญิงสาวคนหนึ่งเก็บกุญแจเรืองแสงในซอยยามค่ำคืน และพบว่าข้างหลังเธอมีประตูที่ไม่เคยเห็นมาก่อน",
+  "caption_th": "เมื่อกุญแจดอกหนึ่งพาเธอไปสู่ประตูที่ไม่มีอยู่ในความทรงจำ #หนังสั้น #AIvideo #ระทึกขวัญ",
+  "hashtags": [
+    "#หนังสั้น",
+    "#AIvideo",
+    "#AIภาพยนตร์",
+    "#ระทึกขวัญ",
+    "#เรื่องเล่า",
+    "#fyp"
+  ],
+  "bangkok_variant": {
+    "location": "ซอยแห่งหนึ่งในเยาวราช กรุงเทพฯ",
+    "note": "Use Yaowarat/Charoen Krung neon and rainy-night alley texture as optional establishing shots; keep the story universal.",
+    "hashtags": [
+      "#กรุงเทพฯ",
+      "#เยาวราช",
+      "#Bangkok",
+      "#Thailand"
+    ]
+  },
+  "platform_notes": {
+    "aspect": "9:16",
+    "hook": "First 3 seconds: rain, alley and the first subtitle line; reveal the glowing key before 7s.",
+    "subtitle": "Two lines max, safe area above TikTok/Reels UI; verify Thai tone marks on device.",
+    "languages": [
+      "th",
+      "zh-CN",
+      "en"
+    ]
+  }
+}
