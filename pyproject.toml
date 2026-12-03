@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "libtv-creator-skills"
-version = "0.3.0"
+version = "0.4.0"
 description = "Reusable AI video/song skills with an offline skill router and project scaffolder"
 readme = "README.md"
 requires-python = ">=3.10"
