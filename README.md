@@ -67,6 +67,23 @@ python -m studio.cli init-project "我的短片" --format short_drama --aspect 9
 
 上游应用保持独立目录和原有许可证；通过 MCP、REST、CLI 或 JSON/文件适配连接。详见 `skills/studio-orchestrator/SKILL.md`。
 
+### AI Editor 本地往返
+
+AI Video Production Editor 桌面版运行后，可将统一项目导出为它的 version 2 项目目录：
+
+```bash
+python -m studio.cli export-ai-editor path/to/project.json --out path/to/ai-editor-project
+```
+
+然后通过本地 REST 打开并检查（token 自动从 `~/.ai-video-production-editor/studio-connect.json` 读取，不打印）：
+
+```bash
+python -m studio.adapters.ai_editor_client health
+python -m studio.adapters.ai_editor_client call project_open --args '{"folderPath":"path/to/ai-editor-project"}'
+python -m studio.adapters.ai_editor_client call project_get_overview
+python -m studio.adapters.ai_editor_client call project_open_phase --args '{"phase":"storyboard"}'
+```
+
 ## 可选：LibTV MCP
 
 有 LibTV 账号时，`libtv_mcp/` 提供 OAuth PKCE 登录、`tools/list`、`tools/call` 和工具 Schema 导出。没有账号时，视频/歌曲技能与 Agent 仍可独立使用。
