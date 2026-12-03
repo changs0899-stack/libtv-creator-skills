@@ -1,0 +1,32 @@
+[
+  [
+    1,
+    "ok (576, 1024)",
+    65071
+  ],
+  [
+    2,
+    "FAILED <HTTPError 402: 'Payment Required'>",
+    0
+  ],
+  [
+    3,
+    "FAILED <HTTPError 402: 'Payment Required'>",
+    0
+  ],
+  [
+    4,
+    "ok (576, 1024)",
+    64593
+  ],
+  [
+    5,
+    "FAILED <HTTPError 402: 'Payment Required'>",
+    0
+  ],
+  [
+    6,
+    "FAILED <HTTPError 402: 'Payment Required'>",
+    0
+  ]
+]
