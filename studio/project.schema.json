@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/film-project.schema.json",
+  "title": "Unified AI Film Project",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "format", "aspectRatio", "shots"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "format": {"enum": ["short_drama", "feature", "commercial", "music_video", "documentary", "social"]},
+    "aspectRatio": {"type": "string", "examples": ["9:16", "16:9", "1:1"]},
+    "targetDurationSec": {"type": "number", "minimum": 1},
+    "language": {"type": "string", "default": "zh-CN"},
+    "style": {"type": "string"},
+    "logline": {"type": "string"},
+    "script": {
+      "type": "object",
+      "properties": {
+        "sourceText": {"type": "string"},
+        "scenes": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "characters": {"$ref": "#/$defs/referenceList"},
+    "locations": {"$ref": "#/$defs/referenceList"},
+    "props": {"$ref": "#/$defs/referenceList"},
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "index"],
+        "properties": {
+          "id": {"type": "string"},
+          "index": {"type": "integer", "minimum": 1},
+          "sceneId": {"type": "string"},
+          "durationSec": {"type": "number", "minimum": 0.5},
+          "shotSize": {"type": "string"},
+          "cameraMove": {"type": "string"},
+          "visual": {"type": "string"},
+          "lighting": {"type": "string"},
+          "dialogue": {"type": "array", "items": {"type": "object"}},
+          "sfx": {"type": "string"},
+          "referenceIds": {"type": "array", "items": {"type": "string"}},
+          "imagePrompt": {"type": "string"},
+          "videoPrompt": {"type": "string"},
+          "status": {"enum": ["draft", "prompted", "image_ready", "video_ready", "approved", "needs_refilm"]},
+          "assetIds": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"enum": ["image", "video", "audio", "music", "subtitle", "timeline", "project", "other"]},
+          "path": {"type": "string"},
+          "url": {"type": "string"},
+          "provider": {"type": "string"},
+          "model": {"type": "string"},
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "generationJobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"enum": ["text", "image", "video", "tts", "music", "edit", "export"]},
+          "provider": {"type": "string"},
+          "model": {"type": "string"},
+          "status": {"type": "string"},
+          "cost": {"type": "number"},
+          "taskId": {"type": "string"},
+          "resultAssetIds": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "tracks": {"type": "array", "items": {"type": "object"}},
+        "fps": {"type": "number"}
+      }
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "resolution": {"type": "string"},
+        "fps": {"type": "number"},
+        "recipe": {"enum": ["local_ffmpeg", "jianying_draft", "premiere_xml", "chatcut", "davinci", "custom"]},
+        "destination": {"type": "string"}
+      }
+    },
+    "skillsUsed": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"}
+  },
+  "$defs": {
+    "referenceList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "lockedTraits": {"type": "object"},
+          "referenceAssetIds": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}
