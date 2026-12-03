@@ -1,0 +1,7 @@
+{
+  "model": "nano-banana-2.1",
+  "endpoint": "google/nano-banana-2.1",
+  "seconds": 0.9,
+  "status": "error",
+  "error": "RuntimeError('FAL HTTP 403: {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}')"
+}
