@@ -1,0 +1,40 @@
+{
+  "project": "ประตูข้างหลัง / Bangkok Door v3",
+  "format": {"aspect": "9:16", "resolution": "1080x1920", "fps": 30, "durationSec": 30},
+  "audio": {
+    "parts": [
+      {"id": "A", "start": 0, "end": 8.5, "file": "part-A.wav"},
+      {"id": "B", "start": 8.5, "end": 18.5, "file": "part-B.wav"},
+      {"id": "C", "start": 18.5, "end": 30, "file": "part-C.wav"}
+    ],
+    "mergedMaster": "merged-master.wav",
+    "mergedSeconds": 30.0,
+    "sampleRate": 44100,
+    "channels": 1
+  },
+  "blocks": [
+    {"id": "A", "shots": [1, 2], "purpose": "雨夜入巷、积水金光", "status": "audio ready; video pending"},
+    {"id": "B", "shots": [3, 4], "purpose": "钥匙特写、外婆回忆", "status": "audio ready; video pending"},
+    {"id": "C", "shots": [5, 6], "purpose": "吉他演奏、泰语副歌、门口收尾", "status": "audio ready; video pending"}
+  ],
+  "assets": {
+    "ming": "ref-agent-1796306870334-a93d04",
+    "grandma": "ref-agent-1796307753482-a96493",
+    "yaowarat": "ref-agent-1796307753509-360d7c",
+    "dessertShop": "ref-agent-1796307753551-68b60a",
+    "brassKey": "ref-agent-1796307753583-8adf56",
+    "guitar": "ref-agent-1796307753618-4b2f19"
+  },
+  "production": {
+    "castingModels": ["nano-banana-21-fal", "seedream-v5-pro-fal", "gpt-image-2-fal-t2i"],
+    "castingStatus": "blocked: FAL API key missing in AI Editor Settings",
+    "faceLocked": false,
+    "turnaroundReady": false,
+    "characterSceneBoardReady": false,
+    "videoNodesCreated": 6,
+    "performancePromptsReady": true,
+    "timelinePromptsReady": true,
+    "visualStylePromptsReady": true,
+    "nextStep": "Configure FAL key, run run_model_matrix.py, select face, generate turnaround and character-scene board, then render A/B/C."
+  }
+}
