@@ -84,6 +84,22 @@ python -m studio.adapters.ai_editor_client call project_get_overview
 python -m studio.adapters.ai_editor_client call project_open_phase --args '{"phase":"storyboard"}'
 ```
 
+## 泰国短视频与歌曲本地化
+
+```bash
+# 中泰字幕、配音 cue、平台标题/标签
+python -m localization.thai --out localization/examples/door-behind-th
+
+# 本地泰语 TTS / 声音档案（VoiceStudio :3900）
+python -m studio.adapters.voice_studio profiles
+python -m studio.adapters.voice_studio speak --text "..." --voice PROFILE_ID --language th --out out.wav
+
+# 中文歌转泰语：先准备泰语演唱 guide，再运行 Seed-VC
+python -m studio.adapters.seed_vc --source guide-th.wav --out svc-out --seed-vc PATH_TO_SEED_VC --run
+```
+
+示例包含《门在身后》的泰语字幕、旁白时间轴、平台元数据和《ประตูข้างหลัง》泰语译配歌词。JJlun 权重、参考音频和生成音频保留在本地/私有声库，不进入代码仓库。
+
 ## 可选：LibTV MCP
 
 有 LibTV 账号时，`libtv_mcp/` 提供 OAuth PKCE 登录、`tools/list`、`tools/call` 和工具 Schema 导出。没有账号时，视频/歌曲技能与 Agent 仍可独立使用。
