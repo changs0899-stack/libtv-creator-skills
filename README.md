@@ -143,6 +143,22 @@ python scripts/sync_github.py --owner YOUR_GITHUB_USER --repo libtv-creator-skil
 
 同步只上传代码、技能和文本示例，自动排除 token、媒体文件、缓存与密钥。
 
+## 持续迭代与版本快照
+
+日常修改技能、提示词、代码、字幕和 QA 后：
+
+```bash
+python scripts/sync_github.py --owner changs0899-stack --repo libtv-creator-skills
+```
+
+里程碑版本把 MP4、WAV、关键帧和素材署名打成 ZIP，上传到私有仓库的 Pre-release：
+
+```bash
+python scripts/publish_snapshot.py --tag studio-snapshot-YYYYMMDD
+```
+
+快照包包含 `MANIFEST.json`（文件 SHA-256），并排除 API key、JJLin 参考音频/权重及无关私有文件。版本变更记录写在 `examples/bangkok-door/VERSIONS.md`。
+
 ## License
 
 MIT
