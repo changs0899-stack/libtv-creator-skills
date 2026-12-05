@@ -1,0 +1,14 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "8787:8787"
+    volumes:
+      - studio-data:/data
+    environment:
+      - STUDIO_DB=/data/studio.db
+      - PORT=8787
+      - HOST=0.0.0.0
+
+volumes:
+  studio-data:

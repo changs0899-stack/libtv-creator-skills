@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Dependency-free local backend for the LibTV replica.
+
+Serves the static replica and provides local-only progress, commerce catalog,
+order placeholders and client error collection. No payment is processed and
+no external model is called.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import threading
+import uuid
+from contextlib import closing
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_STATIC = ROOT / "replica" / "libtv-replica"
+DEFAULT_DB = Path(os.environ.get("STUDIO_DB", str(ROOT / "server" / "data" / "studio.db")))
+
+CATALOG = {
+    "currency": "CNY",
+    "paymentEnabled": False,
+    "note": "Local demonstration catalog. No payment is processed.",
+    "memberships": [
+        {"id": "free", "name": "免费版", "price": 0, "period": "month", "credits": 100},
+        {"id": "creator-monthly", "name": "创作者月卡", "price": 39, "period": "month", "credits": 3000},
+        {"id": "creator-yearly", "name": "创作者年卡", "price": 399, "period": "year", "credits": 36000},
+    ],
+    "credits": [
+        {"id": "credits-100", "name": "100 积分", "price": 9, "credits": 100},
+        {"id": "credits-500", "name": "500 积分", "price": 39, "credits": 500},
+        {"id": "credits-2000", "name": "2000 积分", "price": 129, "credits": 2000},
+    ],
+    "enterprise": {"id": "enterprise", "contactRequired": True, "features": ["团队空间", "统一配额", "发票与采购", "专属支持"]},
+}
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def init_db(db_path: Path) -> None:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(db_path)) as conn:
+        conn.executescript("""
+        CREATE TABLE IF NOT EXISTS academy_progress (
+          article_id TEXT PRIMARY KEY,
+          done INTEGER NOT NULL DEFAULT 0,
+          completed_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS orders (
+          id TEXT PRIMARY KEY,
+          item_id TEXT NOT NULL,
+          amount INTEGER NOT NULL,
+          currency TEXT NOT NULL,
+          status TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS client_errors (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          message TEXT NOT NULL,
+          stack TEXT,
+          created_at TEXT NOT NULL
+        );
+        """)
+
+
+def db_connect(db_path: Path) -> sqlite3.Connection:
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def get_progress(db_path: Path) -> dict:
+    with closing(db_connect(db_path)) as conn:
+        rows = conn.execute("SELECT article_id, done, completed_at FROM academy_progress").fetchall()
+    return {r["article_id"]: {"done": bool(r["done"]), "completedAt": r["completed_at"]} for r in rows}
+
+
+def set_progress(db_path: Path, article_id: str, done: bool = True) -> dict:
+    completed = now_iso() if done else None
+    with closing(db_connect(db_path)) as conn:
+        conn.execute(
+            "INSERT INTO academy_progress(article_id, done, completed_at) VALUES(?,?,?) "
+            "ON CONFLICT(article_id) DO UPDATE SET done=excluded.done, completed_at=excluded.completed_at",
+            (article_id, int(done), completed),
+        )
+        conn.commit()
+    return {"articleId": article_id, "done": done, "completedAt": completed}
+
+
+def list_orders(db_path: Path) -> list[dict]:
+    with closing(db_connect(db_path)) as conn:
+        rows = conn.execute("SELECT * FROM orders ORDER BY created_at DESC LIMIT 100").fetchall()
+    return [dict(r) for r in rows]
+
+
+def create_order(db_path: Path, item_id: str) -> dict:
+    items = CATALOG["memberships"] + CATALOG["credits"]
+    item = next((x for x in items if x["id"] == item_id), None)
+    if not item:
+        raise ValueError("unknown item_id")
+    order = {
+        "id": "local_" + uuid.uuid4().hex[:16],
+        "item_id": item_id,
+        "amount": int(item["price"]),
+        "currency": CATALOG["currency"],
+        "status": "pending_payment",
+        "created_at": now_iso(),
+    }
+    with closing(db_connect(db_path)) as conn:
+        conn.execute(
+            "INSERT INTO orders(id,item_id,amount,currency,status,created_at) VALUES(?,?,?,?,?,?)",
+            (order["id"], item_id, order["amount"], order["currency"], order["status"], order["created_at"]),
+        )
+        conn.commit()
+    return order
+
+
+def record_error(db_path: Path, message: str, stack: str = "") -> None:
+    with closing(db_connect(db_path)) as conn:
+        conn.execute("INSERT INTO client_errors(message,stack,created_at) VALUES(?,?,?)", (message[:2000], stack[:8000], now_iso()))
+        conn.commit()
+
+
+class StudioHandler(BaseHTTPRequestHandler):
+    server_version = "LibTVLocalStudio/0.1"
+    static_root: Path = DEFAULT_STATIC
+    db_path: Path = DEFAULT_DB
+
+    def log_message(self, fmt: str, *args):
+        return
+
+    def _json(self, status: int, value):
+        raw = json.dumps(value, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _body(self) -> dict:
+        length = int(self.headers.get("Content-Length") or 0)
+        if length > 1_000_000:
+            raise ValueError("body too large")
+        raw = self.rfile.read(length) if length else b"{}"
+        return json.loads(raw.decode("utf-8") or "{}")
+
+    def do_GET(self):  # noqa: N802
+        path = urlparse(self.path).path
+        if path == "/api/health":
+            return self._json(200, {"ok": True, "service": "libtv-local-studio", "database": "sqlite"})
+        if path == "/api/academy/progress":
+            return self._json(200, {"progress": get_progress(self.db_path)})
+        if path == "/api/commerce/catalog":
+            return self._json(200, CATALOG)
+        if path == "/api/commerce/orders":
+            return self._json(200, {"orders": list_orders(self.db_path)})
+        if path.startswith("/api/"):
+            return self._json(404, {"ok": False, "error": "not_found"})
+        return self._serve_static(path)
+
+    def do_POST(self):  # noqa: N802
+        path = urlparse(self.path).path
+        try:
+            body = self._body()
+            if path == "/api/academy/progress":
+                article_id = str(body.get("articleId") or "").strip()
+                if not article_id:
+                    return self._json(400, {"ok": False, "error": "articleId required"})
+                return self._json(200, {"ok": True, "progress": set_progress(self.db_path, article_id, bool(body.get("done", True)))})
+            if path == "/api/commerce/orders":
+                order = create_order(self.db_path, str(body.get("itemId") or ""))
+                return self._json(201, {"ok": True, "order": order, "paymentRequired": True})
+            if path == "/api/client-errors":
+                record_error(self.db_path, str(body.get("message") or "unknown"), str(body.get("stack") or ""))
+                return self._json(202, {"ok": True})
+            return self._json(404, {"ok": False, "error": "not_found"})
+        except ValueError as e:
+            return self._json(400, {"ok": False, "error": str(e)})
+        except Exception as e:
+            return self._json(500, {"ok": False, "error": type(e).__name__})
+
+    def _serve_static(self, path: str):
+        root = self.static_root.resolve()
+        candidate = (root / path.lstrip("/")).resolve()
+        if path == "/" or not Path(path).suffix:
+            candidate = root / "index.html"
+        if not str(candidate).startswith(str(root)) or not candidate.is_file():
+            self.send_error(404)
+            return
+        data = candidate.read_bytes()
+        types = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+                 ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+                 ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+                 ".webp": "image/webp", ".mp4": "video/mp4"}
+        self.send_response(200)
+        self.send_header("Content-Type", types.get(candidate.suffix.lower(), "application/octet-stream"))
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def create_server(host: str = "127.0.0.1", port: int = 8787,
+                  static_root: Path = DEFAULT_STATIC, db_path: Path = DEFAULT_DB) -> ThreadingHTTPServer:
+    init_db(db_path)
+    handler = type("StudioHandlerBound", (StudioHandler,), {"static_root": static_root, "db_path": db_path})
+    return ThreadingHTTPServer((host, port), handler)
+
+
+def main():
+    port = int(os.environ.get("PORT", "8787"))
+    host = os.environ.get("HOST", "127.0.0.1")
+    server = create_server(host, port)
+    print(f"LibTV local studio: http://{host}:{port}", flush=True)
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

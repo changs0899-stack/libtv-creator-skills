@@ -10,6 +10,8 @@ venv/
 .env.*
 !.env.example
 token.json
+*.db
+server/data/
 *secret*
 *credential*
 

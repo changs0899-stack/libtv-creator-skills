@@ -1,0 +1,113 @@
+/* Partial UI internationalization: Chinese source -> English / Thai.
+ * Dynamic public-page text is translated when an exact dictionary match exists.
+ * Long-form academy articles remain in their original language.
+ */
+(function () {
+  const DICT = {
+    en: {
+      '创作': 'Create', '项目': 'Projects', '资产': 'Assets', '插件': 'Plugins', '社区': 'Community',
+      '学院': 'Academy', '创作精选': 'Showcase', '创作者挑战赛': 'Challenges', '企业采购': 'Enterprise',
+      '积分超市': 'Credits', '开通会员': 'Membership', '注册/登录': 'Sign in', '画布创作': 'Canvas',
+      '对话创作': 'Chat', '新建画布创作': 'New canvas', '调用技能': 'Skills', '开始创作': 'Create',
+      '搜索': 'Search', '全部': 'All', '课程广场': 'Courses', '亮点功能': 'Features', '我的课程': 'My courses',
+      '返回学院': 'Back to academy', '学习进度': 'Progress', '素材包': 'Materials', 'AI 跟练': 'AI practice',
+      '活动时间': 'Dates', '官方规则与报名 ↗': 'Official rules & entry ↗', '登录后报名 / 创作': 'Sign in to enter / create',
+      '已完成 ✓': 'Completed ✓', '标记为已读完': 'Mark as completed', '去创作': 'Create',
+      '登录后查看': 'Sign in to view', '立即购买': 'Buy now', '阅读教程 ↗': 'Read tutorial ↗',
+      '首页': 'Home', '移动端': 'Mobile', '桌面端': 'Desktop', '版本更新记录': 'Release notes',
+    },
+    th: {
+      '创作': 'สร้าง', '项目': 'โปรเจกต์', '资产': 'ทรัพย์สิน', '插件': 'ปลั๊กอิน', '社区': 'ชุมชน',
+      '学院': 'คอร์สเรียน', '创作精选': 'ผลงานเด่น', '创作者挑战赛': 'กิจกรรมประกวด', '企业采购': 'องค์กร',
+      '积分超市': 'ร้านเครดิต', '开通会员': 'สมัครสมาชิก', '注册/登录': 'เข้าสู่ระบบ', '画布创作': 'ผ้าใบ',
+      '对话创作': 'สนทนา', '新建画布创作': 'สร้างผ้าใบใหม่', '调用技能': 'ใช้สกิล', '开始创作': 'เริ่มสร้าง',
+      '搜索': 'ค้นหา', '全部': 'ทั้งหมด', '课程广场': 'คอร์สทั้งหมด', '亮点功能': 'ฟีเจอร์เด่น', '我的课程': 'คอร์สของฉัน',
+      '返回学院': 'กลับไปคอร์ส', '学习进度': 'ความคืบหน้า', '素材包': 'ชุดสื่อ', 'AI 跟练': 'ฝึกกับ AI',
+      '活动时间': 'ช่วงเวลา', '官方规则与报名 ↗': 'กติกาและสมัครทางการ ↗', '登录后报名 / 创作': 'เข้าสู่ระบบเพื่อสมัคร / สร้าง',
+      '已完成 ✓': 'เสร็จแล้ว ✓', '标记为已读完': 'ทำเครื่องหมายว่าอ่านจบ', '去创作': 'ไปสร้าง',
+      '登录后查看': 'เข้าสู่ระบบเพื่อดู', '立即购买': 'ซื้อเลย', '阅读教程 ↗': 'อ่านบทเรียน ↗',
+      '首页': 'หน้าแรก', '移动端': 'มือถือ', '桌面端': 'เดสก์ท็อป', '版本更新记录': 'บันทึกเวอร์ชัน',
+    },
+  };
+  const PLACEHOLDERS = {
+    en: {
+      '描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作': 'Describe an idea, upload references, or type / to use a skill',
+      '搜索教程、模型或功能': 'Search tutorials, models or features',
+      '搜索创作精选': 'Search showcase',
+    },
+    th: {
+      '描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作': 'อธิบายไอเดีย อัปโหลดภาพอ้างอิง หรือพิมพ์ / เพื่อใช้สกิล',
+      '搜索教程、模型或功能': 'ค้นหาบทเรียน โมเดล หรือฟีเจอร์',
+      '搜索创作精选': 'ค้นหาผลงาน',
+    },
+  };
+  const originals = new WeakMap();
+  let lang = localStorage.getItem('libtv-replica:lang') || 'zh';
+
+  function translateTextNode(node) {
+    if (!originals.has(node)) originals.set(node, node.nodeValue);
+    const source = originals.get(node);
+    const key = source.trim();
+    if (!key) return;
+    const table = DICT[lang] || {};
+    if (table[key]) {
+      const lead = source.match(/^\s*/)[0];
+      const tail = source.match(/\s*$/)[0];
+      node.nodeValue = lead + table[key] + tail;
+    } else if (lang === 'zh') {
+      node.nodeValue = source;
+    }
+  }
+
+  function apply(root = document.body) {
+    if (lang !== 'zh') {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(translateTextNode);
+    }
+    if (lang === 'zh') {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (originals.has(node)) node.nodeValue = originals.get(node);
+      }
+    }
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+      if (!el.dataset.zhPlaceholder) el.dataset.zhPlaceholder = el.placeholder;
+      const source = el.dataset.zhPlaceholder;
+      el.placeholder = (PLACEHOLDERS[lang] || {})[source] || source;
+    });
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  }
+
+  function injectSelector() {
+    const actions = document.querySelector('.top-actions');
+    if (!actions || document.querySelector('#lang-select')) return;
+    const select = document.createElement('select');
+    select.id = 'lang-select';
+    select.setAttribute('aria-label', 'Language');
+    select.innerHTML = '<option value="zh">中文</option><option value="en">EN</option><option value="th">ไทย</option>';
+    select.value = lang;
+    select.addEventListener('change', () => {
+      lang = select.value;
+      localStorage.setItem('libtv-replica:lang', lang);
+      apply();
+    });
+    actions.prepend(select);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    injectSelector();
+    apply();
+    const observer = new MutationObserver((mutations) => {
+      if (lang === 'zh') return;
+      for (const m of mutations) {
+        m.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE) apply(node);
+        });
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+})();

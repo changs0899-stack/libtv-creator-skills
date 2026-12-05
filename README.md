@@ -159,6 +159,21 @@ python scripts/publish_snapshot.py --tag studio-snapshot-YYYYMMDD
 
 快照包包含 `MANIFEST.json`（文件 SHA-256），并排除 API key、JJLin 参考音频/权重及无关私有文件。版本变更记录写在 `examples/bangkok-door/VERSIONS.md`。
 
+## 本地工作室服务（SQLite + 静态站点）
+
+```bash
+python -m server.app
+# open http://127.0.0.1:8787/academy
+```
+
+或使用 Docker：
+
+```bash
+docker compose up --build
+```
+
+提供 `/api/health`、学院进度读写、会员/积分目录、本地订单占位和客户端错误收集。订单状态固定为 `pending_payment`，不执行真实支付；数据库保存在 `server/data/studio.db` 或 Docker volume。
+
 ## CI 启用
 
 `ci/ci.yml` 是开箱即用的测试工作流模板。当前 gh token 缺少 `workflow` scope，尚未写入 `.github/workflows/`。授权后执行：

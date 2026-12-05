@@ -886,6 +886,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
     const progress = readAcademyProgress();
     progress[button.dataset.completeArticle] = { done: true, completedAt: new Date().toISOString() };
     try { localStorage.setItem('libtv-replica:academy-progress-v1', JSON.stringify(progress)); } catch {}
+    fetch('/api/academy/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ articleId: button.dataset.completeArticle, done: true }) }).catch(() => {});
     button.textContent = '已完成 ✓';
     button.disabled = true;
     showToast('学习进度已保存到本机。');

@@ -1,0 +1,65 @@
+import json
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from server.app import create_server
+
+
+class StudioServerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        db = Path(self.tmp.name) / "studio.db"
+        self.server = create_server("127.0.0.1", 0, db_path=db)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.base = f"http://127.0.0.1:{self.server.server_port}"
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=3)
+        self.tmp.cleanup()
+
+    def request(self, path, method="GET", payload=None):
+        data = json.dumps(payload).encode() if payload is not None else None
+        req = urllib.request.Request(self.base + path, data=data, method=method,
+                                    headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status, r.read().decode("utf-8"), r.headers.get("Content-Type", "")
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode("utf-8"), e.headers.get("Content-Type", "")
+
+    def test_health_and_spa(self):
+        status, body, _ = self.request("/api/health")
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(body)["ok"])
+        status, body, ctype = self.request("/academy")
+        self.assertEqual(status, 200)
+        self.assertIn("text/html", ctype)
+
+    def test_progress_roundtrip(self):
+        status, body, _ = self.request("/api/academy/progress", "POST", {"articleId": "a1", "done": True})
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(body)["progress"]["done"])
+        status, body, _ = self.request("/api/academy/progress")
+        self.assertIn("a1", json.loads(body)["progress"])
+
+    def test_catalog_and_pending_order(self):
+        status, body, _ = self.request("/api/commerce/catalog")
+        self.assertEqual(status, 200)
+        self.assertFalse(json.loads(body)["paymentEnabled"])
+        status, body, _ = self.request("/api/commerce/orders", "POST", {"itemId": "credits-100"})
+        self.assertEqual(status, 201)
+        order = json.loads(body)["order"]
+        self.assertEqual(order["status"], "pending_payment")
+        status, _, _ = self.request("/api/commerce/orders", "POST", {"itemId": "unknown"})
+        self.assertEqual(status, 400)
+
+
+if __name__ == "__main__":
+    unittest.main()
