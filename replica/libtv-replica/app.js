@@ -1,4 +1,4 @@
-const works = [
+let works = [
   { title: '毛茸环球宇宙', author: '油条', image: 'assets/cover-01.webp', likes: 40, category: 'short' },
   { title: '山海经', author: '郭同学AIGC', image: 'assets/cover-02.webp', likes: 58, category: 'video' },
   { title: '搭把手', author: '两头人丨AI片场', image: 'assets/cover-03.webp', likes: 156, category: 'short' },
@@ -57,6 +57,29 @@ const backupPicker = document.querySelector('#backup-picker');
 const attachmentTray = document.querySelector('#attachments');
 let activeFilter = 'all';
 let visibleCount = 20;
+
+// Merge the 295 public award records into the showcase without replacing the
+// curated local samples. Only public title/author/cover/like data is used.
+(() => {
+  const awards = window.LIBTV_ACTIVITY_AWARDS || {};
+  const seen = new Set(works.map((work) => `${work.title}|${work.author}`));
+  Object.entries(awards).forEach(([eventId, list]) => {
+    (list || []).forEach((entry) => {
+      const title = entry.name || '未命名作品';
+      const author = entry.author || 'LibTV 创作者';
+      const key = `${title}|${author}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const image = entry.coverUrl
+        ? entry.coverUrl + (entry.coverUrl.includes('?') ? '&' : '?') + 'x-oss-process=image/resize,w_560,m_lfit/format,webp'
+        : 'assets/cover-01.webp';
+      works.push({
+        title, author, image, likes: Number(entry.likes) || 0,
+        category: 'video', sourceEvent: eventId, officialAward: true,
+      });
+    });
+  });
+})();
 let toastTimer;
 let pendingUploads = [];
 let uploadedAssets = [];
@@ -527,7 +550,7 @@ function openWorkDetails(title) {
   const work = works.find((item) => item.title === title);
   if (!work) return;
   showDialog('作品详情', `
-    <div class="work-detail"><img src="${work.image}" alt="${escapeHTML(work.title)}" /><div class="work-detail-copy"><span class="section-kicker">LIBTV COMMUNITY</span><h3>${escapeHTML(work.title)}</h3><p>创作者：${escapeHTML(work.author)}</p><p>这是一条来自首页公开精选区的参考作品。本地版本尚未取得该作品的分镜或生成记录。</p><button class="primary-action" data-remix="${escapeHTML(work.title)}">在本地项目中参考</button></div></div>`, () => {
+    <div class="work-detail"><img src="${work.image}" alt="${escapeHTML(work.title)}" /><div class="work-detail-copy"><span class="section-kicker">${work.officialAward ? 'LIBTV AWARD WORK' : 'LIBTV COMMUNITY'}</span><h3>${escapeHTML(work.title)}</h3><p>创作者：${escapeHTML(work.author)}</p><p>${work.officialAward ? `来自活动 ${escapeHTML(work.sourceEvent)} 的公开获奖作品；封面、作者与点赞数来自公开活动记录，分镜和生成记录尚未取得。` : '这是一条来自首页公开精选区的参考作品。本地版本尚未取得该作品的分镜或生成记录。'}</p>${work.officialAward ? `<a class="secondary-action" href="https://www.liblib.tv/activity/${encodeURIComponent(work.sourceEvent)}" target="_blank" rel="noopener noreferrer">查看官方活动 ↗</a>` : ''}<button class="primary-action" data-remix="${escapeHTML(work.title)}">在本地项目中参考</button></div></div>`, () => {
     dialogContent.querySelector('[data-remix]').addEventListener('click', () => {
       const project = createProject({ prompt: `参考作品《${work.title}》的视觉方向，创作一个原创短片。`, mode: 'canvas', model: selectedModel });
       project.referenceTitle = work.title;
@@ -1024,10 +1047,93 @@ function renderPublicPage(page, data) {
   return `${back}<section class="public-hero desktop-hero"><span class="public-eyebrow">LIBTV STUDIO</span><h1>${escapeHTML(data.title)}</h1><p>${escapeHTML(data.subtitle)}</p><button class="desktop-download" data-public-action="download-not-installed">下载 MacOS 版 LibTV</button><small>安装登录最新版，立刻领取 600 积分奖励</small></section><section class="desktop-features"><h2>从灵感到交付，覆盖专业创作全链路</h2><p>充分发挥桌面端的性能和生态优势，带来优于 LibTV 网页端的创作体验。</p><div class="desktop-feature-grid">${data.features.map(([title,desc],i) => `<article><img src="assets/desktop-0${i+1}.webp" alt="${escapeHTML(title)}" loading="lazy" /><h3>${escapeHTML(title)}</h3><p>${escapeHTML(desc)}</p></article>`).join('')}</div><button class="desktop-download secondary-download" data-public-action="download-not-installed">开始你的本地影视创作</button></section>`;
 }
 
+async function openCommerceView(view) {
+  const titles = { membership: '开通会员', credits: '积分超市', enterprise: '企业采购' };
+  showDialog(titles[view] || '本地商业化', '<div class="commerce-loading">正在读取本地商品、配额与订单…</div>');
+  let catalog = null;
+  let orders = [];
+  try {
+    const [catalogResponse, ordersResponse] = await Promise.all([
+      fetch('/api/commerce/catalog'), fetch('/api/commerce/orders'),
+    ]);
+    if (catalogResponse.ok) catalog = await catalogResponse.json();
+    if (ordersResponse.ok) orders = (await ordersResponse.json()).orders || [];
+  } catch {}
+  if (!catalog) {
+    catalog = {
+      paymentEnabled: false, currency: 'CNY',
+      memberships: [{ id: 'creator-monthly', name: '创作者月卡', price: 39, period: 'month', credits: 3000 }],
+      credits: [{ id: 'credits-100', name: '100 积分', price: 9, credits: 100 }],
+      enterprise: { features: ['团队空间', '统一配额', '发票与采购', '专属支持'] },
+    };
+  }
+  const memberships = catalog.memberships || [];
+  const creditPacks = catalog.credits || [];
+  const orderRows = orders.length ? orders.slice(0, 6).map((order) => `
+    <tr><td>${escapeHTML(order.item_id)}</td><td>¥${Number(order.amount) / 100}</td><td>${escapeHTML(order.status)}</td><td>${escapeHTML(String(order.created_at || '').slice(0, 16).replace('T', ' '))}</td></tr>`).join('')
+    : '<tr><td colspan="4">暂无本地订单</td></tr>';
+  const cards = view === 'enterprise' ? `
+    <div class="commerce-enterprise">
+      <p>团队空间、统一配额、发票与采购、专属支持。当前表单只保存到本机，提交后接入企业 CRM。</p>
+      <form id="enterprise-lead-form">
+        <label>公司名称<input name="company" required placeholder="公司 / 团队名称" /></label>
+        <label>联系人<input name="contact" required placeholder="姓名与联系方式" /></label>
+        <label>需求<textarea name="needs" rows="3" placeholder="团队规模、模型用量、部署与发票需求"></textarea></label>
+        <button type="submit" class="primary-action">保存采购线索</button>
+      </form>
+    </div>` : `
+    <div class="commerce-summary"><span>本地演示配额：<b>100 积分</b></span><span>支付状态：<b>待开通</b></span></div>
+    <div class="commerce-grid">
+      ${(view === 'membership' ? memberships : creditPacks).map((item) => `
+        <article class="commerce-card">
+          <h3>${escapeHTML(item.name)}</h3>
+          <strong>¥${item.price}<small>${item.period === 'year' ? '/年' : item.period === 'month' ? '/月' : ''}</small></strong>
+          <p>${item.credits ? `${item.credits.toLocaleString()} 积分` : '按项目用量计费'}</p>
+          <button data-buy-item="${escapeHTML(item.id)}">创建订单</button>
+        </article>`).join('')}
+    </div>
+    <section class="commerce-orders"><h3>最近订单</h3><table><thead><tr><th>项目</th><th>金额</th><th>状态</th><th>创建时间</th></tr></thead><tbody>${orderRows}</tbody></table></section>`;
+  showDialog(titles[view], `
+    <div class="commerce-panel">
+      <div class="panel-intro"><p>会员、积分、订单和配额的本地数据模型已就绪；真实支付、发票和发货等待商户服务接入。</p><span class="local-badge">LOCAL · NO PAYMENT</span></div>
+      ${cards}
+      <div class="dialog-actions"><button class="secondary-action" data-close-dialog>关闭</button></div>
+    </div>`, () => {
+    dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
+    dialogContent.querySelectorAll('[data-buy-item]').forEach((button) => button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/commerce/orders', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ itemId: button.dataset.buyItem }),
+        });
+        if (!response.ok) throw new Error('order failed');
+        const result = await response.json();
+        showToast(`订单 ${result.order.id} 已创建，等待支付服务接入。`);
+        openCommerceView(view);
+      } catch {
+        showToast('本地服务未连接，订单未创建；请运行 python -m server.app。');
+        button.disabled = false;
+      }
+    }));
+    dialogContent.querySelector('#enterprise-lead-form')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+      let leads = [];
+      try { leads = JSON.parse(localStorage.getItem('libtv-replica:enterprise-leads') || '[]'); } catch {}
+      leads.push({ ...values, createdAt: new Date().toISOString() });
+      localStorage.setItem('libtv-replica:enterprise-leads', JSON.stringify(leads));
+      showToast('采购线索已保存到本机，待接入 CRM。');
+      closeDialog();
+    });
+  });
+}
+
 function openInfoView(view) {
   if (view === 'assets') return openAssetLibrary();
   if (view === 'projects') return renderProjectList();
   if (view === 'history') return renderHistory();
+  if (['enterprise', 'credits', 'membership'].includes(view)) return openCommerceView(view);
   const views = {
     plugins: ['插件', '插件菜单入口已按匿名页面采集复刻。此本地版本没有加载 LibTV 插件或第三方账户。'],
     '3d': ['3D-BOX · MiniMax M4', '已观察到 3D-BOX 和 MiniMax M4 入口；具体工作区内容及生成流程尚未取得公开页面证据。'],
