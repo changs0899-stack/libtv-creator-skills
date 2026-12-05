@@ -1,0 +1,17 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+server/data
+tests
+scripts
+examples
+skills
+replica/evidence
+replica/libtv-replica/build
+replica/libtv-replica/build-v2
+replica/libtv-replica/mobile-audit
+**/*.mp4
+**/*.wav
+**/*.zip
+**/*.db
