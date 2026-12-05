@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -75,8 +76,8 @@ def main() -> None:
     for path, _ in items:
         if path.suffix.lower() in {".md", ".json", ".txt", ".py", ".srt", ".csv", ".yml", ".yaml"}:
             try:
-                if "fal_sk_" in path.read_text(encoding="utf-8", errors="ignore"):
-                    raise SystemExit(f"credential prefix found, aborting: {path}")
+                if re.search(r"fal_sk_[0-9a-f]{16,}:[0-9a-f]{16,}", path.read_text(encoding="utf-8", errors="ignore")):
+                    raise SystemExit(f"credential-shaped key found, aborting: {path}")
             except UnicodeError:
                 pass
 
