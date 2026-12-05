@@ -57,6 +57,7 @@ const backupPicker = document.querySelector('#backup-picker');
 const attachmentTray = document.querySelector('#attachments');
 let activeFilter = 'all';
 let visibleCount = 20;
+let activeSort = 'featured';
 
 // Merge the 295 public award records into the showcase without replacing the
 // curated local samples. Only public title/author/cover/like data is used.
@@ -76,6 +77,7 @@ let visibleCount = 20;
       works.push({
         title, author, image, likes: Number(entry.likes) || 0,
         category: 'video', sourceEvent: eventId, officialAward: true,
+        createdAt: entry.publishAt || entry.createAt || '',
       });
     });
   });
@@ -194,14 +196,17 @@ function renderWorks() {
       || (activeFilter === 'life' && /发芽|告白日|相思|秋风起/.test(work.title));
     const matchesQuery = !query || `${work.title} ${work.author}`.toLowerCase().includes(query);
     return matchesCategory && matchesQuery;
-  }).slice(0, visibleCount);
+  });
+  if (activeSort === 'likes') filtered.sort((a, b) => b.likes - a.likes);
+  if (activeSort === 'newest') filtered.sort((a, b) => workDate(b.createdAt) - workDate(a.createdAt));
+  const visibleWorks = filtered.slice(0, visibleCount);
 
-  if (!filtered.length) {
+  if (!visibleWorks.length) {
     gallery.innerHTML = '<div class="gallery-empty">没有找到相关作品，试试其他关键词。</div>';
     return;
   }
 
-  gallery.innerHTML = filtered.map((work, index) => {
+  gallery.innerHTML = visibleWorks.map((work, index) => {
     const liked = likes.has(work.title);
     return `
       <article class="work-card">
@@ -213,7 +218,7 @@ function renderWorks() {
         </div>
         <div class="work-meta">
           <div class="avatar" aria-hidden="true">${escapeHTML(work.author.slice(0, 1))}</div>
-          <div class="work-copy"><span class="work-title">${escapeHTML(work.title)}</span><span class="work-author">${escapeHTML(work.author)}</span></div>
+          <div class="work-copy"><span class="work-title">${escapeHTML(work.title)}</span><button class="work-author" data-author="${escapeHTML(work.author)}">${escapeHTML(work.author)}</button></div>
           <button class="card-menu" aria-label="更多选项" data-work-menu="${escapeHTML(work.title)}">···</button>
         </div>
       </article>`;
@@ -225,6 +230,7 @@ function renderWorks() {
     writeStore(storageKeys.likes, [...likes]);
     renderWorks();
   }));
+  gallery.querySelectorAll('[data-author]').forEach((button) => button.addEventListener('click', () => openAuthorWorks(button.dataset.author)));
   gallery.querySelectorAll('[data-process]').forEach((button) => button.addEventListener('click', () => openWorkDetails(button.dataset.process)));
   gallery.querySelectorAll('[data-work-menu]').forEach((button) => button.addEventListener('click', () => openWorkDetails(button.dataset.workMenu)));
 }
@@ -574,6 +580,28 @@ function openLogin() {
 
 function syncProfileButton() {
   document.querySelectorAll('.login-button').forEach((button) => { button.textContent = '注册/登录'; });
+}
+
+function workDate(value) {
+  if (!value) return 0;
+  const cn = String(value).match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+  if (cn) return new Date(Number(cn[1]), Number(cn[2]) - 1, Number(cn[3])).getTime();
+  const parsed = Date.parse(value);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function openAuthorWorks(author) {
+  const list = works.filter((work) => work.author === author);
+  const totalLikes = list.reduce((sum, work) => sum + (Number(work.likes) || 0), 0);
+  showDialog(`作者 · ${author}`, `
+    <div class="author-panel">
+      <div class="author-profile"><span class="author-avatar">${escapeHTML(author.slice(0, 1))}</span><div><h3>${escapeHTML(author)}</h3><p>${list.length} 个公开作品 · ${totalLikes.toLocaleString()} 点赞</p></div></div>
+      <div class="author-grid">${list.slice(0, 12).map((work) => `
+        <article><img src="${escapeHTML(work.image)}" alt="${escapeHTML(work.title)}" loading="lazy" /><h4>${escapeHTML(work.title)}</h4><span>${Number(work.likes).toLocaleString()} 点赞</span><button data-author-work="${escapeHTML(work.title)}">查看作品</button></article>`).join('')}</div>
+      ${list.length > 12 ? `<p class="author-more">另有 ${list.length - 12} 个作品，可在精选搜索中查看。</p>` : ''}
+    </div>`, () => {
+    dialogContent.querySelectorAll('[data-author-work]').forEach((button) => button.addEventListener('click', () => openWorkDetails(button.dataset.authorWork)));
+  });
 }
 
 function openWorkDetails(title) {
@@ -1258,6 +1286,11 @@ document.querySelectorAll('[data-filter]').forEach((button) => button.addEventLi
 }));
 
 search.addEventListener('input', renderWorks);
+document.querySelector('#showcase-sort')?.addEventListener('change', (event) => {
+  activeSort = event.target.value;
+  visibleCount = 20;
+  renderWorks();
+});
 document.querySelector('[data-start]').addEventListener('click', submitCreation);
 document.querySelector('[data-load-more]').addEventListener('click', () => {
   visibleCount = Math.min(works.length, visibleCount + 8);

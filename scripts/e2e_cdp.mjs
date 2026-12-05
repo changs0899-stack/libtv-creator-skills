@@ -49,6 +49,16 @@ try {
   check('membership plans', plans >= 3, `plans=${plans}`);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
+  await value(`(() => { const s=document.querySelector('#showcase-sort'); s.value='likes'; s.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await sleep(300);
+  const sortedCards = await value(`document.querySelectorAll('.work-card').length`);
+  check('showcase sorting', sortedCards >= 20, `cards=${sortedCards}`);
+  await value(`document.querySelector('[data-author]').click()`);
+  await sleep(350);
+  const authorPanel = await value(`Boolean(document.querySelector('.author-profile'))`);
+  check('author page', authorPanel);
+  await value(`document.querySelector('[data-close-dialog]')?.click()`);
+
   await value(`document.querySelector('[data-view="academy"]').click()`);
   await sleep(500);
   const search = await value(`Boolean(document.querySelector('.academy-search'))`);
