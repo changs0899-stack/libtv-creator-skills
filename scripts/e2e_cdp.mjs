@@ -94,6 +94,16 @@ try {
   const saved = await value(`Object.keys(JSON.parse(localStorage.getItem('libtv-replica:academy-progress-v1')||'{}')).length`);
   check('progress saved', saved >= 1, `entries=${saved}`);
 
+  await value(`(() => { const s=document.querySelector('#lang-select'); s.value='en'; s.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await sleep(150);
+  const enLabel = await value(`document.querySelector('.side-link[data-view="projects"]')?.textContent || ''`);
+  check('english switch', enLabel.includes('Projects'), enLabel);
+  await value(`(() => { const s=document.querySelector('#lang-select'); s.value='th'; s.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await sleep(150);
+  const thLabel = await value(`document.querySelector('.side-link[data-view="projects"]')?.textContent || ''`);
+  check('thai switch', thLabel.includes('โปรเจกต์'), thLabel);
+  await value(`(() => { const s=document.querySelector('#lang-select'); s.value='zh'; s.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+
   console.log(JSON.stringify({ ok: true, checks }, null, 2));
 } catch (error) {
   console.log(JSON.stringify({ ok: false, checks, error: String(error) }, null, 2));
