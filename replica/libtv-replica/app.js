@@ -542,10 +542,91 @@ function setModel(model, notify = true) {
   if (notify) showToast(`已选择 ${model}`);
 }
 
+function readCustomSkills() {
+  try { return JSON.parse(localStorage.getItem('libtv-replica:custom-skills') || '[]'); }
+  catch { return []; }
+}
+
+function saveCustomSkills(items) {
+  localStorage.setItem('libtv-replica:custom-skills', JSON.stringify(items));
+}
+
+function openSkillDetail(skill, custom = false) {
+  const sections = (skill.sections || []).map((name) => `<li>${escapeHTML(name)}</li>`).join('');
+  showDialog(skill.name, `
+    <div class="skill-detail">
+      <p>${escapeHTML(skill.description || '本地导入的 Markdown 技能。')}</p>
+      <div class="skill-meta"><span>${escapeHTML(skill.category || 'custom')}</span><span>v${skill.version || 1}</span>${custom ? `<span>${(skill.versions || []).length} 个版本</span>` : ''}</div>
+      ${sections ? `<h3>流程章节</h3><ul>${sections}</ul>` : ''}
+      ${custom ? `<details><summary>查看导入的 SKILL.md</summary><pre>${escapeHTML(skill.markdown || '')}</pre></details>` : `<p class="academy-muted">来源：${escapeHTML(skill.path || 'skills/')}</p>`}
+      <div class="dialog-actions"><button class="secondary-action" data-back-skills>返回技能中心</button><button class="primary-action" data-use-skill="${escapeHTML(skill.id)}">插入到创作输入</button></div>
+    </div>`, () => {
+    dialogContent.querySelector('[data-back-skills]').addEventListener('click', openSkills);
+    dialogContent.querySelector('[data-use-skill]').addEventListener('click', () => {
+      promptField.value = custom && skill.markdown
+        ? `${skill.markdown.slice(0, 5000)}\n\n${promptField.value.trim()}`
+        : `请使用「${skill.name}」技能完成任务。\n${skill.description || ''}\n\n${promptField.value.trim()}`;
+      promptField.focus();
+      closeDialog();
+      showToast(`已插入「${skill.name}」。`);
+    });
+  });
+}
+
 function openSkills() {
-  const items = skillTemplates.map(([name, template], index) => `
+  const builtin = (window.LIBTV_SKILL_CATALOG?.skills || []).map((skill) => ({ ...skill, builtin: true }));
+  const custom = readCustomSkills().map((skill) => ({ ...skill, custom: true, category: 'custom' }));
+  const all = [...custom, ...builtin];
+  const templateItems = skillTemplates.map(([name, template], index) => `
     <button class="skill-row" data-skill-index="${index}"><span class="skill-icon">✧</span><span><strong>${escapeHTML(name)}</strong><small>${escapeHTML(template.slice(0, 35))}…</small></span><span class="history-arrow">＋</span></button>`).join('');
-  showDialog('技能库', `<p class="dialog-lead">选择一个本地提示模板，插入创作描述后再自行修改。</p><div class="skill-list">${items}</div>`, () => {
+
+  showDialog('技能中心', `
+    <div class="skill-center">
+      <div class="panel-intro"><p>${all.length} 个技能包与 ${skillTemplates.length} 个快速模板。导入的 Markdown 保存在本机并保留版本记录。</p><div class="panel-actions"><button class="secondary-action" id="import-skill">导入 SKILL.md</button><button class="secondary-action" id="export-skills">导出技能备份</button></div></div>
+      <input class="academy-search" id="skill-search" type="search" placeholder="搜索技能名称、用途或流程" />
+      <div class="skill-catalog-grid" id="skill-catalog-grid">
+        ${all.map((skill) => `<article class="skill-card" data-skill-id="${escapeHTML(skill.id)}" data-skill-search="${escapeHTML((skill.name + ' ' + (skill.description || '')).toLowerCase())}"><span>${escapeHTML(skill.custom ? 'CUSTOM v' + (skill.version || 1) : skill.category)}</span><h3>${escapeHTML(skill.name)}</h3><p>${escapeHTML((skill.description || '').slice(0, 120))}…</p></article>`).join('')}
+      </div>
+      <h3 class="skill-template-title">快速提示模板</h3>
+      <div class="skill-list">${templateItems}</div>
+      <input type="file" id="skill-file" accept=".md,text/markdown" hidden />
+    </div>`, () => {
+    const fileInput = dialogContent.querySelector('#skill-file');
+    dialogContent.querySelector('#import-skill').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const markdown = await file.text();
+      const name = (markdown.match(/^name:\s*(.+)$/m)?.[1] || file.name.replace(/\.md$/i, '')).trim();
+      const description = (markdown.match(/^description:\s*(.+)$/m)?.[1] || markdown.replace(/^---[\s\S]*?---/, '').trim().slice(0, 160)).trim();
+      const items = readCustomSkills();
+      const existing = items.find((item) => item.name === name);
+      const version = (existing?.version || 0) + 1;
+      const record = {
+        id: existing?.id || `custom-${Date.now()}`, name, description, markdown, version,
+        updatedAt: new Date().toISOString(),
+        versions: [...(existing?.versions || []), { version, markdown, updatedAt: new Date().toISOString() }].slice(-10),
+      };
+      saveCustomSkills(existing ? items.map((item) => item.name === name ? record : item) : [record, ...items]);
+      showToast(`已导入「${name}」v${version}。`);
+      openSkills();
+    });
+    dialogContent.querySelector('#export-skills').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ format: 'libtv-skills', version: 1, skills: readCustomSkills() }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url; link.download = 'libtv-custom-skills.json'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    const filterCards = () => {
+      const query = dialogContent.querySelector('#skill-search').value.trim().toLowerCase();
+      dialogContent.querySelectorAll('.skill-card').forEach((card) => { card.hidden = query && !card.dataset.skillSearch.includes(query); });
+    };
+    dialogContent.querySelector('#skill-search').addEventListener('input', filterCards);
+    dialogContent.querySelectorAll('.skill-card').forEach((card) => card.addEventListener('click', () => {
+      const skill = all.find((item) => item.id === card.dataset.skillId);
+      if (skill) openSkillDetail(skill, Boolean(skill.custom));
+    }));
     dialogContent.querySelectorAll('[data-skill-index]').forEach((button) => button.addEventListener('click', () => {
       const [name, template] = skillTemplates[Number(button.dataset.skillIndex)];
       promptField.value = `${template}${promptField.value.trim()}`;

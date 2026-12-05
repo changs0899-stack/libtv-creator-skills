@@ -69,6 +69,12 @@ try {
   check('error log', errorLog);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
+  await value(`document.querySelector('[data-action="skills"]').click()`);
+  await sleep(500);
+  const skillCards = await value(`document.querySelectorAll('.skill-card').length`);
+  check('skill catalog', skillCards >= 8, `cards=${skillCards}`);
+  await value(`document.querySelector('[data-close-dialog]')?.click()`);
+
   await value(`document.querySelector('[data-view="academy"]').click()`);
   await sleep(500);
   const search = await value(`Boolean(document.querySelector('.academy-search'))`);
