@@ -77,6 +77,22 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(updated["cost"], 0.2)
         status, body, _ = self.request("/api/tasks")
         self.assertEqual(json.loads(body)["tasks"][0]["id"], task["id"])
+    def test_usage_summary(self):
+        from server.app import update_task
+        t1 = self.request("/api/tasks", "POST", {"kind": "tts.speak", "payload": {"text": "x"}})
+        task1 = json.loads(t1[1])["task"]
+        update_task(Path(self.tmp.name) / "studio.db", task1["id"], "completed", {"seconds": 3.5}, 0.2)
+        t2 = self.request("/api/tasks", "POST", {"kind": "seedvc.convert", "payload": {}})
+        task2 = json.loads(t2[1])["task"]
+        update_task(Path(self.tmp.name) / "studio.db", task2["id"], "failed", {"error": "x"}, 0)
+        status, body, _ = self.request("/api/usage/summary")
+        usage = json.loads(body)
+        self.assertEqual(usage["total"], 2)
+        self.assertEqual(usage["completed"], 1)
+        self.assertEqual(usage["failed"], 1)
+        self.assertEqual(usage["audioSeconds"], 3.5)
+        self.assertEqual(usage["totalCost"], 0.2)
+
     def test_client_error_reporting(self):
         status, _, _ = self.request("/api/client-errors", "POST", {"message": "boom", "stack": "trace"})
         self.assertEqual(status, 202)

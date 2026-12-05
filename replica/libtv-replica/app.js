@@ -1316,12 +1316,16 @@ async function openTaskCenter() {
   showDialog('任务中心', '<div class="commerce-loading">正在读取本地任务队列…</div>');
   let tasks = [];
   let errors = [];
+  let usage = null;
   let connected = true;
   try {
-    const [response, errorResponse] = await Promise.all([fetch('/api/tasks'), fetch('/api/client-errors')]);
+    const [response, errorResponse, usageResponse] = await Promise.all([
+      fetch('/api/tasks'), fetch('/api/client-errors'), fetch('/api/usage/summary'),
+    ]);
     if (!response.ok) throw new Error('tasks unavailable');
     tasks = (await response.json()).tasks || [];
     if (errorResponse.ok) errors = (await errorResponse.json()).errors || [];
+    if (usageResponse.ok) usage = await usageResponse.json();
   } catch { connected = false; }
 
   const rows = tasks.length ? tasks.slice(0, 30).map((task) => {
@@ -1334,11 +1338,17 @@ async function openTaskCenter() {
     </article>`;
   }).join('') : '<div class="academy-empty">暂无任务。可在下方创建一条泰语 TTS 测试任务。</div>';
 
+  const usageCards = usage ? `<div class="usage-summary">
+    <span>总任务 <b>${usage.total}</b></span><span>完成 <b>${usage.completed}</b></span>
+    <span>失败 <b>${usage.failed}</b></span><span>成功率 <b>${Math.round((usage.completionRate || 0) * 100)}%</b></span>
+    <span>音频 <b>${usage.audioSeconds}s</b></span><span>成本 <b>${usage.totalCost} ${usage.currency}</b></span>
+  </div>` : '';
   const errorLog = `<details class="error-log"><summary>前端错误日志 · ${errors.length} 条</summary>${errors.length ? errors.slice(0, 8).map((item) => `<p><time>${escapeHTML(String(item.created_at || '').slice(0, 19))}</time>${escapeHTML(item.message)}</p>`).join('') : '<p class="academy-muted">暂无错误记录。</p>'}</details>`;
 
   showDialog('任务中心', `
     <div class="task-center">
       <div class="panel-intro"><p>本地队列状态：<b>${connected ? 'SQLite 已连接' : '服务未连接'}</b>。执行 <code>python -m server.worker --loop</code> 处理 queued 任务。</p><button class="secondary-action" id="task-refresh">刷新</button></div>
+      ${usageCards}
       <form id="task-create-form" class="task-create">
         <input name="text" required placeholder="泰语旁白文本，例如：ประตูข้างหลัง แสงในฝ่ามือ" />
         <input name="voice" value="d20a0d6f" aria-label="Voice ID" />

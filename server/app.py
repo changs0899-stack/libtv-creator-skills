@@ -242,6 +242,37 @@ def record_error(db_path: Path, message: str, stack: str = "") -> None:
         conn.commit()
 
 
+def usage_summary(db_path: Path) -> dict:
+    with closing(db_connect(db_path)) as conn:
+        rows = conn.execute("SELECT kind,status,cost,result,created_at FROM tasks").fetchall()
+    by_kind: dict[str, dict] = {}
+    total_cost = 0.0
+    audio_seconds = 0.0
+    statuses = {"queued": 0, "running": 0, "completed": 0, "failed": 0}
+    for row in rows:
+        kind = row["kind"]
+        bucket = by_kind.setdefault(kind, {"total": 0, "completed": 0, "failed": 0, "cost": 0.0})
+        bucket["total"] += 1
+        bucket["cost"] += float(row["cost"] or 0)
+        total_cost += float(row["cost"] or 0)
+        if row["status"] in statuses:
+            statuses[row["status"]] += 1
+        if row["status"] in {"completed", "failed"}:
+            bucket[row["status"]] += 1
+        try:
+            result = json.loads(row["result"] or "{}")
+            audio_seconds += float(result.get("seconds") or 0)
+        except (ValueError, TypeError):
+            pass
+    finished = statuses["completed"] + statuses["failed"]
+    return {
+        "total": len(rows), **statuses, "totalCost": round(total_cost, 4),
+        "completionRate": round(statuses["completed"] / finished, 4) if finished else 0,
+        "audioSeconds": round(audio_seconds, 2), "byKind": by_kind,
+        "currency": "CREDITS",
+    }
+
+
 def list_client_errors(db_path: Path, limit: int = 50) -> list[dict]:
     with closing(db_connect(db_path)) as conn:
         rows = conn.execute("SELECT id,message,stack,created_at FROM client_errors ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
@@ -289,6 +320,8 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(200, {"tasks": list_tasks(self.db_path)})
         if path == "/api/client-errors":
             return self._json(200, {"errors": list_client_errors(self.db_path)})
+        if path == "/api/usage/summary":
+            return self._json(200, usage_summary(self.db_path))
         if path == "/api/assets":
             return self._json(200, {"assets": list_assets(self.db_path)})
         if path.startswith("/api/artifacts/"):

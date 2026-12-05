@@ -67,6 +67,8 @@ try {
   check('task center', taskCenter);
   const errorLog = await value(`Boolean(document.querySelector('.error-log'))`);
   check('error log', errorLog);
+  const usage = await value(`Boolean(document.querySelector('.usage-summary'))`);
+  check('usage summary', usage);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
   await value(`document.querySelector('[data-action="skills"]').click()`);
