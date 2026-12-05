@@ -782,6 +782,7 @@ function runAction(action) {
   if (action === 'projects') return renderProjectList();
   if (action === 'history') return renderHistory();
   if (action === 'assets') return openAssetLibrary();
+  if (action === 'tasks') return openTaskCenter();
   if (action === 'skills') return openSkills();
   if (action === 'tools') return openMoreMenu();
   if (action === 'login') return openLogin();
@@ -1229,10 +1230,61 @@ async function openCommerceView(view) {
   });
 }
 
+async function openTaskCenter() {
+  showDialog('任务中心', '<div class="commerce-loading">正在读取本地任务队列…</div>');
+  let tasks = [];
+  let connected = true;
+  try {
+    const response = await fetch('/api/tasks');
+    if (!response.ok) throw new Error('tasks unavailable');
+    tasks = (await response.json()).tasks || [];
+  } catch { connected = false; }
+
+  const rows = tasks.length ? tasks.slice(0, 30).map((task) => {
+    const result = task.result || {};
+    const error = result.error ? `<p class="task-error">${escapeHTML(result.error)}</p>` : '';
+    const audio = result.artifactUrl ? `<audio controls preload="none" src="${escapeHTML(result.artifactUrl)}"></audio>` : '';
+    return `<article class="task-row">
+      <div class="task-main"><strong>${escapeHTML(task.kind)}</strong><span class="task-status ${escapeHTML(task.status)}">${escapeHTML(task.status)}</span><small>${escapeHTML(task.id)} · ${escapeHTML(String(task.created_at || '').slice(0, 19).replace('T', ' '))}</small></div>
+      ${error}${audio}
+    </article>`;
+  }).join('') : '<div class="academy-empty">暂无任务。可在下方创建一条泰语 TTS 测试任务。</div>';
+
+  showDialog('任务中心', `
+    <div class="task-center">
+      <div class="panel-intro"><p>本地队列状态：<b>${connected ? 'SQLite 已连接' : '服务未连接'}</b>。执行 <code>python -m server.worker --loop</code> 处理 queued 任务。</p><button class="secondary-action" id="task-refresh">刷新</button></div>
+      <form id="task-create-form" class="task-create">
+        <input name="text" required placeholder="泰语旁白文本，例如：ประตูข้างหลัง แสงในฝ่ามือ" />
+        <input name="voice" value="d20a0d6f" aria-label="Voice ID" />
+        <select name="language"><option value="th">ไทย</option><option value="zh-CN">中文</option><option value="en">English</option></select>
+        <button type="submit" class="primary-action">创建 TTS 任务</button>
+      </form>
+      <div class="task-list">${rows}</div>
+      <div class="dialog-actions"><button class="secondary-action" data-close-dialog>关闭</button></div>
+    </div>`, () => {
+    dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
+    dialogContent.querySelector('#task-refresh')?.addEventListener('click', openTaskCenter);
+    dialogContent.querySelector('#task-create-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+      try {
+        const response = await fetch('/api/tasks', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kind: 'tts.speak', payload: { text: values.text, voice: values.voice, language: values.language } }),
+        });
+        if (!response.ok) throw new Error('create failed');
+        showToast('TTS 任务已进入队列，worker 启动后自动执行。');
+        openTaskCenter();
+      } catch { showToast('任务创建失败，请确认 python -m server.app 正在运行。'); }
+    });
+  });
+}
+
 function openInfoView(view) {
   if (view === 'assets') return openAssetLibrary();
   if (view === 'projects') return renderProjectList();
   if (view === 'history') return renderHistory();
+  if (view === 'tasks') return openTaskCenter();
   if (['enterprise', 'credits', 'membership'].includes(view)) return openCommerceView(view);
   const views = {
     plugins: ['插件', '插件菜单入口已按匿名页面采集复刻。此本地版本没有加载 LibTV 插件或第三方账户。'],

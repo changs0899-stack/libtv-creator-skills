@@ -59,6 +59,14 @@ try {
   check('author page', authorPanel);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
+  await value(`document.querySelector('[data-view="tasks"]').click()`);
+  await sleep(1200);
+  const taskState = await value(`({ open: document.querySelector('#app-dialog')?.open, title: document.querySelector('#dialog-title')?.textContent, text: document.querySelector('#dialog-content')?.innerText?.slice(0,220), buttons: document.querySelectorAll('[data-view="tasks"]').length })`);
+  console.log('TASK_STATE', JSON.stringify(taskState));
+  const taskCenter = await value(`Boolean(document.querySelector('.task-center'))`);
+  check('task center', taskCenter);
+  await value(`document.querySelector('[data-close-dialog]')?.click()`);
+
   await value(`document.querySelector('[data-view="academy"]').click()`);
   await sleep(500);
   const search = await value(`Boolean(document.querySelector('.academy-search'))`);
