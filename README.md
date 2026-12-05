@@ -159,6 +159,17 @@ python scripts/publish_snapshot.py --tag studio-snapshot-YYYYMMDD
 
 快照包包含 `MANIFEST.json`（文件 SHA-256），并排除 API key、JJLin 参考音频/权重及无关私有文件。版本变更记录写在 `examples/bangkok-door/VERSIONS.md`。
 
+## CI 启用
+
+`ci/ci.yml` 是开箱即用的测试工作流模板。当前 gh token 缺少 `workflow` scope，尚未写入 `.github/workflows/`。授权后执行：
+
+```bash
+gh auth refresh -h github.com -s workflow
+python scripts/sync_github.py
+```
+
+或在 GitHub 网页把 `ci/ci.yml` 复制到 `.github/workflows/ci.yml`。
+
 ## License
 
 MIT
