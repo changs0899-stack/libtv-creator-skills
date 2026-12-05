@@ -172,7 +172,16 @@ python -m server.app
 docker compose up --build
 ```
 
-提供 `/api/health`、学院进度读写、会员/积分目录、本地订单占位和客户端错误收集。订单状态固定为 `pending_payment`，不执行真实支付；数据库保存在 `server/data/studio.db` 或 Docker volume。
+提供 `/api/health`、学院进度读写、会员/积分目录、本地订单占位、项目/历史状态、资产元数据、任务队列和客户端错误收集。订单状态固定为 `pending_payment`，不执行真实支付；数据库保存在 `server/data/studio.db` 或 Docker volume。
+
+执行本地 TTS 队列任务（需 VoiceStudio 运行）：
+
+```bash
+python -m server.worker --once   # 处理一个 queued 任务
+python -m server.worker --loop   # 持续轮询
+```
+
+任务类型目前支持 `tts.speak`，参数为 `text`、`voice`、`language`、`duration`；产物写入 `server/data/artifacts/`，通过 `/api/artifacts/<task-id>.wav` 访问。其他生成类型保留为 failed/unsupported，待接 Provider。
 
 ## CI 启用
 

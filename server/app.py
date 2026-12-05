@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STATIC = ROOT / "replica" / "libtv-replica"
 DEFAULT_DB = Path(os.environ.get("STUDIO_DB", str(ROOT / "server" / "data" / "studio.db")))
+ARTIFACT_DIR = Path(os.environ.get("STUDIO_ARTIFACTS", str(DEFAULT_DB.parent / "artifacts")))
 
 CATALOG = {
     "currency": "CNY",
@@ -282,6 +283,18 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(200, {"tasks": list_tasks(self.db_path)})
         if path == "/api/assets":
             return self._json(200, {"assets": list_assets(self.db_path)})
+        if path.startswith("/api/artifacts/"):
+            name = Path(path.rsplit("/", 1)[-1]).name
+            file = ARTIFACT_DIR / name
+            if not file.is_file():
+                return self._json(404, {"ok": False, "error": "artifact not found"})
+            data = file.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/wav" if file.suffix == ".wav" else "application/octet-stream")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if path.startswith("/api/"):
             return self._json(404, {"ok": False, "error": "not_found"})
         return self._serve_static(path)

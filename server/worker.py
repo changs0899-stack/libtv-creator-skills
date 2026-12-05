@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Local task worker: executes queued TTS jobs through VoiceStudio.
+
+Usage:
+    python -m server.worker --once
+    python -m server.worker --loop
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+import wave
+from contextlib import closing
+from pathlib import Path
+
+from .app import DEFAULT_DB, db_connect, init_db, list_tasks, now_iso, update_task
+
+ARTIFACT_DIR = Path(os.environ.get("STUDIO_ARTIFACTS", str(DEFAULT_DB.parent / "artifacts")))
+VOICESTUDIO = os.environ.get("VOICESTUDIO_URL", "http://localhost:3900").rstrip("/")
+
+
+def claim_next(db_path: Path):
+    with closing(db_connect(db_path)) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute(
+            "SELECT * FROM tasks WHERE status='queued' ORDER BY created_at ASC LIMIT 1"
+        ).fetchone()
+        if not row:
+            conn.commit()
+            return None
+        task_id = row["id"]
+        conn.execute("UPDATE tasks SET status='running', updated_at=? WHERE id=?", (now_iso(), task_id))
+        conn.commit()
+    task = next(t for t in list_tasks(db_path) if t["id"] == task_id)
+    return task
+
+
+def synthesize_speech(text: str, voice: str, language: str, target: Path,
+                      duration: float | None = None, speed: float = 1.0) -> dict:
+    payload = {
+        "model": "omnivoice", "voice": voice, "input": text,
+        "language": language, "response_format": "wav", "speed": speed,
+    }
+    if duration:
+        payload["duration"] = duration
+    req = urllib.request.Request(
+        VOICESTUDIO + "/v1/audio/speech",
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Accept": "audio/wav"}, method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"VoiceStudio HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:1500]}") from e
+    if data[:4] != b"RIFF":
+        raise RuntimeError(f"VoiceStudio returned non-WAV data: {data[:300]!r}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    with wave.open(str(target), "rb") as w:
+        seconds = w.getnframes() / w.getframerate()
+        rate = w.getframerate()
+    return {"path": str(target), "seconds": round(seconds, 3), "sampleRate": rate,
+            "voice": voice, "language": language}
+
+
+def run_task(task: dict) -> dict:
+    if task["kind"] != "tts.speak":
+        raise ValueError(f"unsupported task kind: {task['kind']}")
+    payload = task["payload"]
+    text = str(payload.get("text") or "").strip()
+    if not text:
+        raise ValueError("tts.speak requires text")
+    target = ARTIFACT_DIR / f"{task['id']}.wav"
+    result = synthesize_speech(
+        text=text,
+        voice=str(payload.get("voice") or "d20a0d6f"),
+        language=str(payload.get("language") or "th"),
+        target=target,
+        duration=payload.get("duration"),
+        speed=float(payload.get("speed") or 1.0),
+    )
+    result["artifactUrl"] = f"/api/artifacts/{task['id']}.wav"
+    return result
+
+
+def run_once(db_path: Path = DEFAULT_DB):
+    init_db(db_path)
+    task = claim_next(db_path)
+    if not task:
+        return None
+    try:
+        result = run_task(task)
+        return update_task(db_path, task["id"], "completed", result=result, cost=0)
+    except Exception as e:
+        return update_task(db_path, task["id"], "failed", result={"error": repr(e)}, cost=0)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", default=str(DEFAULT_DB))
+    ap.add_argument("--once", action="store_true")
+    ap.add_argument("--loop", action="store_true")
+    ap.add_argument("--interval", type=float, default=3.0)
+    args = ap.parse_args()
+    db = Path(args.db)
+    if args.loop:
+        while True:
+            task = run_once(db)
+            if task:
+                print(json.dumps({"id": task["id"], "status": task["status"], "result": task["result"]}, ensure_ascii=False), flush=True)
+            time.sleep(args.interval)
+    else:
+        task = run_once(db)
+        if task:
+            print(json.dumps({"id": task["id"], "status": task["status"], "result": task["result"]}, ensure_ascii=False, indent=2))
+        else:
+            print("no queued tasks")
+
+
+if __name__ == "__main__":
+    main()

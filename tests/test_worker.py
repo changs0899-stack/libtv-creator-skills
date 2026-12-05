@@ -1,0 +1,38 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from server.app import create_task, init_db
+from server.worker import run_once
+
+
+class WorkerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db = Path(self.tmp.name) / "studio.db"
+        init_db(self.db)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_tts_task_completes(self):
+        task = create_task(self.db, "tts.speak", {"text": "สวัสดี", "voice": "demo0001", "language": "th"})
+        fake = {"path": "local.wav", "seconds": 1.2, "sampleRate": 24000}
+        with patch("server.worker.synthesize_speech", return_value=fake):
+            result = run_once(self.db)
+        self.assertEqual(result["id"], task["id"])
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["result"]["seconds"], 1.2)
+        self.assertIn("artifactUrl", result["result"])
+
+    def test_unknown_kind_fails(self):
+        task = create_task(self.db, "video.generate", {"prompt": "test"})
+        result = run_once(self.db)
+        self.assertEqual(result["id"], task["id"])
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("unsupported", result["result"]["error"])
+
+
+if __name__ == "__main__":
+    unittest.main()
