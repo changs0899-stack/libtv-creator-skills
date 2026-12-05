@@ -26,6 +26,14 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(result["result"]["seconds"], 1.2)
         self.assertIn("artifactUrl", result["result"])
 
+    def test_seedvc_dispatch(self):
+        task = create_task(self.db, "seedvc.convert", {"source": "guide-th.wav", "steps": 10})
+        fake = {"artifactUrl": "/api/artifacts/x.wav", "seconds": 3.2}
+        with patch("server.worker.run_seedvc", return_value=fake):
+            result = run_once(self.db)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["result"]["seconds"], 3.2)
+
     def test_unknown_kind_fails(self):
         task = create_task(self.db, "video.generate", {"prompt": "test"})
         result = run_once(self.db)

@@ -181,7 +181,12 @@ python -m server.worker --once   # 处理一个 queued 任务
 python -m server.worker --loop   # 持续轮询
 ```
 
-任务类型目前支持 `tts.speak`，参数为 `text`、`voice`、`language`、`duration`；产物写入 `server/data/artifacts/`，通过 `/api/artifacts/<task-id>.wav` 访问。其他生成类型保留为 failed/unsupported，待接 Provider。
+任务类型支持：
+
+- `tts.speak`：`text`、`voice`、`language`、`duration`；
+- `seedvc.convert`：`source`（干净人声 guide）、`steps`、可选 `target` / `checkpoint` / `config` / `semiTone`。
+
+产物写入 `server/data/artifacts/`，通过 `/api/artifacts/<task-id>.wav` 访问。其他生成类型保留为 failed/unsupported，待接 Provider。
 
 ## CI 启用
 

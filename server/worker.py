@@ -10,6 +10,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -68,10 +70,55 @@ def synthesize_speech(text: str, voice: str, language: str, target: Path,
             "voice": voice, "language": language}
 
 
+def run_seedvc(payload: dict, task_id: str) -> dict:
+    from studio.adapters.seed_vc import (
+        DEFAULT_CKPT, DEFAULT_CONFIG, DEFAULT_ROOT, DEFAULT_TARGET,
+        build_command, runtime_env,
+    )
+    source = Path(str(payload.get("source") or ""))
+    if not source.is_file():
+        raise ValueError(f"source vocal not found: {source}")
+    root = Path(str(payload.get("seedVcRoot") or DEFAULT_ROOT))
+    if not (root / "inference.py").is_file():
+        raise ValueError(f"Seed-VC checkout not found: {root}")
+    output_dir = ARTIFACT_DIR / f"{task_id}-svc"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    command = build_command(
+        source, output_dir,
+        checkpoint=Path(payload.get("checkpoint") or DEFAULT_CKPT),
+        config=Path(payload.get("config") or DEFAULT_CONFIG),
+        target=Path(payload.get("target") or DEFAULT_TARGET),
+        steps=int(payload.get("steps") or 30),
+        semi_tone=int(payload.get("semiTone") or 0),
+    )
+    completed = subprocess.run(
+        command, cwd=str(root), env=runtime_env(), capture_output=True,
+        text=True, encoding="utf-8", errors="replace", timeout=1200,
+    )
+    if completed.returncode != 0:
+        tail = (completed.stderr or completed.stdout or "")[-2500:]
+        raise RuntimeError(f"Seed-VC failed: {tail}")
+    wavs = sorted(output_dir.glob("*.wav"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not wavs:
+        raise RuntimeError("Seed-VC finished without a WAV artifact")
+    target = ARTIFACT_DIR / f"{task_id}.wav"
+    shutil.copy2(wavs[0], target)
+    with wave.open(str(target), "rb") as w:
+        seconds = w.getnframes() / w.getframerate()
+        rate = w.getframerate()
+    return {
+        "path": str(target), "seconds": round(seconds, 3), "sampleRate": rate,
+        "artifactUrl": f"/api/artifacts/{task_id}.wav",
+        "source": str(source), "steps": int(payload.get("steps") or 30),
+    }
+
+
 def run_task(task: dict) -> dict:
+    payload = task["payload"]
+    if task["kind"] == "seedvc.convert":
+        return run_seedvc(payload, task["id"])
     if task["kind"] != "tts.speak":
         raise ValueError(f"unsupported task kind: {task['kind']}")
-    payload = task["payload"]
     text = str(payload.get("text") or "").strip()
     if not text:
         raise ValueError("tts.speak requires text")

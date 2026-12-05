@@ -18,6 +18,7 @@
 - 任务队列已接入 VoiceStudio TTS worker：真实泰语任务完成并生成 3.63 秒 WAV，状态、时长和 artifact URL 回写；其他生成类型待 Provider 接入。
 - 启动时从 SQLite 恢复项目与历史，按 `updatedAt` 合并本地/远端版本；中英泰词条扩展到活动、商业化、排序和项目面板。
 - 顶栏新增任务中心：查看 queued/running/completed/failed 任务、播放 TTS 产物、创建泰语 TTS 任务并刷新队列。
+- worker 已支持 `seedvc.convert`：真实任务完成并输出 44.1kHz / 3.669 秒 WAV，失败回写与 artifact 下载复用同一队列。
 - 公开路由在窄屏下隐藏红包浮层；插件与公开页标题增加换行保护。
 - 已通过 `node --check`、学院列表/文章页无头浏览器 DOM 验证。
 - 待继续：活动规则正文/外链、精选真实分页/作品详情/作者页、全站响应式逐页复核。
