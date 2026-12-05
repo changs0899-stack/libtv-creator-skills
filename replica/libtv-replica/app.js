@@ -793,6 +793,11 @@ function renderActivityDetail(id) {
   const sample = activityWinnerSamples[id];
   const winners = window.LIBTV_ACTIVITY_AWARDS?.[id] || [];
   const image = 'assets/campaign-' + String(index + 1).padStart(2,'0') + '.webp';
+  const content = window.LIBTV_ACTIVITY_CONTENT?.[id];
+  let rules = '';
+  if (content?.markdown) {
+    rules = `<details class="event-rules"><summary><strong>活动规则全文</strong><span>${content.chars || content.markdown.length} 字 · 点击展开</span></summary><div class="academy-article-content">${renderAcademyMarkdown(content.markdown)}</div><a class="secondary-action" href="${escapeHTML(content.sourceUrl)}" target="_blank" rel="noopener noreferrer">查看官方活动页 ↗</a></details>`;
+  }
   let awards = '';
   if (state === '已颁奖') {
     awards = '<section class="event-results"><div class="section-title-row"><h2>获奖作品</h2><span>' + winners.length + ' 个作品</span></div>';
@@ -805,7 +810,7 @@ function renderActivityDetail(id) {
   } else if (state === '评审中') {
     awards = '<section class="event-results"><div class="event-results-empty">评审进行中，获奖作品结果尚未公布</div></section>';
   }
-  return '<button class="public-back" data-event-back>‹ <span>返回</span></button><article class="event-detail"><div class="event-cover"><img src="' + image + '" alt="' + escapeHTML(title) + '" /><span class="event-status">' + escapeHTML(state) + '</span></div><div class="event-detail-copy"><h1>' + escapeHTML(title) + '</h1><div class="event-facts"><span>活动时间：' + escapeHTML(date) + '</span><span class="event-status-text">' + escapeHTML(state) + '</span></div><p class="event-reward">' + escapeHTML(reward) + '</p><div class="event-actions"><button class="desktop-download" data-event-create>登录后报名 / 创作</button><a class="secondary-action" href="https://www.liblib.tv/activity/' + encodeURIComponent(id) + '" target="_blank" rel="noopener noreferrer">官方规则与报名 ↗</a></div><p class="event-sync-note">本地保存的是公开状态快照；完整规则正文、报名资格和实时状态以官方活动页为准。</p></div></article>' + awards;
+  return '<button class="public-back" data-event-back>‹ <span>返回</span></button><article class="event-detail"><div class="event-cover"><img src="' + image + '" alt="' + escapeHTML(title) + '" /><span class="event-status">' + escapeHTML(state) + '</span></div><div class="event-detail-copy"><h1>' + escapeHTML(title) + '</h1><div class="event-facts"><span>活动时间：' + escapeHTML(date) + '</span><span class="event-status-text">' + escapeHTML(state) + '</span></div><p class="event-reward">' + escapeHTML(reward) + '</p><div class="event-actions"><button class="desktop-download" data-event-create>登录后报名 / 创作</button><a class="secondary-action" href="https://www.liblib.tv/activity/' + encodeURIComponent(id) + '" target="_blank" rel="noopener noreferrer">官方规则与报名 ↗</a></div><p class="event-sync-note">本地保存的是公开状态快照；报名资格和实时状态以官方活动页为准。</p></div></article>' + rules + awards;
 }
 
 function renderAcademyInline(source) {
