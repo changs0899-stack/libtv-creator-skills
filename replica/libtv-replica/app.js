@@ -138,6 +138,41 @@ function closeDialog() {
   if (dialog.open) dialog.close();
 }
 
+function projectTimestamp(project) {
+  return Date.parse(project?.updatedAt || project?.createdAt || '') || 0;
+}
+
+function mergeProjects(local, remote) {
+  const byId = new Map((local || []).map((project) => [project.id, project]));
+  (remote || []).forEach((project) => {
+    if (!project?.id) return;
+    const current = byId.get(project.id);
+    if (!current || projectTimestamp(project) >= projectTimestamp(current)) byId.set(project.id, project);
+  });
+  return [...byId.values()].sort((a, b) => projectTimestamp(b) - projectTimestamp(a));
+}
+
+async function hydrateAppState() {
+  if (location.protocol === 'file:') return;
+  try {
+    const response = await fetch('/api/state/projects');
+    const payload = await response.json();
+    const remote = Array.isArray(payload.value) ? payload.value : [];
+    if (remote.length) {
+      projects = mergeProjects(projects, remote);
+      writeStore(storageKeys.projects, projects);
+      if (document.querySelector('.project-list')) renderProjectList();
+    }
+    const historyResponse = await fetch('/api/state/history');
+    const historyPayload = await historyResponse.json();
+    const remoteHistory = Array.isArray(historyPayload.value) ? historyPayload.value : [];
+    if (!historyEntries.length && remoteHistory.length) {
+      historyEntries = remoteHistory.slice(0, 30);
+      writeStore(storageKeys.history, historyEntries);
+    }
+  } catch {}
+}
+
 function syncAppState(key, value) {
   if (location.protocol === 'file:') return;
   fetch(`/api/state/${key}`, {
@@ -1361,3 +1396,4 @@ if (location.pathname !== '/') {
 }
 renderWorks();
 loadStoredAssets();
+hydrateAppState();
