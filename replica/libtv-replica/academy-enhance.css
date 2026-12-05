@@ -1,0 +1,32 @@
+/* Academy search / highlights and public-route responsive fixes */
+.academy-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0 18px}
+.academy-search{width:min(340px,100%);height:38px;padding:0 14px;border:1px solid #ffffff18;border-radius:11px;background:#1b1b1b;color:#f2f2f2;font:13px inherit;outline:none}
+.academy-search:focus{border-color:#08c5e8aa;box-shadow:0 0 0 3px #08c5e81c}
+.academy-search::placeholder{color:#777}
+.academy-categories{display:flex;gap:7px;flex-wrap:wrap}
+.academy-categories button{height:32px;padding:0 12px;border:1px solid #ffffff14;border-radius:16px;background:#1b1b1b;color:#aaa;font-size:11px}
+.academy-categories button.selected{border-color:#08c5e8;background:#08c5e8;color:#071317;font-weight:600}
+.tutorial-card[hidden]{display:none!important}
+.academy-empty,.academy-mine{margin:26px 0;padding:30px;border:1px dashed #ffffff1c;border-radius:16px;background:#171717;color:#aaa;text-align:center}
+.academy-mine h3{margin:0 0 8px;color:#fff;font-size:20px}
+.academy-mine p{margin:0 0 18px;font-size:13px;line-height:1.7}
+.academy-mine button{height:38px;padding:0 20px;border-radius:10px;background:#f2f2f2;color:#151515;font-weight:600}
+.academy-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.academy-highlights article{min-height:145px;padding:20px;border:1px solid #ffffff13;border-radius:16px;background:linear-gradient(145deg,#202c30,#191919)}
+.academy-highlights article>span{color:#09c9ee;font-size:11px;letter-spacing:.08em}
+.academy-highlights h3{margin:22px 0 7px;font-size:16px}
+.academy-highlights p{margin:0;color:#999;font-size:12px;line-height:1.7}
+body.public-route .red-packet{display:none}
+.plugin-hero h1,.public-hero h1{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:1100px){.academy-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .academy-tools{align-items:stretch;flex-direction:column;gap:10px;margin:13px 0 15px}
+  .academy-search{width:100%;height:36px}
+  .academy-categories{gap:6px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px;scrollbar-width:none}
+  .academy-categories::-webkit-scrollbar{display:none}
+  .academy-categories button{flex:none;height:30px;padding:0 10px;font-size:10px}
+  .academy-highlights{grid-template-columns:1fr;gap:10px}
+  .academy-highlights article{min-height:105px;padding:16px}
+  .academy-highlights h3{margin-top:13px}
+  .plugin-hero h1{font-size:25px;line-height:1.35}
+}

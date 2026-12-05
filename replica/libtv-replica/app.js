@@ -28,6 +28,10 @@ const skillTemplates = [
   ['音乐 MV', '按音乐情绪设计一支 30 秒 MV 的画面段落、色彩和转场节奏：'],
   ['镜头润色', '优化这段画面描述，让主体、构图、镜头运动、光线和风格更具体：'],
   ['故事梗概', '把这个点子扩写成有开端、转折和结尾的短片梗概：'],
+  ['角色三视图', '为锁定角色制作正面、侧面、背面三视图，固定脸型、发型、服装、配饰和一致性标记：'],
+  ['泰语本地化', '把这段中文脚本改写为自然泰语，按镜头时长压缩，并给出字幕、旁白和泰国文化适配建议：'],
+  ['中文歌转泰语', '保留原曲旋律与段落，把中文歌词译配成可演唱的泰语，并标注换气、重音和韵脚：'],
+  ['A/B/C 视频段', '把项目拆成 A/B/C 三段，分别绑定角色、场景、音频、运镜和口型，再合并为 30 秒成片：'],
 ];
 
 const storageKeys = {
@@ -848,6 +852,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   let outlet = document.querySelector('#public-page');
   if (!outlet) { outlet = document.createElement('main'); outlet.id = 'public-page'; outlet.className = 'public-page'; document.body.insertBefore(outlet, document.querySelector('.red-packet')); }
   const home = canonical === 'home' || path === '/';
+  document.body.classList.toggle('public-route', !home);
   main.hidden = !home;
   outlet.hidden = home;
   document.querySelector('#launch-overlay')?.classList.add('dismissed');
@@ -865,8 +870,9 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   outlet.querySelector('[data-event-create]')?.addEventListener('click', openLogin);
   outlet.querySelectorAll('[data-course-tab]').forEach((button) => button.addEventListener('click', () => {
     outlet.querySelectorAll('[data-course-tab]').forEach((tab) => tab.classList.toggle('selected', tab === button));
-    showToast(button.dataset.courseTab === 'mine' ? '我的课程需要登录授权后查看。' : '当前显示公开课程广场。');
+    showToast(button.dataset.courseTab === 'mine' ? '我的课程需要登录授权后查看。' : button.dataset.courseTab === 'highlights' ? '显示 LibTV 亮点功能。' : '当前显示公开课程广场。');
   }));
+  if (canonical === 'academy') setupAcademyTools(outlet);
   outlet.querySelector('[data-public-back]')?.addEventListener('click', () => navigatePublicPage('home'));
   outlet.querySelectorAll('[data-agent-choice]').forEach((button) => button.addEventListener('click', () => {
     outlet.querySelectorAll('[data-agent-choice]').forEach((item) => item.classList.toggle('selected', item === button));
@@ -875,6 +881,97 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
     const text = outlet.querySelector('.plugin-steps pre')?.textContent || '';
     try { await navigator.clipboard.writeText(text); showToast('安装说明已复制。'); }
     catch { showToast('请手动选择并复制安装说明。'); }
+  });
+}
+
+function setupAcademyTools(root) {
+  const grid = root.querySelector('.tutorial-grid');
+  const tabs = root.querySelector('.public-tabs');
+  if (!grid || !tabs || root.dataset.academyReady === '1') return;
+  root.dataset.academyReady = '1';
+
+  tabs.insertAdjacentHTML('beforeend', '<button data-course-tab="highlights">亮点功能</button>');
+  const tools = document.createElement('div');
+  tools.className = 'academy-tools';
+  const categories = ['全部', '基础教程', '视频功能', '图片功能', '音频功能', '文字功能'];
+  tools.innerHTML = `
+    <input class="academy-search" type="search" placeholder="搜索教程、模型或功能" aria-label="搜索学院教程" />
+    <div class="academy-categories">${categories.map((name, i) => `<button class="${i === 0 ? 'selected' : ''}" data-academy-category="${name}">${name}</button>`).join('')}</div>`;
+  tabs.after(tools);
+
+  const articles = window.LIBTV_ACADEMY_ARTICLES || [];
+  const cards = [...grid.querySelectorAll('.tutorial-card')];
+  cards.forEach((card, index) => {
+    const article = articles[index] || {};
+    const haystack = [article.title, article.summary, ...(article.tags || [])].join(' ').toLowerCase();
+    card.dataset.search = haystack;
+    card.dataset.tags = (article.tags || []).join('|');
+  });
+
+  const empty = document.createElement('div');
+  empty.className = 'academy-empty';
+  empty.hidden = true;
+  empty.textContent = '没有找到匹配的教程，换个关键词或分类试试。';
+  grid.after(empty);
+
+  const highlights = document.createElement('section');
+  highlights.className = 'academy-highlights';
+  highlights.hidden = true;
+  const featureItems = [
+    ['剧本与导演', '原创/改编、分镜拆解与镜头调度'],
+    ['角色造型室', '三视图、妆造、服装与一致性锁定'],
+    ['3D-BOX 导演台', '空间预演、机位、运动轨迹与多视角'],
+    ['分镜生成器', '批量分镜图、视频生成器组与失败重拍'],
+    ['智能剪辑', '字幕、节奏、混音与工程导出'],
+    ['音频与音色', '配音、声音克隆、音乐、音效与变速'],
+  ];
+  highlights.innerHTML = featureItems.map(([title, desc], i) => `<article><span>0${i + 1}</span><h3>${title}</h3><p>${desc}</p></article>`).join('');
+  grid.after(highlights);
+
+  const mine = document.createElement('div');
+  mine.className = 'academy-mine';
+  mine.hidden = true;
+  mine.innerHTML = '<h3>我的课程</h3><p>登录后查看已购课程、学习进度、练习素材和跟练记录。</p><button type="button">登录查看</button>';
+  grid.after(mine);
+  mine.querySelector('button').addEventListener('click', openLogin);
+
+  let category = '全部';
+  let query = '';
+  const applyFilters = () => {
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchQuery = !query || card.dataset.search.includes(query);
+      const matchCategory = category === '全部' || (card.dataset.tags || '').includes(category);
+      const show = matchQuery && matchCategory;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    empty.hidden = visible > 0;
+  };
+  tools.querySelector('.academy-search').addEventListener('input', (event) => {
+    query = event.target.value.trim().toLowerCase();
+    applyFilters();
+  });
+  tools.querySelectorAll('[data-academy-category]').forEach((button) => {
+    button.addEventListener('click', () => {
+      category = button.dataset.academyCategory;
+      tools.querySelectorAll('[data-academy-category]').forEach((item) => item.classList.toggle('selected', item === button));
+      applyFilters();
+    });
+  });
+
+  root.querySelectorAll('[data-course-tab]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.courseTab;
+      const square = mode === 'square';
+      const isHighlights = mode === 'highlights';
+      tools.hidden = !square;
+      grid.hidden = !square;
+      empty.hidden = true;
+      highlights.hidden = !isHighlights;
+      mine.hidden = mode !== 'mine';
+      if (square) applyFilters();
+    });
   });
 }
 
