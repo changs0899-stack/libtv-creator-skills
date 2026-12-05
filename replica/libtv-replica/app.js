@@ -1,0 +1,1054 @@
+const works = [
+  { title: '毛茸环球宇宙', author: '油条', image: 'assets/cover-01.webp', likes: 40, category: 'short' },
+  { title: '山海经', author: '郭同学AIGC', image: 'assets/cover-02.webp', likes: 58, category: 'video' },
+  { title: '搭把手', author: '两头人丨AI片场', image: 'assets/cover-03.webp', likes: 156, category: 'short' },
+  { title: '国风舞剧《上元诀》剧情概念篇预告', author: 'JuicyOrangeee', image: 'assets/cover-04.webp', likes: 54, category: 'video' },
+  { title: '《秋风起》原创国风MV', author: '曾小寻', image: 'assets/cover-05.webp', likes: 57, category: 'music' },
+  { title: 'My Name is Evan', author: '小胡的AI奇想', image: 'assets/cover-06.webp', likes: 87, category: 'video' },
+  { title: '发芽', author: '熙勐', image: 'assets/cover-07.webp', likes: 57, category: 'short' },
+  { title: '《告白日》', author: '舟游Joey', image: 'assets/cover-08.webp', likes: 24, category: 'music' },
+  { title: '“取”经', author: '野也也ouy', image: 'assets/cover-09.webp', likes: 46, category: 'short' },
+  { title: '甩不掉的毛茸茸', author: '叁小石', image: 'assets/cover-10.webp', likes: 114, category: 'video' },
+  { title: '《相思》', author: '米山药', image: 'assets/cover-11.webp', likes: 61, category: 'music' },
+  { title: '坐拢点', author: 'ZIv生成中', image: 'assets/cover-12.webp', likes: 17, category: 'short' },
+  { title: '看海的人', author: 'ZERO', image: 'assets/cover-13.webp', likes: 8, category: 'video' },
+  { title: 'ENDLESS', author: '方大钊', image: 'assets/cover-14.webp', likes: 15, category: 'music' },
+  { title: '东方未来复古', author: 'Beichen_', image: 'assets/cover-15.webp', likes: 34, category: 'short' },
+  { title: '替海点灯的人', author: '一元AIGC', image: 'assets/cover-16.webp', likes: 17, category: 'video' },
+  { title: '科幻电影短片《SASHA》', author: '胡小毅AIGC', image: 'assets/cover-17.webp', likes: 70, category: 'short' },
+  { title: '青城山下丨千年缘', author: 'Beichen_', image: 'assets/cover-18.webp', likes: 10, category: 'video' },
+  { title: '醉破人间假象真', author: '两头人丨AI片场', image: 'assets/cover-19.webp', likes: 51, category: 'video' },
+  { title: '《机关烬》', author: '一苛', image: 'assets/cover-20.webp', likes: 22, category: 'short' },
+];
+
+const skillTemplates = [
+  ['短片分镜', '把这个想法拆成 6 个连续镜头，写出景别、主体动作、运镜、光线和每镜时长：'],
+  ['角色设定', '为这个故事设计主角设定，保持脸型、发型、服装与配饰在不同镜头中一致：'],
+  ['产品广告', '把产品卖点改写成 15 秒广告脚本，包含开场钩子、镜头、字幕和结尾 CTA：'],
+  ['音乐 MV', '按音乐情绪设计一支 30 秒 MV 的画面段落、色彩和转场节奏：'],
+  ['镜头润色', '优化这段画面描述，让主体、构图、镜头运动、光线和风格更具体：'],
+  ['故事梗概', '把这个点子扩写成有开端、转折和结尾的短片梗概：'],
+];
+
+const storageKeys = {
+  projects: 'libtv-replica:projects',
+  history: 'libtv-replica:history',
+  likes: 'libtv-replica:likes',
+  profile: 'libtv-replica:profile',
+  model: 'libtv-replica:model',
+  mode: 'libtv-replica:mode',
+  promo: 'libtv-replica:promo-dismissed',
+  launchDismissed: 'libtv-replica:launch-dismissed',
+};
+
+const gallery = document.querySelector('#gallery');
+const toast = document.querySelector('#toast');
+const search = document.querySelector('#showcase-search');
+const promptField = document.querySelector('#prompt');
+const dialog = document.querySelector('#app-dialog');
+const dialogTitle = document.querySelector('#dialog-title');
+const dialogContent = document.querySelector('#dialog-content');
+const filePicker = document.querySelector('#file-picker');
+const backupPicker = document.querySelector('#backup-picker');
+const attachmentTray = document.querySelector('#attachments');
+let activeFilter = 'all';
+let visibleCount = 20;
+let toastTimer;
+let pendingUploads = [];
+let uploadedAssets = [];
+let projects = readStore(storageKeys.projects, []);
+let historyEntries = readStore(storageKeys.history, []);
+let likes = new Set(readStore(storageKeys.likes, []));
+let profile = readStore(storageKeys.profile, null);
+let selectedModel = readStore(storageKeys.model, 'SD 2.5 Flash');
+let selectedMode = readStore(storageKeys.mode, 'canvas');
+
+function readStore(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function newId() {
+  return globalThis.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    showToast('浏览器存储空间不足，部分内容未保存。');
+    return false;
+  }
+}
+
+function escapeHTML(value = '') {
+  return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 2400);
+}
+
+function showDialog(title, content, onReady) {
+  dialog.classList.remove('wide-dialog');
+  dialogTitle.textContent = title;
+  dialogContent.innerHTML = content;
+  if (!dialog.open) dialog.showModal();
+  onReady?.();
+}
+
+function closeDialog() {
+  if (dialog.open) dialog.close();
+}
+
+function saveProjects() {
+  writeStore(storageKeys.projects, projects);
+}
+
+function saveHistory() {
+  writeStore(storageKeys.history, historyEntries.slice(0, 30));
+}
+
+function dateLabel(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '时间未知';
+  return new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(date);
+}
+
+function renderWorks() {
+  const query = search.value.trim().toLowerCase();
+  const filtered = works.filter((work) => {
+    const matchesCategory = activeFilter === 'all'
+      || (activeFilter === 'viral' && work.likes >= 50)
+      || (activeFilter === 'canvas' && work.category === 'short')
+      || (activeFilter === 'ads' && work.category === 'video')
+      || (activeFilter === 'tutorial' && work.category === 'music')
+      || (activeFilter === 'king' && /机关烬|战舞者|青城山下/.test(work.title))
+      || (activeFilter === 'film' && work.category === 'video')
+      || (activeFilter === 'anime' && /山海经|姬小满|毛茸/.test(work.title))
+      || (activeFilter === 'life' && /发芽|告白日|相思|秋风起/.test(work.title));
+    const matchesQuery = !query || `${work.title} ${work.author}`.toLowerCase().includes(query);
+    return matchesCategory && matchesQuery;
+  }).slice(0, visibleCount);
+
+  if (!filtered.length) {
+    gallery.innerHTML = '<div class="gallery-empty">没有找到相关作品，试试其他关键词。</div>';
+    return;
+  }
+
+  gallery.innerHTML = filtered.map((work, index) => {
+    const liked = likes.has(work.title);
+    return `
+      <article class="work-card">
+        <div class="work-cover">
+          <img src="${work.image}" alt="${escapeHTML(work.title)}" loading="${index < 8 ? 'eager' : 'lazy'}" />
+          <div class="work-overlay"></div>
+          <button class="like-button ${liked ? 'liked' : ''}" aria-label="${liked ? '取消点赞' : '点赞'} ${escapeHTML(work.title)}" data-like="${escapeHTML(work.title)}"><span>${liked ? '♥' : '♡'}</span><b>${work.likes + (liked ? 1 : 0)}</b></button>
+          <button class="process-button" data-process="${escapeHTML(work.title)}">查看创作过程 ↗</button>
+        </div>
+        <div class="work-meta">
+          <div class="avatar" aria-hidden="true">${escapeHTML(work.author.slice(0, 1))}</div>
+          <div class="work-copy"><span class="work-title">${escapeHTML(work.title)}</span><span class="work-author">${escapeHTML(work.author)}</span></div>
+          <button class="card-menu" aria-label="更多选项" data-work-menu="${escapeHTML(work.title)}">···</button>
+        </div>
+      </article>`;
+  }).join('');
+
+  gallery.querySelectorAll('[data-like]').forEach((button) => button.addEventListener('click', () => {
+    const title = button.dataset.like;
+    likes.has(title) ? likes.delete(title) : likes.add(title);
+    writeStore(storageKeys.likes, [...likes]);
+    renderWorks();
+  }));
+  gallery.querySelectorAll('[data-process]').forEach((button) => button.addEventListener('click', () => openWorkDetails(button.dataset.process)));
+  gallery.querySelectorAll('[data-work-menu]').forEach((button) => button.addEventListener('click', () => openWorkDetails(button.dataset.workMenu)));
+}
+
+function createProject({ prompt = '', mode = selectedMode, model = selectedModel, attachments = [] } = {}) {
+  const title = prompt.trim().split(/[，。！？\n]/)[0].slice(0, 24) || '未命名创作';
+  const now = new Date().toISOString();
+  const project = { id: newId(), title, prompt, mode, model, attachments, aspectRatio: '9:16', storyboard: [], createdAt: now, updatedAt: now, status: '草稿' };
+  projects.unshift(project);
+  saveProjects();
+  return project;
+}
+
+function renderProjectList() {
+  const body = projects.length ? projects.map((project) => `
+    <article class="project-row">
+      <div class="project-thumb"><span>${project.mode === 'chat' ? '✧' : '▦'}</span></div>
+      <div class="project-info"><strong>${escapeHTML(project.title)}</strong><span>${escapeHTML(project.status)} · ${project.storyboard?.length || 0} 镜头 · ${escapeHTML(project.model)} · ${dateLabel(project.updatedAt)}</span></div>
+      <button class="panel-button" data-open-project="${escapeHTML(project.id)}">打开</button>
+    </article>`).join('') : '<div class="empty-state"><span class="empty-icon">▱</span><strong>还没有项目</strong><p>输入创作想法后保存为项目，草稿会保存在这台设备。</p></div>';
+  showDialog('我的项目', `
+    <div class="panel-intro"><p>本地项目保存在当前浏览器中，不会上传到云端。</p><div class="panel-actions"><button class="secondary-action" data-export-backup>导出备份</button><button class="secondary-action" data-import-backup>导入备份</button><button class="primary-action" data-new-project>＋ 新建项目</button></div></div>
+    <div class="project-list">${body}</div>
+    <div class="panel-footnote">本地体验模式 · ${projects.length} 个项目</div>`, () => {
+    dialogContent.querySelector('[data-new-project]').addEventListener('click', () => {
+      const project = createProject({ prompt: promptField.value, attachments: pendingUploads.map((item) => item.id) });
+      openProject(project.id);
+    });
+    dialogContent.querySelector('[data-export-backup]').addEventListener('click', exportBackup);
+    dialogContent.querySelector('[data-import-backup]').addEventListener('click', () => backupPicker.click());
+    dialogContent.querySelectorAll('[data-open-project]').forEach((button) => button.addEventListener('click', () => openProject(button.dataset.openProject)));
+  });
+}
+
+function openProject(id) {
+  const project = projects.find((item) => item.id === id);
+  if (!project) return renderProjectList();
+  showDialog(project.title, `
+    <form class="project-editor" data-project-form="${escapeHTML(project.id)}">
+      <label class="field-label">项目名称<input name="title" maxlength="60" value="${escapeHTML(project.title)}" /></label>
+      <label class="field-label">创作描述<textarea name="prompt" rows="5" placeholder="写下创作想法">${escapeHTML(project.prompt)}</textarea></label>
+      <label class="field-label">画幅比例<select name="aspectRatio"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 · 竖屏短视频</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 · 横屏视频</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 · 方形画面</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 · 竖版海报</option></select></label>
+      <div class="project-facts"><span>模式：${project.mode === 'chat' ? '对话创作' : '画布创作'}</span><span>模型：${escapeHTML(project.model)}</span><span>镜头：${project.storyboard?.length || 0}</span><span>状态：${escapeHTML(project.status)}</span></div>
+      <div class="project-next-step"><div><strong>导演台 / 分镜</strong><span>${project.storyboard?.length ? `${project.storyboard.length} 个镜头 · 可继续编辑` : '把创作描述整理成镜头草案'}</span></div><div><button class="secondary-action" type="button" data-generate-board="${escapeHTML(project.id)}">${project.storyboard?.length ? '重新生成草案' : '生成分镜草案'}</button><button class="primary-action" type="button" data-open-director="${escapeHTML(project.id)}">打开导演台</button></div></div>
+      <div class="dialog-actions spread"><button class="danger-action" type="button" data-delete-project="${escapeHTML(project.id)}">删除项目</button><div><button class="secondary-action" type="button" data-load-project="${escapeHTML(project.id)}">载入创作区</button><button class="primary-action" type="submit">保存</button></div></div>
+    </form>`, () => {
+    const form = dialogContent.querySelector('[data-project-form]');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      project.title = String(data.get('title')).trim() || '未命名创作';
+      project.prompt = String(data.get('prompt')).trim();
+      project.aspectRatio = String(data.get('aspectRatio'));
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      showToast('项目已保存在本地。');
+      renderProjectList();
+    });
+    dialogContent.querySelector('[data-delete-project]').addEventListener('click', () => {
+      projects = projects.filter((item) => item.id !== project.id);
+      saveProjects();
+      renderProjectList();
+      showToast('项目已删除。');
+    });
+    dialogContent.querySelector('[data-generate-board]').addEventListener('click', () => {
+      if (project.storyboard?.length && !window.confirm('重新生成会覆盖当前分镜编辑，继续吗？')) return;
+      project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
+      project.prompt = String(new FormData(form).get('prompt')).trim();
+      project.aspectRatio = String(new FormData(form).get('aspectRatio'));
+      project.storyboard = makeStoryboard(project.prompt);
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      openDirectorBoard(project.id);
+    });
+    dialogContent.querySelector('[data-open-director]').addEventListener('click', () => {
+      project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
+      project.prompt = String(new FormData(form).get('prompt')).trim();
+      project.aspectRatio = String(new FormData(form).get('aspectRatio'));
+      saveProjects();
+      openDirectorBoard(project.id);
+    });
+    dialogContent.querySelector('[data-load-project]').addEventListener('click', () => {
+      promptField.value = project.prompt;
+      setMode(project.mode);
+      setModel(project.model, false);
+      closeDialog();
+      document.querySelector('#create').scrollIntoView({ behavior: 'smooth' });
+      showToast('项目描述已载入创作区。');
+    });
+  });
+}
+
+function makeStoryboard(prompt) {
+  const text = prompt.trim();
+  const fragments = text
+    ? text.split(/[。！？；;\n]+/).map((part) => part.trim()).filter(Boolean).slice(0, 6)
+    : [];
+  const beats = fragments.length ? fragments : ['建立故事的环境与氛围', '主体出场并开始行动', '用关键细节推进情绪', '收束画面并留下记忆点'];
+  const shotSizes = ['远景', '中景', '近景', '特写', '中景', '全景'];
+  const cameraMoves = ['缓慢推进', '跟随主体移动', '轻微横移', '停留在关键细节', '缓慢拉远', '平稳定镜'];
+  return beats.map((beat, index) => ({
+    id: newId(),
+    scene: `段落 ${index + 1}`,
+    visual: fragments.length ? `呈现：${beat}` : beat,
+    shotSize: shotSizes[index % shotSizes.length],
+    movement: cameraMoves[index % cameraMoves.length],
+    seconds: index === 0 ? 4 : 3,
+    note: '',
+  }));
+}
+
+function createShot(index) {
+  return { id: newId(), scene: `段落 ${index + 1}`, visual: '补充主体、动作、环境和画面重点。', shotSize: '中景', movement: '缓慢推进', seconds: 3, note: '' };
+}
+
+function storyboardMarkdown(project) {
+  const rows = (project.storyboard || []).map((shot, index) => [
+    `镜头 ${index + 1}`,
+    shot.scene,
+    `${Math.max(1, Number(shot.seconds) || 1)} 秒`,
+    shot.shotSize,
+    shot.movement,
+    shot.visual,
+    shot.note || '',
+  ].map((cell) => String(cell).replace(/[|\r\n]+/g, ' ')));
+  return [
+    `# ${project.title} · 分镜稿`,
+    '',
+    `- 画幅：${project.aspectRatio || '9:16'}`,
+    `- 参考模型：${project.model}`,
+    `- 总时长：${(project.storyboard || []).reduce((total, shot) => total + Math.max(1, Number(shot.seconds) || 1), 0)} 秒`,
+    '- 说明：本稿由本地模板整理，需人工确认；不是 AI 生成结果。',
+    '',
+    '| 镜头 | 段落 | 时长 | 景别 | 运镜 | 画面描述 | 备注 / 字幕 |',
+    '| --- | --- | ---: | --- | --- | --- | --- |',
+    ...rows.map((row) => `| ${row.join(' | ')} |`),
+    '',
+  ].join('\n');
+}
+
+function exportStoryboard(project) {
+  const blob = new Blob([storyboardMarkdown(project)], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `storyboard-${project.id}.md`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('分镜稿已导出为 Markdown。');
+}
+
+function openDirectorBoard(id) {
+  const project = projects.find((item) => item.id === id);
+  if (!project) return renderProjectList();
+  if (!Array.isArray(project.storyboard)) project.storyboard = [];
+  const attachedAssets = uploadedAssets.filter((asset) => (project.attachments || []).includes(asset.id));
+  const assetOptions = attachedAssets.map((asset) => `<option value="${escapeHTML(asset.id)}">${escapeHTML(asset.name)}</option>`).join('');
+  const totalSeconds = project.storyboard.reduce((total, shot) => total + Math.max(1, Number(shot.seconds) || 1), 0);
+  const cards = project.storyboard.map((shot, index) => `
+    <article class="shot-card" data-shot-card="${index}">
+      <header class="shot-card-header"><div class="shot-number">${String(index + 1).padStart(2, '0')}</div><div class="shot-card-title"><strong>镜头 ${index + 1}</strong><span>${Math.max(1, Number(shot.seconds) || 1)} 秒</span></div><div class="shot-order"><button type="button" aria-label="上移镜头" data-move-shot="${index}" data-direction="-1" ${index === 0 ? 'disabled' : ''}>↑</button><button type="button" aria-label="下移镜头" data-move-shot="${index}" data-direction="1" ${index === project.storyboard.length - 1 ? 'disabled' : ''}>↓</button><button type="button" class="shot-delete" aria-label="删除镜头" data-delete-shot="${index}">×</button></div></header>
+      <div class="shot-fields">
+        <label class="field-label">段落 / 情绪<input data-shot-index="${index}" data-shot-field="scene" maxlength="80" value="${escapeHTML(shot.scene || '')}" /></label>
+        <label class="field-label">画面描述<textarea data-shot-index="${index}" data-shot-field="visual" rows="3" placeholder="主体、动作、环境、光线">${escapeHTML(shot.visual || '')}</textarea></label>
+        <div class="shot-specs"><label class="field-label">景别<select data-shot-index="${index}" data-shot-field="shotSize">${['大远景', '远景', '全景', '中景', '近景', '特写'].map((option) => `<option ${shot.shotSize === option ? 'selected' : ''}>${option}</option>`).join('')}</select></label><label class="field-label">时长（秒）<input data-shot-index="${index}" data-shot-field="seconds" type="number" min="1" max="30" value="${Math.min(30, Math.max(1, Number(shot.seconds) || 1))}" /></label></div>
+        <label class="field-label">运镜<input data-shot-index="${index}" data-shot-field="movement" maxlength="80" value="${escapeHTML(shot.movement || '')}" placeholder="固定、推近、跟拍…" /></label>
+        <label class="field-label">参考素材<select data-shot-index="${index}" data-shot-field="assetId"><option value="">不关联素材</option>${shot.assetId && !attachedAssets.some((asset) => asset.id === shot.assetId) ? '<option value="" disabled>原素材不在此浏览器</option>' : ''}${assetOptions.replace(`value="${escapeHTML(shot.assetId || '')}"`, `value="${escapeHTML(shot.assetId || '')}" selected`)}</select></label>
+        <label class="field-label">备注 / 字幕<input data-shot-index="${index}" data-shot-field="note" maxlength="160" value="${escapeHTML(shot.note || '')}" placeholder="可选" /></label>
+      </div>
+    </article>`).join('');
+  const timeline = project.storyboard.map((shot, index) => `<div class="timeline-segment" data-timeline-segment="${index}" title="镜头 ${index + 1} · ${Math.max(1, Number(shot.seconds) || 1)} 秒"><span>${index + 1}</span></div>`).join('');
+  showDialog(`${project.title} · 导演台`, `
+    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
+    <div class="board-config"><label class="field-label">画幅比例<select id="board-aspect"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 竖屏</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 横屏</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 方形</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 竖版</option></select></label><div class="board-total"><span>镜头数</span><strong id="board-shot-count">${project.storyboard.length}</strong></div><div class="board-total"><span>预估时长</span><strong id="board-total-seconds">${totalSeconds}s</strong></div><span class="template-disclaimer">模板草案，不是 AI 生成</span></div>
+    <div class="timeline-track" id="timeline-track">${timeline || '<span class="timeline-empty">添加镜头后显示时间线</span>'}</div>
+    <div class="shot-list" id="shot-list">${cards || '<div class="empty-state"><span class="empty-icon">▤</span><strong>还没有分镜</strong><p>可从项目描述生成模板草案，也可以直接添加镜头。</p></div>'}</div>`, () => {
+    const saveState = dialogContent.querySelector('#board-save-state');
+    const persist = () => {
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      saveState.textContent = '已保存';
+      updateBoardTotals(project);
+    };
+    dialogContent.querySelectorAll('[data-shot-field]').forEach((field) => {
+      field.addEventListener('input', () => {
+        const index = Number(field.dataset.shotIndex);
+        const name = field.dataset.shotField;
+        project.storyboard[index][name] = name === 'seconds' ? Math.min(30, Math.max(1, Number(field.value) || 1)) : field.value;
+        if (name === 'seconds') {
+          field.value = String(project.storyboard[index].seconds);
+          field.closest('.shot-card').querySelector('.shot-card-title span').textContent = `${project.storyboard[index].seconds} 秒`;
+        }
+        saveState.textContent = '保存中…';
+        persist();
+      });
+    });
+    dialogContent.querySelector('#board-aspect').addEventListener('change', (event) => { project.aspectRatio = event.target.value; persist(); });
+    dialogContent.querySelector('[data-add-shot]').addEventListener('click', () => {
+      project.storyboard.push(createShot(project.storyboard.length));
+      persist();
+      openDirectorBoard(project.id);
+    });
+    dialogContent.querySelector('[data-export-storyboard]').addEventListener('click', () => exportStoryboard(project));
+    dialogContent.querySelector('[data-board-back]').addEventListener('click', () => openProject(project.id));
+    dialogContent.querySelectorAll('[data-delete-shot]').forEach((button) => button.addEventListener('click', () => {
+      project.storyboard.splice(Number(button.dataset.deleteShot), 1);
+      persist();
+      openDirectorBoard(project.id);
+    }));
+    dialogContent.querySelectorAll('[data-move-shot]').forEach((button) => button.addEventListener('click', () => {
+      const index = Number(button.dataset.moveShot);
+      const target = index + Number(button.dataset.direction);
+      if (target < 0 || target >= project.storyboard.length) return;
+      [project.storyboard[index], project.storyboard[target]] = [project.storyboard[target], project.storyboard[index]];
+      persist();
+      openDirectorBoard(project.id);
+    }));
+  });
+  dialog.classList.add('wide-dialog');
+}
+
+function updateBoardTotals(project) {
+  const shots = project.storyboard || [];
+  const seconds = shots.reduce((total, shot) => total + Math.max(1, Number(shot.seconds) || 1), 0);
+  const count = dialogContent.querySelector('#board-shot-count');
+  const duration = dialogContent.querySelector('#board-total-seconds');
+  if (count) count.textContent = String(shots.length);
+  if (duration) duration.textContent = `${seconds}s`;
+  const track = dialogContent.querySelector('#timeline-track');
+  if (!track) return;
+  const total = Math.max(1, seconds);
+  track.querySelectorAll('[data-timeline-segment]').forEach((segment, index) => {
+    const shot = shots[index];
+    if (!shot) return;
+    segment.style.flexGrow = String(Math.max(1, Number(shot.seconds) || 1) / total * 100);
+    segment.title = `镜头 ${index + 1} · ${Math.max(1, Number(shot.seconds) || 1)} 秒`;
+    segment.querySelector('span').textContent = String(index + 1);
+  });
+}
+
+function renderHistory() {
+  const list = historyEntries.length ? historyEntries.map((entry, index) => `
+    <button class="history-row" data-history-index="${index}"><span class="history-mode">${entry.mode === 'chat' ? '✧' : '▦'}</span><span class="history-copy"><strong>${escapeHTML(entry.prompt || '空白创作')}</strong><small>${escapeHTML(entry.model)} · ${dateLabel(entry.createdAt)}</small></span><span class="history-arrow">↗</span></button>`).join('') : '<div class="empty-state"><span class="empty-icon">◷</span><strong>暂无创作记录</strong><p>提交创作描述后，这里会保留本地记录。</p></div>';
+  showDialog('创作记录', `<div class="history-list">${list}</div><div class="panel-footnote">最多保留最近 30 条 · 仅保存在本机</div>`, () => {
+    dialogContent.querySelectorAll('[data-history-index]').forEach((button) => button.addEventListener('click', () => {
+      const entry = historyEntries[Number(button.dataset.historyIndex)];
+      promptField.value = entry.prompt;
+      setMode(entry.mode);
+      setModel(entry.model, false);
+      closeDialog();
+      document.querySelector('#create').scrollIntoView({ behavior: 'smooth' });
+    }));
+  });
+}
+
+function setMode(mode) {
+  selectedMode = mode;
+  writeStore(storageKeys.mode, mode);
+  document.querySelectorAll('[data-mode]').forEach((button) => {
+    const selected = button.dataset.mode === mode;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-selected', String(selected));
+  });
+  promptField.placeholder = mode === 'chat'
+    ? '告诉 Agent 你想创作什么，它会陪你一步步完成…'
+    : '描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作';
+}
+
+function setModel(model, notify = true) {
+  selectedModel = model;
+  writeStore(storageKeys.model, model);
+  document.querySelectorAll('[data-model]').forEach((button) => button.classList.toggle('selected', button.dataset.model === model));
+  if (notify) showToast(`已选择 ${model}`);
+}
+
+function openSkills() {
+  const items = skillTemplates.map(([name, template], index) => `
+    <button class="skill-row" data-skill-index="${index}"><span class="skill-icon">✧</span><span><strong>${escapeHTML(name)}</strong><small>${escapeHTML(template.slice(0, 35))}…</small></span><span class="history-arrow">＋</span></button>`).join('');
+  showDialog('技能库', `<p class="dialog-lead">选择一个本地提示模板，插入创作描述后再自行修改。</p><div class="skill-list">${items}</div>`, () => {
+    dialogContent.querySelectorAll('[data-skill-index]').forEach((button) => button.addEventListener('click', () => {
+      const [name, template] = skillTemplates[Number(button.dataset.skillIndex)];
+      promptField.value = `${template}${promptField.value.trim()}`;
+      promptField.focus();
+      closeDialog();
+      showToast(`已插入「${name}」模板。`);
+    }));
+  });
+}
+
+function exportBackup() {
+  const backup = { format: 'libtv-replica-backup', version: 1, exportedAt: new Date().toISOString(), projects, history: historyEntries };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `libtv-local-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('项目和创作记录备份已导出。');
+}
+
+async function importBackup(file) {
+  try {
+    if (file.size > 5 * 1024 * 1024) throw new Error('备份文件不能超过 5 MB');
+    const backup = JSON.parse(await file.text());
+    if (backup.format !== 'libtv-replica-backup' || backup.version !== 1 || !Array.isArray(backup.projects)) {
+      throw new Error('备份格式不匹配');
+    }
+    const merged = new Map(projects.map((project) => [project.id, project]));
+    backup.projects.forEach((project) => {
+      if (project && typeof project.id === 'string' && typeof project.title === 'string') {
+        const now = new Date().toISOString();
+        const allowedRatios = ['9:16', '16:9', '1:1', '4:5'];
+        merged.set(project.id, {
+          mode: 'canvas', model: 'SD 2.5 Flash', prompt: '', status: '草稿', attachments: [], aspectRatio: '9:16', storyboard: [],
+          createdAt: now, updatedAt: now, ...project,
+          prompt: typeof project.prompt === 'string' ? project.prompt : '',
+          attachments: Array.isArray(project.attachments) ? project.attachments : [],
+          aspectRatio: allowedRatios.includes(project.aspectRatio) ? project.aspectRatio : '9:16',
+          storyboard: Array.isArray(project.storyboard) ? project.storyboard.filter((shot) => shot && typeof shot === 'object').map((shot, index) => ({ ...createShot(index), ...shot, id: typeof shot.id === 'string' ? shot.id : newId(), seconds: Math.min(30, Math.max(1, Number(shot.seconds) || 3)) })) : [],
+        });
+      }
+    });
+    projects = [...merged.values()].sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    if (Array.isArray(backup.history)) {
+      const records = new Map(historyEntries.map((entry) => [entry.id, entry]));
+      backup.history.forEach((entry) => {
+        if (entry && typeof entry.id === 'string' && typeof entry.prompt === 'string') records.set(entry.id, { mode: 'canvas', model: 'SD 2.5 Flash', createdAt: new Date().toISOString(), ...entry });
+      });
+      historyEntries = [...records.values()].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 30);
+      saveHistory();
+    }
+    saveProjects();
+    closeDialog();
+    showToast(`备份已合并：${projects.length} 个项目。`);
+    renderProjectList();
+  } catch (error) {
+    showToast(`无法导入备份：${error.message}`);
+  }
+}
+
+function openLogin() {
+  showDialog('注册 / 登录', `<div class="empty-state feature-empty"><span class="empty-icon">◉</span><strong>账号区域待授权</strong><p>真实登录和账号页面需要授权账号后再复刻。当前版本只保留公开首页和无需登录的本地演示。</p><button class="secondary-action" data-close-dialog>返回首页</button></div>`, () => {
+    dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
+  });
+}
+
+function syncProfileButton() {
+  document.querySelectorAll('.login-button').forEach((button) => { button.textContent = '注册/登录'; });
+}
+
+function openWorkDetails(title) {
+  const work = works.find((item) => item.title === title);
+  if (!work) return;
+  showDialog('作品详情', `
+    <div class="work-detail"><img src="${work.image}" alt="${escapeHTML(work.title)}" /><div class="work-detail-copy"><span class="section-kicker">LIBTV COMMUNITY</span><h3>${escapeHTML(work.title)}</h3><p>创作者：${escapeHTML(work.author)}</p><p>这是一条来自首页公开精选区的参考作品。本地版本尚未取得该作品的分镜或生成记录。</p><button class="primary-action" data-remix="${escapeHTML(work.title)}">在本地项目中参考</button></div></div>`, () => {
+    dialogContent.querySelector('[data-remix]').addEventListener('click', () => {
+      const project = createProject({ prompt: `参考作品《${work.title}》的视觉方向，创作一个原创短片。`, mode: 'canvas', model: selectedModel });
+      project.referenceTitle = work.title;
+      saveProjects();
+      closeDialog();
+      openProject(project.id);
+    });
+  });
+}
+
+function renderAttachmentTray() {
+  if (!pendingUploads.length) {
+    attachmentTray.innerHTML = '';
+    return;
+  }
+  attachmentTray.innerHTML = pendingUploads.map((item) => `
+    <div class="attachment-item"><span class="attachment-preview">${item.type.startsWith('image/') ? `<img src="${escapeHTML(item.url)}" alt="" />` : item.type.startsWith('video/') ? '▶' : '♫'}</span><span class="attachment-name">${escapeHTML(item.name)}</span><button type="button" aria-label="移除 ${escapeHTML(item.name)}" data-remove-attachment="${escapeHTML(item.id)}">×</button></div>`).join('');
+  attachmentTray.querySelectorAll('[data-remove-attachment]').forEach((button) => button.addEventListener('click', () => {
+    const removed = pendingUploads.find((item) => item.id === button.dataset.removeAttachment);
+    if (removed) URL.revokeObjectURL(removed.url);
+    pendingUploads = pendingUploads.filter((item) => item.id !== button.dataset.removeAttachment);
+    renderAttachmentTray();
+  }));
+}
+
+function openAssetLibrary() {
+  const list = uploadedAssets.length ? uploadedAssets.map((item) => `
+    <article class="asset-row"><span class="asset-preview">${item.type.startsWith('image/') ? `<img src="${escapeHTML(item.url)}" alt="" />` : item.type.startsWith('video/') ? '▶' : '♫'}</span><span class="asset-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.type || '文件')} · ${Math.max(1, Math.round(item.size / 1024))} KB</small></span><button class="secondary-action" data-use-asset="${escapeHTML(item.id)}">附加</button><button class="danger-icon" aria-label="删除素材" data-delete-asset="${escapeHTML(item.id)}">×</button></article>`).join('') : '<div class="empty-state"><span class="empty-icon">▧</span><strong>素材库是空的</strong><p>从创作区上传图片、视频或音频，它们会保存在当前设备。</p></div>';
+  showDialog('素材库', `<div class="panel-intro"><p>素材保存在当前浏览器的本地数据库中。</p><button class="primary-action" data-add-asset>＋ 上传素材</button></div><div class="asset-list">${list}</div>`, () => {
+    dialogContent.querySelector('[data-add-asset]').addEventListener('click', () => { closeDialog(); filePicker.click(); });
+    dialogContent.querySelectorAll('[data-use-asset]').forEach((button) => button.addEventListener('click', () => {
+      const asset = uploadedAssets.find((item) => item.id === button.dataset.useAsset);
+      if (asset && !pendingUploads.some((item) => item.id === asset.id)) pendingUploads.push(asset);
+      renderAttachmentTray();
+      closeDialog();
+      document.querySelector('#create').scrollIntoView({ behavior: 'smooth' });
+      showToast('素材已附加到当前创作。');
+    }));
+    dialogContent.querySelectorAll('[data-delete-asset]').forEach((button) => button.addEventListener('click', async () => {
+      await deleteStoredAsset(button.dataset.deleteAsset);
+      uploadedAssets = uploadedAssets.filter((item) => item.id !== button.dataset.deleteAsset);
+      pendingUploads = pendingUploads.filter((item) => item.id !== button.dataset.deleteAsset);
+      openAssetLibrary();
+    }));
+  });
+}
+
+let assetDbPromise;
+function openAssetDB() {
+  if (!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB unavailable'));
+  if (assetDbPromise) return assetDbPromise;
+  assetDbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open('libtv-replica-assets', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('uploads', { keyPath: 'id' });
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  return assetDbPromise;
+}
+
+async function storeAsset(file) {
+  const asset = { id: newId(), name: file.name, type: file.type, size: file.size, blob: file, createdAt: new Date().toISOString() };
+  try {
+    const db = await openAssetDB();
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction('uploads', 'readwrite');
+      transaction.objectStore('uploads').put(asset);
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error);
+    });
+  } catch {
+    asset.temporary = true;
+  }
+  asset.url = URL.createObjectURL(file);
+  uploadedAssets.unshift(asset);
+  return asset;
+}
+
+async function loadStoredAssets() {
+  try {
+    const db = await openAssetDB();
+    const records = await new Promise((resolve, reject) => {
+      const request = db.transaction('uploads', 'readonly').objectStore('uploads').getAll();
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    uploadedAssets = records.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((item) => ({ ...item, url: URL.createObjectURL(item.blob) }));
+  } catch {
+    uploadedAssets = [];
+  }
+}
+
+async function deleteStoredAsset(id) {
+  const asset = uploadedAssets.find((item) => item.id === id);
+  if (asset?.url) URL.revokeObjectURL(asset.url);
+  try {
+    const db = await openAssetDB();
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction('uploads', 'readwrite');
+      transaction.objectStore('uploads').delete(id);
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error);
+    });
+  } catch { /* The temporary in-memory asset is removed below. */ }
+}
+
+function openMoreMenu() {
+  showDialog('更多功能', `
+    <p class="dialog-lead">选择工具后会作为当前草稿的创作类型保存。</p>
+    <div class="tool-grid">
+      <button class="tool-tile" data-tool-model="视频生成"><span>▶</span><strong>视频生成</strong><small>选择创作类型</small></button>
+      <button class="tool-tile" data-tool-model="图片生成"><span>▧</span><strong>图片生成</strong><small>选择创作类型</small></button>
+      <button class="tool-tile" data-tool-model="音频生成"><span>♫</span><strong>音频生成</strong><small>选择创作类型</small></button>
+      <button class="tool-tile" data-tool-model="剧本生成"><span>▤</span><strong>剧本生成</strong><small>选择创作类型</small></button>
+      <button class="tool-tile" data-tool-model="智能剪辑"><span>✂</span><strong>智能剪辑</strong><small>选择创作类型</small></button>
+      <button class="tool-tile" data-view-in-dialog="assets"><span>▧</span><strong>素材库</strong><small>管理本地上传</small></button>
+      <button class="tool-tile" data-view-in-dialog="3d"><span>◇</span><strong>3D-BOX</strong><small>打开 3D 工作区</small></button>
+      <button class="tool-tile" data-action-in-dialog="history"><span>◷</span><strong>创作记录</strong><small>查看本地历史</small></button>
+      <button class="tool-tile" data-action-in-dialog="skills"><span>✧</span><strong>技能模板</strong><small>插入创作提示</small></button>
+      <button class="tool-tile" data-action-in-dialog="projects"><span>▱</span><strong>我的项目</strong><small>管理本地草稿</small></button>
+    </div>`, () => {
+    dialogContent.querySelectorAll('[data-tool-model]').forEach((button) => button.addEventListener('click', () => { setModel(button.dataset.toolModel); closeDialog(); }));
+    dialogContent.querySelector('[data-view-in-dialog="assets"]').addEventListener('click', openAssetLibrary);
+    dialogContent.querySelector('[data-view-in-dialog="3d"]').addEventListener('click', () => openInfoView('3d'));
+    dialogContent.querySelectorAll('[data-action-in-dialog]').forEach((button) => button.addEventListener('click', () => runAction(button.dataset.actionInDialog)));
+  });
+}
+
+function runAction(action) {
+  const publicRoutes = { academy: '/academy', challenge: '/activity', desktop: '/desktop', updates: '/feature-updates', plugins: '/plugin', '3d': '/3d-box' };
+  if (action === 'create') { navigatePublicPage('home'); return; }
+  if (publicRoutes[action]) { navigatePublicPage(action); return; }
+  if (action === 'mobile') { navigatePublicPage('mobile'); return; }
+  if (action === 'projects') return renderProjectList();
+  if (action === 'history') return renderHistory();
+  if (action === 'assets') return openAssetLibrary();
+  if (action === 'skills') return openSkills();
+  if (action === 'tools') return openMoreMenu();
+  if (action === 'login') return openLogin();
+  if (action === 'upload') return filePicker.click();
+  if (['enterprise', 'credits', 'membership'].includes(action)) return openInfoView(action);
+  if (action === 'featured') { navigatePublicPage('home'); document.querySelector('[data-filter="viral"]')?.click(); document.querySelector('#community')?.scrollIntoView({ behavior: 'smooth' }); return; }
+}
+
+const publicPages = {
+  activity: {
+    title: '挑战赛', subtitle: '参与创作活动，让好故事与好作品被更多人看见。',
+    cards: [
+      ['2026火山引擎原动力大会 · LibTV 独家论坛','预报名','全新创作体验 ×「抓马」计划，现场揭晓'],
+      ['LibTV × VOGUE 影像合伙人计划','进行中','🦋让想象入镜，让万物出片 | 十万现金&百万积分'],
+      ['LibTV 手机出大片挑战赛','进行中','💰20万元现金池 | 200万+积分算力 等你来拿'],
+      ['LibTV「首届手机AI黑客松」','预报名','一场围绕酒精、想象力与AI独立创作的午夜实验'],
+      ['拿手好戏，现在开课！｜LibTV 教学教程内容征集活动','进行中','把你的创作绝活分享给更多人'],
+      ['LibTV「抓马剧场」正式开场！','预报名','🐎让好故事成为千里马 | 爆款最高30万元激励'],
+      ['好作品，亮画布｜LibTV 宝藏画布发现计划','已颁奖','🎨 点击文档查看获奖作品 | 6.8万元现金&19万积分'],
+      ['抖音商城 × LibTV｜双十一毛茸茸节AI创作大赛','已颁奖','🧸 毛茸茸的奇妙世界 | 十万现金&百万积分'],
+      ['第八届海南岛国际电影节 · AI电影展','评审中','HIIFF·AIFLIMGALA ｜ 即刻投稿，共赴影像新生↗'],
+      ['LibTV × 蜜雪冰城 | 百变雪王杯AI创意大赛','已颁奖','❄️ 多重福利加码 | 百变雪王，由你定义'],
+      ['LibTV「X小时之后」AI短片黑客松','已颁奖','🎬 大咖云集，500,000+现金奖池等你来拿！'],
+      ['LibTV × 王者荣耀｜王者无界剧场计划','已颁奖','👑 150万现金奖池｜英雄故事，值得加冕'],
+      ['LibTV × 北京电影学院文学系｜「一场戏的诞生」','已颁奖','💡灯光就位，好戏开场 ｜8万+奖池等你挑战'],
+      ['LibTV「AI重制那头牛」大赛','已颁奖','🤪 越抽象，越有戏｜5 万+奖池等你来整活'],
+      ['LibTV × 游可爱｜瓦漫节·无畏契约觉醒计划','已颁奖','🚀 多重福利加码｜积分、现金、官方周边、赛事门票'],
+      ['LibTV Skill 导演大师赛','已颁奖','🥇 13万现金＋70万积分，等你的 Skill 一战封神'],
+      ['高德 × LibTV × 阿里云｜走，我们扫街去','已颁奖','🏆 15万丰厚奖池｜高德扫街榜活动来袭！'],
+      ['LibTVC｜广告“导演”请就位！','已颁奖','🎬 价值10万+奖池已就位，只等你的 Action'],
+      ['LibTV × 优酷 AI 漫剧「精卫计划」','已颁奖','千万算力+百万现金激励+非遗认证｜奖池拉满🔥'],
+      ['LibTV大乱斗｜vol.2《AI，想象和尖叫》','已颁奖','这一轮用 AI 释放脑洞，解锁丰厚算力'],
+    ],
+  },
+  academy: {
+    title: '学院', subtitle: '从基础操作到创作实战，学习 LibTV 的影像创作工具。',
+    course: 'LibTV x 黄白丨LibTV 的第一门 AI 课', courseDescription: '官方出品打破信息差，覆盖平台功能、智能工作流、短剧、广告、MV 等实战场景。干货技法结合真实案例，并提供开源画布与社群跟练。',
+    tutorials: [
+      ['「基础功能」画布与节点','15 min','画布，文本、图片、视频、音频节点'],['「热点速看」MAGI-2 功能介绍','10 min','MAGI-2 模型能力'],['「实用工具」LibTV 1.5 独家功能','12 min','剧本原创与改编、导演执导、角色造型室、创意片头、3D-BOX'],['「热点速看」Seedream 5.5 功能介绍','10 min','Seedream 5.5 模型能力'],['「热点速看」Kling 4.0 功能介绍','10 min','Kling 4.0 模型能力及 LibTV 1.5 工作流'],['「热点速看」Seedance 功能介绍','10 min','Seedance 2.5、真人素材和提示词优化'],['「实用工具」斜杠快捷功能','7 min','故事板、剧情推演、多机位、设定图、人像调节'],['「实用工具」图片节点功能','15 min','全景、多角度、打光、九宫格、图像编辑、标注、分镜组'],['「实用工具」视频节点功能','10 min','视频高清、片段重拍、智能续写、逐帧拉片、动作捕捉、音视频分离'],['「实用工具」音频节点功能','5 min','音频截取、变速、切分、音色克隆'],['「基础功能」工作流','10 min','工作流、打组、资产管理、智能引用'],['「进阶辅助」图像生成器','7 min','标记、风格、聚焦、摄像机控制'],['「进阶辅助」视频生成器','5 min','视频主体库、运镜预设'],['「进阶辅助」脚本节点','12 min','批量产出分镜和视频'],['「进阶辅助」3D导演台','15 min','角色模型、相机机位、多视角截图、运动轨迹、Blender 插件'],
+    ],
+  },
+  plugin: { title: 'LibTV Plugin，让你的 Agent 开始创作', subtitle: '借助 LibTV Plugin 自动化生成视频或图像。连接账户后，可让 Agent 协助生成图片、视频和整理创作素材。',
+    features: ['全模型调用生成','多资产管理提案','可控多场景生成'], agents: ['OpenAI','Claude','Claude Code','OpenClaw','Hermes','CodeBuddy','Plugin'] },
+  'feature-updates': { title: '版本更新记录', subtitle: '暂无版本更新记录。' },
+  desktop: { title: 'LibTV 桌面端，让创作在桌面延续', subtitle: '你熟悉的影视创作，原样搬上桌面。节点连线、图像视频生成、剪辑配音，在网页端怎么用，桌面端就怎么用。', features: [['灵感搜索','一句话描述风格、构图、运镜，从全球专业影视库精准搜索。'],['素材直连','直连本地 / NAS 素材文件夹，改动实时同步，团队同源。'],['软件调用','Agent 调度影视工业级工具，联动飞书文档与群聊。'],['本地模型','一键部署 H3 到本机，生成不耗积分。'],['智能剪辑','AI 自动加字幕、去水词，专业导出一步到位。']] },
+  mobile: { title: 'LibTV 移动端', subtitle: '无限画布，装进口袋，灵感来了，随时创作！', features: [['随时创作','手机随手创作，让灵感随时落地。'],['新用户福利','安装并登录最新版可领取 400 积分。']] },
+  '3d-box': { title: 'LibTV 3D-BOX · 你的专业影视空间', subtitle: 'Agent 轻松搭景，精准调度站位，手绘轨迹实现大片级运镜。', features: [['场景搭建','用 Agent 描述场景与空间需求，快速规划影视空间。'],['镜头调度','精准调度角色站位，编辑相机与运动轨迹。'],['画幅设置','支持 16:9 等常见画幅与生成工作流。']] },
+};
+
+const activityIds = [74,78,77,79,75,76,73,72,68,67,61,62,60,59,56,55,53,52,51,50];
+const activityDetailMeta = {
+  74:['预报名','2026.12.17 - 2026.12.18'],78:['进行中','2026.12.02 - 2026.12.20'],77:['进行中','2026.11.30 - 2027.01.03'],79:['预报名','2026.11.30 - 2026.12.15'],
+  75:['进行中','2026.11.20 - 2026.12.13'],76:['预报名','2026.11.20 - 2026.12.31'],73:['已颁奖','2026.11.02 - 2026.11.22'],72:['已颁奖','2026.10.22 - 2026.11.15'],
+  68:['评审中','2026.10.19 - 2026.12.07'],67:['已颁奖','2026.10.15 - 2026.10.26'],61:['已颁奖','2026.09.27 - 2026.09.30'],62:['已颁奖','2026.09.21 - 2026.11.22'],
+  60:['已颁奖','2026.08.24 - 2026.09.22'],59:['已颁奖','2026.08.18 - 2026.08.26'],56:['已颁奖','2026.07.31 - 2026.08.31'],55:['已颁奖','2026.07.23 - 2026.08.13'],
+  53:['已颁奖','2026.07.15 - 2026.08.15'],52:['已颁奖','2026.06.10 - 2026.07.08'],51:['已颁奖','2026.05.26 - 2026.06.30'],50:['已颁奖','2026.05.18 - 2026.06.01'],
+};
+const activityWinnerSamples = {
+  72:['带你闯入毛茸茸的世界','双十一毛茸茸节 AI 创作大赛 - 金奖','assets/winner-1.webp'],67:['未命名的画作','百变雪王杯 AI 创意大赛 - 金奖','assets/winner-2.webp'],
+  61:['抵达之前 From Begin To Begin','LibTV「X小时之后」AI短片黑客松 - 金奖','assets/winner-3.webp'],62:['孙尚香 英雄CG《孤海回声》','王者无界剧场计划 - 一等奖'],
+  60:['俺给土地爷办五保','一场戏的诞生 - 妙趣新声奖','assets/winner-5.webp'],59:['牛来-雪山决战之巅','AI重制那头牛大赛 - 特等奖','assets/winner-6.webp'],
+  56:['[墨武] 无畏契约手游新套装!','无畏契约觉醒计划 - 瓦漫金奖','assets/winner-7.webp'],53:['72小时极限创作《老爸的沙茶面》','走，我们扫街去 - 一城一味','assets/winner-8.webp'],
+  52:['艺术馆惊魂夜','广告导演请就位 - 创意TVC','assets/winner-9.webp'],51:['大龙凤Trailer｜龙船漂移','AI漫剧精卫计划 - S+级项目','assets/winner-10.webp'],50:['《Wrong Room》','大乱斗 vol.2 - 最佳画风','assets/winner-11.webp'],
+};
+
+function renderActivityDetail(id) {
+  const index = activityIds.indexOf(Number(id));
+  const item = publicPages.activity.cards[index];
+  if (!item) return '<section class="updates-empty"><h2>未找到该活动</h2><button class="secondary-action" data-event-back>返回挑战赛</button></section>';
+  const [title,status,reward] = item;
+  const [state,date] = activityDetailMeta[id] || [status,'活动时间待确认'];
+  const sample = activityWinnerSamples[id];
+  const winners = window.LIBTV_ACTIVITY_AWARDS?.[id] || [];
+  const image = 'assets/campaign-' + String(index + 1).padStart(2,'0') + '.webp';
+  let awards = '';
+  if (state === '已颁奖') {
+    awards = '<section class="event-results"><div class="section-title-row"><h2>获奖作品</h2><span>' + winners.length + ' 个作品</span></div>';
+    awards += winners.length ? '<div class="event-awards-grid">' + winners.map((work,index) => {
+      const imageUrl = work.coverUrl ? work.coverUrl + (work.coverUrl.includes('?') ? '&' : '?') + 'x-oss-process=image%2Fresize%2Cw_560%2Cm_lfit%2Fformat%2Cwebp' : image;
+      const badge = work.likes >= 1000000 ? '全网点赞100万+' : work.likes >= 300000 ? '全网点赞30万+' : work.likes >= 100000 ? '全网点赞10万+' : '';
+      return '<article class="award-card"><div class="award-cover"><img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(work.name) + '" loading="lazy" /><span>' + String(index+1).padStart(2,'0') + '</span></div><div class="award-copy"><h3>' + escapeHTML(work.name) + '</h3><p>' + escapeHTML(work.author) + '</p>' + (badge ? '<small>' + badge + '</small>' : '') + '</div></article>';
+    }).join('') + '</div>' : '<div class="event-results-empty">暂无获奖作品</div>';
+    awards += '</section>';
+  } else if (state === '评审中') {
+    awards = '<section class="event-results"><div class="event-results-empty">评审进行中，获奖作品结果尚未公布</div></section>';
+  }
+  return '<button class="public-back" data-event-back>‹ <span>返回</span></button><article class="event-detail"><div class="event-cover"><img src="' + image + '" alt="' + escapeHTML(title) + '" /><span class="event-status">' + escapeHTML(state) + '</span></div><div class="event-detail-copy"><h1>' + escapeHTML(title) + '</h1><div class="event-facts"><span>活动时间：' + escapeHTML(date) + '</span><span class="event-status-text">' + escapeHTML(state) + '</span></div><p class="event-reward">' + escapeHTML(reward) + '</p><button class="desktop-download" data-event-create>去创作</button></div></article>' + awards;
+}
+
+function renderAcademyInline(source) {
+  const links = [];
+  const tokenized = String(source).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_match, label, href) => {
+    let safeHref = '#';
+    try { if (new URL(href).protocol === 'https:') safeHref = href; } catch {}
+    const token = `ACADEMYLINK${links.length}TOKEN`;
+    links.push(`<a href="${escapeHTML(safeHref)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`);
+    return token;
+  });
+  return escapeHTML(tokenized)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/ACADEMYLINK(\d+)TOKEN/g, (_match, index) => links[Number(index)] || '');
+}
+
+function renderAcademyMarkdown(markdown) {
+  const media = [];
+  const hold = (type, url) => {
+    let safeUrl = '';
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.liblib.cloud')) safeUrl = parsed.href;
+    } catch {}
+    if (!safeUrl) return '';
+    const token = `ACADEMYMEDIA${media.length}TOKEN`;
+    media.push({ type, url: safeUrl });
+    return `\n\n${token}\n\n`;
+  };
+  const normalized = String(markdown || '')
+    .replace(/<video\b[^>]*src=["']([^"']+)["'][^>]*>[\s\S]*?<\/video>/gi, (_match, url) => hold('video', url))
+    .replace(/<img\b[^>]*src=["']([^"']+)["'][^>]*\/?>/gi, (_match, url) => hold('image', url))
+    .replace(/<\/?p\b[^>]*>/gi, '\n\n');
+  const blocks = [];
+  let paragraph = [];
+  let list = '';
+  const flushParagraph = () => {
+    if (paragraph.length) blocks.push(`<p>${paragraph.map(renderAcademyInline).join('<br>')}</p>`);
+    paragraph = [];
+  };
+  const flushList = () => { if (list) blocks.push(`</${list}>`); list = ''; };
+  for (const rawLine of normalized.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) { flushParagraph(); flushList(); continue; }
+    const mediaMatch = line.match(/^ACADEMYMEDIA(\d+)TOKEN$/);
+    if (mediaMatch) {
+      flushParagraph(); flushList();
+      const item = media[Number(mediaMatch[1])];
+      if (item?.type === 'image') blocks.push(`<figure class="academy-media"><img src="${escapeHTML(item.url)}" alt="学院教程配图" loading="lazy"></figure>`);
+      if (item?.type === 'video') blocks.push(`<figure class="academy-media"><video src="${escapeHTML(item.url)}" controls preload="metadata"></video></figure>`);
+      continue;
+    }
+    const heading = line.match(/^(#{1,4})\s+(.+)$/);
+    if (heading) {
+      flushParagraph(); flushList();
+      const level = Math.min(4, heading[1].length + 1);
+      blocks.push(`<h${level}>${renderAcademyInline(heading[2])}</h${level}>`);
+      continue;
+    }
+    if (/^[-*_]{3,}$/.test(line)) { flushParagraph(); flushList(); blocks.push('<hr>'); continue; }
+    const quote = line.match(/^>\s?(.*)$/);
+    if (quote) { flushParagraph(); flushList(); blocks.push(`<blockquote>${renderAcademyInline(quote[1])}</blockquote>`); continue; }
+    const bullet = line.match(/^[-*]\s+(.+)$/);
+    const ordered = line.match(/^\d+[.)、]\s+(.+)$/);
+    if (bullet || ordered) {
+      flushParagraph();
+      const needed = ordered ? 'ol' : 'ul';
+      if (list !== needed) { flushList(); blocks.push(`<${needed}>`); list = needed; }
+      blocks.push(`<li>${renderAcademyInline((ordered || bullet)[1])}</li>`);
+      continue;
+    }
+    flushList(); paragraph.push(line);
+  }
+  flushParagraph(); flushList();
+  return blocks.join('');
+}
+
+function renderAcademyArticle(articleId) {
+  const article = window.LIBTV_ACADEMY_ARTICLES?.find((item) => item.articleId === articleId);
+  if (!article) return '<section class="updates-empty"><h2>未找到该教程</h2><button class="secondary-action" data-article-back>返回学院</button></section>';
+  const tags = (article.tags || []).map((tag) => `<span>${escapeHTML(tag)}</span>`).join('');
+  return `<button class="public-back" data-article-back>‹ <span>返回学院</span></button>
+    <article class="academy-article">
+      <header class="academy-article-header"><span class="public-eyebrow">LIBTV ACADEMY · 公开教程</span><h1>${escapeHTML(article.title)}</h1><p>${escapeHTML(article.summary || '')}</p><div class="academy-article-meta"><span>阅读约 ${Number(article.readingMinutes) || 0} 分钟</span><span>访客可读</span></div><div class="academy-article-tags">${tags}</div></header>
+      <div class="academy-article-content">${renderAcademyMarkdown(article.contentMd)}</div>
+      <footer class="academy-article-footer"><button class="secondary-action" data-article-back>返回学院教程</button></footer>
+    </article>`;
+}
+
+function navigatePublicPage(page, push = true, activityId = null, academyArticleId = null, replace = false) {
+  const routes = { home: '/', activity: '/activity', academy: '/academy', challenge: '/activity', plugin: '/plugin', plugins: '/plugin', desktop: '/desktop', mobile: '/mobile', updates: '/feature-updates', 'feature-updates': '/feature-updates', '3d': '/3d-box', '3d-box': '/3d-box' };
+  const canonical = page === 'challenge' ? 'activity' : page === 'plugins' ? 'plugin' : page === 'updates' ? 'feature-updates' : page === '3d' ? '3d-box' : page;
+  const path = page === 'activity-detail' ? '/activity/' + activityId : page === 'academy-article' ? '/academy/article/' + academyArticleId : routes[page] || '/';
+  if (push && location.pathname !== path) history.pushState({ page: canonical }, '', path);
+  else if (replace && location.pathname !== path) history.replaceState({ page: canonical }, '', path);
+  const main = document.querySelector('main');
+  let outlet = document.querySelector('#public-page');
+  if (!outlet) { outlet = document.createElement('main'); outlet.id = 'public-page'; outlet.className = 'public-page'; document.body.insertBefore(outlet, document.querySelector('.red-packet')); }
+  const home = canonical === 'home' || path === '/';
+  main.hidden = !home;
+  outlet.hidden = home;
+  document.querySelector('#launch-overlay')?.classList.add('dismissed');
+  document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === canonical || ((canonical === 'activity' || canonical === 'activity-detail') && button.dataset.view === 'challenge') || (canonical === 'academy-article' && button.dataset.view === 'academy') || (canonical === 'plugin' && button.dataset.view === 'plugins')));
+  if (home) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const pageData = publicPages[canonical] || publicPages.home;
+  outlet.innerHTML = canonical === 'activity-detail' ? renderActivityDetail(activityId) : canonical === 'academy-article' ? renderAcademyArticle(academyArticleId) : renderPublicPage(canonical, pageData);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  outlet.querySelectorAll('[data-public-action="login-required"]').forEach((button) => button.addEventListener('click', openLogin));
+  outlet.querySelectorAll('[data-public-action="download-not-installed"]').forEach((button) => button.addEventListener('click', () => showToast('本地复刻不提供原站安装包下载。')));
+  outlet.querySelectorAll('[data-activity-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('activity-detail', true, Number(button.dataset.activityId))));
+  outlet.querySelectorAll('[data-tutorial-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy-article', true, null, button.dataset.tutorialId)));
+  outlet.querySelector('[data-event-back]')?.addEventListener('click', () => navigatePublicPage('challenge'));
+  outlet.querySelectorAll('[data-article-back]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy', false, null, null, true)));
+  outlet.querySelector('[data-event-create]')?.addEventListener('click', openLogin);
+  outlet.querySelectorAll('[data-course-tab]').forEach((button) => button.addEventListener('click', () => {
+    outlet.querySelectorAll('[data-course-tab]').forEach((tab) => tab.classList.toggle('selected', tab === button));
+    showToast(button.dataset.courseTab === 'mine' ? '我的课程需要登录授权后查看。' : '当前显示公开课程广场。');
+  }));
+  outlet.querySelector('[data-public-back]')?.addEventListener('click', () => navigatePublicPage('home'));
+  outlet.querySelectorAll('[data-agent-choice]').forEach((button) => button.addEventListener('click', () => {
+    outlet.querySelectorAll('[data-agent-choice]').forEach((item) => item.classList.toggle('selected', item === button));
+  }));
+  outlet.querySelector('[data-copy-plugin]')?.addEventListener('click', async () => {
+    const text = outlet.querySelector('.plugin-steps pre')?.textContent || '';
+    try { await navigator.clipboard.writeText(text); showToast('安装说明已复制。'); }
+    catch { showToast('请手动选择并复制安装说明。'); }
+  });
+}
+
+function renderPublicPage(page, data) {
+  const back = '<button class="public-back" data-public-back>‹ <span>返回首页</span></button>';
+  if (page === 'activity') return `${back}<section class="public-hero"><span class="public-eyebrow">LIBTV COMMUNITY</span><h1>${data.title}</h1><p>${data.subtitle}</p></section><div class="activity-grid">${data.cards.map(([title,status,description],index) => `<article class="activity-card"><div class="activity-art"><img src="assets/campaign-${String(index+1).padStart(2,'0')}.webp" alt="${escapeHTML(title)}" loading="lazy" /><span>${escapeHTML(status)}</span></div><div class="activity-copy"><h2>${escapeHTML(title)}</h2><p>${escapeHTML(description)}</p><button data-activity-id="${activityIds[index]}">查看活动 <b>↗</b></button></div></article>`).join('')}</div>`;
+  if (page === 'academy') {
+    const articles = window.LIBTV_ACADEMY_ARTICLES || [];
+    return `${back}<section class="public-hero"><span class="public-eyebrow">LIBTV ACADEMY</span><h1>${data.title}</h1><p>${data.subtitle}</p></section><div class="academy-course"><div class="academy-course-art"><img src="assets/feature-01.webp" alt="LibTV 的第一门 AI 课" /></div><div class="academy-course-copy"><span class="public-eyebrow">官方课程</span><h2>${escapeHTML(data.course)}</h2><p>${escapeHTML(data.courseDescription)}</p><strong>¥39 起</strong><button data-public-action="login-required">立即购买</button></div></div><div class="public-tabs"><button class="selected" data-course-tab="square">课程广场</button><button data-course-tab="mine">我的课程</button></div><div class="tutorial-grid">${articles.map((article,index) => `<article class="tutorial-card"><img src="assets/tutorial-${String(index+1).padStart(2,'0')}.webp" alt="${escapeHTML(article.title)}" loading="lazy" /><div><small>阅读 ${Number(article.readingMinutes) || 0} min</small><h3>${escapeHTML(article.title)}</h3><p>${escapeHTML(article.summary || '')}</p><button data-tutorial-id="${escapeHTML(article.articleId)}">阅读教程 ↗</button></div></article>`).join('')}</div>`;
+  }
+  if (page === 'plugin') return `${back}<section class="public-hero plugin-hero"><span class="public-eyebrow">LIBTV PLUGIN</span><h1>${data.title}</h1><p>${data.subtitle}</p><a class="public-guide" href="https://resonate.feishu.cn/" target="_blank" rel="noreferrer">查看使用指南 ↗</a></section><section class="plugin-setup"><h2>选择你使用的 Agent</h2><div class="agent-options">${data.agents.map((agent,index) => `<button class="agent-option ${index===0?'selected':''}" data-agent-choice>${escapeHTML(agent)}</button>`).join('')}</div><div class="plugin-steps"><article><b>1</b><h3>复制并发送给你的 Agent</h3><p>让你的 Agent 为你安装好 Plugin。</p><pre>帮我安装 LibTV Plugin，让我可以在这里创作影像。\n1. 添加插件目录：codex plugin marketplace add https://github.com/liblib-ai/marketplace.git --ref main\n2. 安装插件：codex plugin add libtv@libtv\n3. 新建任务后完成 LibTV 账户授权。</pre><button data-copy-plugin>复制安装说明</button></article><article><b>2</b><h3>连接账户，开始创作</h3><p>账户授权完成后，让 Agent 帮你生成图片、视频，或整理创作素材。此处只展示公开说明，不会启动安装或授权。</p></article></div><h2>看看 LibTV Plugin 能做什么</h2><div class="plugin-features">${data.features.map((item,index) => `<article><span>0${index+1}</span><h3>${escapeHTML(item)}</h3></article>`).join('')}</div></section>`;
+  if (page === 'feature-updates') return `${back}<section class="public-hero"><span class="public-eyebrow">RELEASE NOTES</span><h1>${data.title}</h1><p>${data.subtitle}</p></section><div class="updates-empty"><span>✦</span><h2>暂无版本更新记录</h2></div>`;
+  if (page === '3d-box') return `${back}<section class="public-hero box-hero"><span class="public-eyebrow">LIBTV 3D-BOX</span><h1>${data.title}</h1><p>${data.subtitle}</p></section><section class="box-workspace"><div class="box-create-panel"><div class="box-preview"><span class="box-grid-mark">▦</span><strong>LibTV 3D-BOX</strong><small>专业影视空间</small></div><div class="box-prompt"><label for="box-description">描述你的场景</label><textarea id="box-description" placeholder="描述空间、主体与镜头运动"></textarea><div class="box-controls"><label>画幅比例 <select><option>16:9</option><option>9:16</option><option>1:1</option></select></label><label>模式 <select><option>自动</option></select></label><button class="desktop-download" data-public-action="login-required">生成</button></div></div></div><div class="box-my"><h2>我的 3D-BOX</h2><div><span>▦</span><p>登录后查看和管理你的 3D-BOX 项目</p><button class="secondary-action" data-public-action="login-required">登录后查看你的 3D-BOX</button></div></div></section>`;
+  return `${back}<section class="public-hero desktop-hero"><span class="public-eyebrow">LIBTV STUDIO</span><h1>${escapeHTML(data.title)}</h1><p>${escapeHTML(data.subtitle)}</p><button class="desktop-download" data-public-action="download-not-installed">下载 MacOS 版 LibTV</button><small>安装登录最新版，立刻领取 600 积分奖励</small></section><section class="desktop-features"><h2>从灵感到交付，覆盖专业创作全链路</h2><p>充分发挥桌面端的性能和生态优势，带来优于 LibTV 网页端的创作体验。</p><div class="desktop-feature-grid">${data.features.map(([title,desc],i) => `<article><img src="assets/desktop-0${i+1}.webp" alt="${escapeHTML(title)}" loading="lazy" /><h3>${escapeHTML(title)}</h3><p>${escapeHTML(desc)}</p></article>`).join('')}</div><button class="desktop-download secondary-download" data-public-action="download-not-installed">开始你的本地影视创作</button></section>`;
+}
+
+function openInfoView(view) {
+  if (view === 'assets') return openAssetLibrary();
+  if (view === 'projects') return renderProjectList();
+  if (view === 'history') return renderHistory();
+  const views = {
+    plugins: ['插件', '插件菜单入口已按匿名页面采集复刻。此本地版本没有加载 LibTV 插件或第三方账户。'],
+    '3d': ['3D-BOX · MiniMax M4', '已观察到 3D-BOX 和 MiniMax M4 入口；具体工作区内容及生成流程尚未取得公开页面证据。'],
+    academy: ['学院 · 名导亲授', '首页公开入口可见。课程列表与课程详情页面尚未采集；登录或购买要求出现时会留在待办，不继续进入。'],
+    challenge: ['创作者挑战赛', '首页公开入口可见。活动列表和报名流程尚未采集；本地不提交报名。'],
+    mobile: ['LibTV 移动端', '无限画布，装进口袋，灵感来了，随时创作！下载送 400 积分。'],
+    desktop: ['LibTV 桌面端', '连接本地资产与工具，打造 AI 创作工作台。安装最新版送 600 积分。'],
+    updates: ['版本更新记录 · v1.5.1', '侧栏显示当前公开版本号 v1.5.1；更新记录详情还未采集。'],
+    enterprise: ['企业采购', '该入口可能需要联系或登录企业账户；本地只保留公开入口。'],
+    credits: ['积分超市', '积分账户与兑换页面需要授权账号，当前先保留入口。'],
+    membership: ['开通会员', '套餐购买、订单与支付需要授权账号，当前先保留入口。'],
+  };
+  const [title, description] = views[view] || views['3d'];
+  showDialog(title, `<div class="empty-state feature-empty"><span class="empty-icon">${view === 'plugins' ? '⌘' : view === 'academy' ? '♧' : view === 'mobile' ? '▯' : view === 'desktop' ? '▱' : '◇'}</span><strong>${escapeHTML(title)}</strong><p>${escapeHTML(description)}</p><button class="secondary-action" data-close-dialog>返回首页</button></div>`);
+  dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
+}
+
+async function handleFileSelection(files) {
+  const accepted = [...files].filter((file) => /^(image|video|audio)\//.test(file.type));
+  const rejected = files.length - accepted.length;
+  const oversized = accepted.filter((file) => file.size > 50 * 1024 * 1024);
+  const valid = accepted.filter((file) => file.size <= 50 * 1024 * 1024);
+  for (const file of valid) {
+    if (uploadedAssets.some((item) => item.name === file.name && item.size === file.size)) {
+      showToast(`${file.name} 已在素材库中。`);
+      continue;
+    }
+    const asset = await storeAsset(file);
+    pendingUploads.push(asset);
+  }
+  renderAttachmentTray();
+  if (rejected || oversized.length) showToast(`已跳过 ${rejected + oversized.length} 个不支持或超过 50 MB 的文件。`);
+  else if (valid.length) showToast(`已添加 ${valid.length} 个素材到本地素材库。`);
+}
+
+function submitCreation() {
+  const text = promptField.value.trim();
+  if (!text && !pendingUploads.length) {
+    promptField.focus();
+    showToast('先描述创作内容，或添加一个参考素材。');
+    return;
+  }
+  const attachmentIds = pendingUploads.map((item) => item.id);
+  const entry = { id: newId(), prompt: text, model: selectedModel, mode: selectedMode, createdAt: new Date().toISOString(), attachmentNames: pendingUploads.map((item) => item.name) };
+  historyEntries.unshift(entry);
+  historyEntries = historyEntries.slice(0, 30);
+  saveHistory();
+
+  if (selectedMode === 'chat') {
+    showDialog('本地 Agent 对话', `
+      <div class="chat-log">
+        <div class="chat-message user-message"><span class="chat-label">你</span><p>${escapeHTML(text || '请先查看我添加的参考素材。')}</p></div>
+        <div class="chat-message assistant-message"><span class="chat-label">本地演示 Agent</span><p>我已把这条需求保存到本地记录。当前版本没有连接语言模型服务；你可以继续补充人物、时长、视觉风格和镜头参考，再把整理好的描述保存为项目。</p><div class="chat-suggestions"><button data-suggestion="补充人物设定">补充人物设定</button><button data-suggestion="整理成分镜">整理成分镜</button><button data-suggestion="设置视频风格">设置视频风格</button></div></div>
+      </div><div class="dialog-actions spread"><span class="local-badge">${escapeHTML(selectedModel)} · 本地记录</span><button class="primary-action" data-save-chat>保存为项目</button></div>`, () => {
+      dialogContent.querySelectorAll('[data-suggestion]').forEach((button) => button.addEventListener('click', () => {
+        promptField.value = `${text}${text ? '\n\n' : ''}${button.dataset.suggestion}：`;
+        closeDialog();
+        promptField.focus();
+      }));
+      dialogContent.querySelector('[data-save-chat]').addEventListener('click', () => {
+        const project = createProject({ prompt: text, mode: 'chat', model: selectedModel, attachments: attachmentIds });
+        closeDialog();
+        openProject(project.id);
+      });
+    });
+  } else {
+    const project = createProject({ prompt: text, mode: selectedMode, model: selectedModel, attachments: attachmentIds });
+    showDialog('创作草稿已保存', `
+      <div class="creation-receipt"><span class="receipt-icon">✓</span><h3>${escapeHTML(project.title)}</h3><p>项目描述、模型选择${pendingUploads.length ? `和 ${pendingUploads.length} 个素材引用` : ''}已保存在本地。视频生成服务未连接，因此没有提交云端任务。</p><div class="receipt-facts"><span>${escapeHTML(selectedModel)}</span><span>画布创作</span><span>${dateLabel(project.createdAt)}</span></div><div class="dialog-actions"><button class="secondary-action" data-view-projects>查看项目</button><button class="primary-action" data-continue>继续创作</button></div></div>`, () => {
+      dialogContent.querySelector('[data-view-projects]').addEventListener('click', renderProjectList);
+      dialogContent.querySelector('[data-continue]').addEventListener('click', () => { closeDialog(); promptField.focus(); });
+    });
+  }
+  pendingUploads = [];
+  renderAttachmentTray();
+}
+
+document.querySelectorAll('[data-mode]').forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
+document.querySelectorAll('[data-model]').forEach((button) => button.addEventListener('click', () => setModel(button.dataset.model)));
+document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => {
+  activeFilter = button.dataset.filter;
+  visibleCount = 20;
+  document.querySelectorAll('[data-filter]').forEach((tab) => tab.classList.toggle('active', tab === button));
+  renderWorks();
+}));
+
+search.addEventListener('input', renderWorks);
+document.querySelector('[data-start]').addEventListener('click', submitCreation);
+document.querySelector('[data-load-more]').addEventListener('click', () => {
+  visibleCount = Math.min(works.length, visibleCount + 8);
+  renderWorks();
+  if (visibleCount >= works.length) showToast('已展示本地收集的全部精选作品。');
+});
+document.querySelector('[data-search-toggle]')?.addEventListener('click', () => {
+  search.focus();
+  document.querySelector('#showcase-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+document.querySelector('[data-dismiss-promo]').addEventListener('click', () => {
+  document.querySelector('.promo').remove();
+  writeStore(storageKeys.promo, true);
+});
+document.querySelector('[data-action="upload"]').addEventListener('click', () => filePicker.click());
+document.querySelector('[data-action="skills"]').addEventListener('click', openSkills);
+document.querySelector('[data-action="tools"]')?.addEventListener('click', openMoreMenu);
+document.querySelectorAll('[data-action="login"]').forEach((button) => button.addEventListener('click', openLogin));
+document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', (event) => {
+  event.preventDefault();
+  runAction(button.dataset.view);
+}));
+filePicker.addEventListener('change', async () => {
+  await handleFileSelection(filePicker.files);
+  filePicker.value = '';
+});
+backupPicker.addEventListener('change', async () => {
+  if (backupPicker.files[0]) await importBackup(backupPicker.files[0]);
+  backupPicker.value = '';
+});
+document.querySelector('[data-close-dialog]').addEventListener('click', closeDialog);
+document.querySelector('[data-dismiss-packet]')?.addEventListener('click', () => document.querySelector('.red-packet')?.remove());
+const launchOverlay = document.querySelector('#launch-overlay');
+const closeLaunch = () => { launchOverlay?.classList.add('dismissed'); writeStore(storageKeys.launchDismissed, true); };
+document.querySelector('[data-close-launch]')?.addEventListener('click', closeLaunch);
+launchOverlay?.addEventListener('click', (event) => { if (event.target === launchOverlay) closeLaunch(); });
+if (readStore(storageKeys.launchDismissed, false)) launchOverlay?.classList.add('dismissed');
+dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDialog(); });
+dialog.addEventListener('close', () => { dialogContent.innerHTML = ''; });
+document.addEventListener('keydown', (event) => {
+  if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+    event.preventDefault();
+    search.focus();
+  }
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') submitCreation();
+});
+
+window.addEventListener('popstate', () => {
+  const reverse = { '/':'home','/activity':'activity','/academy':'academy','/plugin':'plugin','/desktop':'desktop','/mobile':'mobile','/feature-updates':'feature-updates','/3d-box':'3d-box' };
+  const eventRoute = location.pathname.match(/^\/activity\/(\d+)$/);
+  const academyArticleRoute = location.pathname.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
+  if (eventRoute) navigatePublicPage('activity-detail', false, Number(eventRoute[1]));
+  else if (academyArticleRoute) navigatePublicPage('academy-article', false, null, academyArticleRoute[1]);
+  else navigatePublicPage(reverse[location.pathname] || 'home', false);
+});
+
+if (readStore(storageKeys.promo, false)) document.querySelector('.promo').remove();
+setMode(selectedMode);
+setModel(selectedModel, false);
+syncProfileButton();
+if (location.pathname !== '/') {
+  const initialRoute = { '/activity':'activity','/academy':'academy','/plugin':'plugin','/desktop':'desktop','/mobile':'mobile','/feature-updates':'feature-updates','/3d-box':'3d-box' }[location.pathname];
+  const eventRoute = location.pathname.match(/^\/activity\/(\d+)$/);
+  const academyArticleRoute = location.pathname.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
+  if (eventRoute) navigatePublicPage('activity-detail', false, Number(eventRoute[1]));
+  else if (academyArticleRoute) navigatePublicPage('academy-article', false, null, academyArticleRoute[1]);
+  else if (initialRoute) navigatePublicPage(initialRoute, false);
+}
+renderWorks();
+loadStoredAssets();

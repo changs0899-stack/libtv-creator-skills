@@ -1,0 +1,6166 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 2,
+      "complementary": 1,
+      "main": 1,
+      "navigation": 2
+    },
+    "lang": "zh",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "images": [
+      {
+        "h": 225,
+        "w": 400
+      },
+      {
+        "h": 442,
+        "w": 750
+      },
+      {
+        "h": 226,
+        "w": 400
+      },
+      {
+        "h": 221,
+        "w": 394
+      },
+      {
+        "h": 675,
+        "w": 1200
+      },
+      {
+        "h": 226,
+        "w": 400
+      },
+      {
+        "h": 226,
+        "w": 400
+      },
+      {
+        "h": 226,
+        "w": 400
+      },
+      {
+        "h": 225,
+        "w": 400
+      },
+      {
+        "h": 380,
+        "w": 696
+      },
+      {
+        "h": 225,
+        "w": 400
+      },
+      {
+        "h": 225,
+        "w": 400
+      },
+      {
+        "h": 226,
+        "w": 400
+      },
+      {
+        "h": 226,
+        "w": 400
+      },
+      {
+        "h": 225,
+        "w": 400
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 59,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 502,
+        "w": 900
+      },
+      {
+        "h": 85,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 508,
+        "w": 900
+      },
+      {
+        "h": 34,
+        "w": 60
+      },
+      {
+        "h": 384,
+        "w": 900
+      },
+      {
+        "h": 80,
+        "w": 60
+      },
+      {
+        "h": 1200,
+        "w": 900
+      },
+      {
+        "h": 41,
+        "w": 60
+      },
+      {
+        "h": 504,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 502,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 383,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 40,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 502,
+        "w": 900
+      },
+      {
+        "h": 80,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 132,
+        "w": 132
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 504,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 90,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 506,
+        "w": 900
+      },
+      {
+        "h": 80,
+        "w": 60
+      },
+      {
+        "h": 675,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 672,
+        "w": 900
+      },
+      {
+        "h": 60,
+        "w": 60
+      },
+      {
+        "h": 816,
+        "w": 1360
+      },
+      {
+        "h": 572,
+        "w": 280
+      },
+      {
+        "h": 0,
+        "w": 0
+      },
+      {
+        "h": 300,
+        "w": 300
+      }
+    ]
+  },
+  "design": {
+    "backgrounds": [
+      {
+        "count": 24,
+        "value": "#171717"
+      },
+      {
+        "count": 24,
+        "value": "#363636"
+      },
+      {
+        "count": 24,
+        "value": "#ffffff0f"
+      },
+      {
+        "count": 19,
+        "value": "#ffffff0d"
+      },
+      {
+        "count": 8,
+        "value": "#08b6dd1f"
+      },
+      {
+        "count": 7,
+        "value": "#121212"
+      },
+      {
+        "count": 7,
+        "value": "#ffffff"
+      },
+      {
+        "count": 7,
+        "value": "#ffffff59"
+      },
+      {
+        "count": 5,
+        "value": "#f7f7f7"
+      },
+      {
+        "count": 5,
+        "value": "#151515cc"
+      },
+      {
+        "count": 4,
+        "value": "#ffffffbf"
+      },
+      {
+        "count": 3,
+        "value": "#31d2f626"
+      },
+      {
+        "count": 3,
+        "value": "#ffffff17"
+      },
+      {
+        "count": 2,
+        "value": "#1f1f1f"
+      },
+      {
+        "count": 2,
+        "value": "#f871711a"
+      },
+      {
+        "count": 2,
+        "value": "#1f1f1fbf"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 50,
+        "value": "14px"
+      },
+      {
+        "count": 28,
+        "value": "13px"
+      },
+      {
+        "count": 25,
+        "value": "12px"
+      },
+      {
+        "count": 22,
+        "value": "11px"
+      },
+      {
+        "count": 11,
+        "value": "15px"
+      },
+      {
+        "count": 6,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "0px"
+      },
+      {
+        "count": 1,
+        "value": "28px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 81,
+        "value": "400"
+      },
+      {
+        "count": 49,
+        "value": "500"
+      },
+      {
+        "count": 14,
+        "value": "600"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 144,
+        "value": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", Inter, \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 2,
+        "value": "1480px"
+      },
+      {
+        "count": 2,
+        "value": "120px"
+      },
+      {
+        "count": 1,
+        "value": "1220px"
+      },
+      {
+        "count": 1,
+        "value": "220px"
+      },
+      {
+        "count": 1,
+        "value": "1124px"
+      },
+      {
+        "count": 1,
+        "value": "720px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 59,
+        "value": "9999px"
+      },
+      {
+        "count": 45,
+        "value": "16px"
+      },
+      {
+        "count": 17,
+        "value": "50%"
+      },
+      {
+        "count": 15,
+        "value": "6px"
+      },
+      {
+        "count": 15,
+        "value": "4px"
+      },
+      {
+        "count": 11,
+        "value": "8px"
+      },
+      {
+        "count": 8,
+        "value": "10px"
+      },
+      {
+        "count": 6,
+        "value": "12px"
+      },
+      {
+        "count": 2,
+        "value": "20px"
+      },
+      {
+        "count": 2,
+        "value": "24px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 9,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.05) 0px -4px 16px 0px inset"
+      },
+      {
+        "count": 5,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.08) 0px 0px 0px 1px"
+      },
+      {
+        "count": 2,
+        "value": "rgba(89, 224, 255, 0.12) 0px 4px 16px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.02) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 4px 8px -4px, rgba(0, 0, 0, 0.06) 0px 16px 24px -8px"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.12) 0px 0px 0px 1px inset"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.12) 0px 1.272px 15.265px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0.04) 0px 8px 16px -4px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px"
+      },
+      {
+        "count": 1,
+        "value": "rgba(255, 255, 255, 0) 0px 0px 1px 0px inset, color(srgb 0 0 0 / 0) 0px 1px 7px 0px inset"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 161,
+        "value": "4px"
+      },
+      {
+        "count": 146,
+        "value": "12px"
+      },
+      {
+        "count": 112,
+        "value": "8px"
+      },
+      {
+        "count": 78,
+        "value": "6px"
+      },
+      {
+        "count": 71,
+        "value": "2px"
+      },
+      {
+        "count": 23,
+        "value": "16px"
+      },
+      {
+        "count": 20,
+        "value": "10px"
+      },
+      {
+        "count": 11,
+        "value": "32px"
+      },
+      {
+        "count": 10,
+        "value": "3px"
+      },
+      {
+        "count": 10,
+        "value": "1px"
+      },
+      {
+        "count": 6,
+        "value": "20px"
+      },
+      {
+        "count": 5,
+        "value": "14px"
+      },
+      {
+        "count": 4,
+        "value": "40px"
+      },
+      {
+        "count": 3,
+        "value": "9px"
+      },
+      {
+        "count": 2,
+        "value": "11px"
+      },
+      {
+        "count": 2,
+        "value": "48px"
+      },
+      {
+        "count": 2,
+        "value": "7px"
+      },
+      {
+        "count": 2,
+        "value": "24px"
+      },
+      {
+        "count": 2,
+        "value": "45px"
+      },
+      {
+        "count": 2,
+        "value": "72px"
+      },
+      {
+        "count": 1,
+        "value": "13px"
+      },
+      {
+        "count": 1,
+        "value": "-8px"
+      },
+      {
+        "count": 1,
+        "value": "64px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 39,
+        "value": "#f7f7f7"
+      },
+      {
+        "count": 25,
+        "value": "#ffffff"
+      },
+      {
+        "count": 24,
+        "value": "#a8a8a8"
+      },
+      {
+        "count": 17,
+        "value": "#04caf6"
+      },
+      {
+        "count": 14,
+        "value": "#ffffff99"
+      },
+      {
+        "count": 10,
+        "value": "#04202f"
+      },
+      {
+        "count": 6,
+        "value": "#000000"
+      },
+      {
+        "count": 3,
+        "value": "#ffffff4d"
+      },
+      {
+        "count": 3,
+        "value": "#00313c"
+      },
+      {
+        "count": 2,
+        "value": "#f87171"
+      },
+      {
+        "count": 1,
+        "value": "#fb275d"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [
+    {
+      "level": 2,
+      "text": "最近上新"
+    },
+    {
+      "level": 2,
+      "text": "创作精选"
+    },
+    {
+      "level": 2,
+      "text": "LibTV 双端上线，随时随地开启创作"
+    }
+  ],
+  "lang": "zh",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "background": "#121212",
+          "h": 840,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "aside",
+          "w": 240,
+          "y": 60
+        },
+        {
+          "gap": 2,
+          "h": 168,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 216,
+          "y": 124
+        },
+        {
+          "gap": 2,
+          "h": 100,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 216,
+          "y": 334
+        },
+        {
+          "column": {
+            "max_w": 1480,
+            "pad": [
+              40,
+              40
+            ],
+            "w": 1200,
+            "x": 240
+          },
+          "h": 4005,
+          "heading": "最近上新",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 5,
+          "tag": "main",
+          "w": 1200,
+          "y": 60
+        },
+        {
+          "h": 64,
+          "pad": [
+            16,
+            0,
+            16,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 1120,
+          "y": 60
+        },
+        {
+          "background": "#1f1f1f",
+          "h": 270,
+          "pad": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 240,
+          "y": 618
+        },
+        {
+          "column": {
+            "max_w": 1124,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 1120,
+            "x": 280
+          },
+          "gap": 32,
+          "h": 380,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 1120,
+          "y": 194
+        },
+        {
+          "column": {
+            "max_w": 720,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 720,
+            "x": 480
+          },
+          "h": 52,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1120,
+          "y": 378
+        },
+        {
+          "h": 195,
+          "heading": "最近上新",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 5,
+          "tag": "section",
+          "w": 1120,
+          "y": 606
+        },
+        {
+          "h": 718,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 997,
+          "y": 91
+        },
+        {
+          "background": "#0a0a0a",
+          "h": 718,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 997,
+          "y": 91
+        },
+        {
+          "gap": 8,
+          "h": 136,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            64,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 997,
+          "y": 91
+        }
+      ],
+      "page_h": 4065,
+      "page_w": 1440,
+      "type": {
+        "body": 16,
+        "h1": 0,
+        "h2": 14,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "background": "#121212",
+          "h": 840,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "aside",
+          "w": 240,
+          "y": 60
+        },
+        {
+          "gap": 2,
+          "h": 168,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 216,
+          "y": 124
+        },
+        {
+          "gap": 2,
+          "h": 100,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "nav",
+          "w": 216,
+          "y": 334
+        },
+        {
+          "column": {
+            "max_w": 1480,
+            "pad": [
+              20,
+              20
+            ],
+            "w": 960,
+            "x": 240
+          },
+          "h": 7522,
+          "heading": "最近上新",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 5,
+          "tag": "main",
+          "w": 960,
+          "y": 60
+        },
+        {
+          "h": 64,
+          "pad": [
+            16,
+            0,
+            16,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 920,
+          "y": 60
+        },
+        {
+          "background": "#1f1f1f",
+          "h": 270,
+          "pad": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 240,
+          "y": 618
+        },
+        {
+          "column": {
+            "max_w": 1124,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 920,
+            "x": 260
+          },
+          "gap": 32,
+          "h": 352,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 920,
+          "y": 194
+        },
+        {
+          "column": {
+            "max_w": 720,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 720,
+            "x": 360
+          },
+          "h": 52,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 920,
+          "y": 350
+        },
+        {
+          "h": 172,
+          "heading": "最近上新",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 5,
+          "tag": "section",
+          "w": 920,
+          "y": 578
+        },
+        {
+          "h": 703,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 976,
+          "y": 99
+        },
+        {
+          "background": "#0a0a0a",
+          "h": 703,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 976,
+          "y": 99
+        },
+        {
+          "gap": 8,
+          "h": 133,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            64,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 976,
+          "y": 99
+        }
+      ],
+      "page_h": 7582,
+      "page_w": 1200,
+      "type": {
+        "body": 16,
+        "h1": 0,
+        "h2": 14,
+        "h3": 0
+      },
+      "width": 1024
+    },
+    {
+      "blocks": [
+        {
+          "column": {
+            "max_w": 1480,
+            "pad": [
+              20,
+              20
+            ],
+            "w": 390,
+            "x": 0
+          },
+          "h": 9610,
+          "heading": "最近上新",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "main",
+          "w": 390,
+          "y": 60
+        },
+        {
+          "h": 64,
+          "pad": [
+            16,
+            0,
+            16,
+            0
+          ],
+          "per_row": 2,
+          "tag": "header",
+          "w": 350,
+          "y": 60
+        },
+        {
+          "background": "#1f1f1f",
+          "h": 270,
+          "pad": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 240,
+          "y": 618
+        },
+        {
+          "column": {
+            "max_w": 1124,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "gap": 32,
+          "h": 480,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 3,
+          "tag": "section",
+          "w": 350,
+          "y": 194
+        },
+        {
+          "column": {
+            "max_w": 720,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 350,
+            "x": 20
+          },
+          "h": 52,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 350,
+          "y": 386
+        },
+        {
+          "h": 470,
+          "heading": "最近上新",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 350,
+          "y": 706
+        },
+        {
+          "h": 246,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 342,
+          "y": 327
+        },
+        {
+          "background": "#0a0a0a",
+          "h": 246,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 342,
+          "y": 327
+        },
+        {
+          "gap": 8,
+          "h": 47,
+          "heading": "LibTV 双端上线，随时随地开启创作",
+          "pad": [
+            64,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 342,
+          "y": 327
+        }
+      ],
+      "page_h": 9670,
+      "page_w": 390,
+      "type": {
+        "body": 16,
+        "h1": 0,
+        "h2": 14,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [],
+  "outline": [
+    {
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1392,
+        "y": 14
+      },
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 16,
+        "x": 1400,
+        "y": 21
+      },
+      "color": "#ffffff",
+      "depth": 9,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_b6inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#121212",
+      "box": {
+        "h": 840,
+        "w": 240,
+        "x": 0,
+        "y": 60
+      },
+      "color": "#f7f7f7",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "aside"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 83,
+        "x": 22,
+        "y": 85
+      },
+      "color": "#f7f7f7",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 83,
+        "x": 22,
+        "y": 85
+      },
+      "color": "#ffffff",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 168,
+        "w": 216,
+        "x": 12,
+        "y": 124
+      },
+      "color": "#f7f7f7",
+      "depth": 17,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "background": "#1f1f1ff2",
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 124
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "创作"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 131
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_12cqdb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 158
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "项目"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 165
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_ikqdb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 192
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "资产"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 199
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_isqdb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 226
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "3D-BOX MiniMax M4"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 233
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_j4qdb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 260
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "id": "mantine-ldzjrblph-target",
+      "tag": "button",
+      "text": "插件"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 267
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_incqdb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 204,
+        "y": 268
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_6ncqdb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 100,
+        "w": 216,
+        "x": 12,
+        "y": 334
+      },
+      "color": "#f7f7f7",
+      "depth": 17,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "nav"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 334
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "学院 名导亲授"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 341
+      },
+      "color": "#ffffff",
+      "depth": 21,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_9bdadb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 368
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "创作精选 全网爆款"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 375
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_9ladb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 402
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "创作者挑战赛"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 409
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_9tadb7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": -636,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/banner/1796021978865.png",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": -420,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/e8a6028962b2445b9667f9c00f039daa/72a0bc3c27e9cd103abe86fae38d014542bb79c0.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": -204,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/e8a6028962b2445b9667f9c00f039daa/0662eac766a532508452499e9552bec98577d0f0.png",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": 12,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/banner/1795420294540.png",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": 228,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/8244a30ac2e94d9289e7216922b50a09/b305a648ffb99486574b7c11cf44cb89b092a8c7.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": 444,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/banner/1794921186613.png",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": 660,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/e8a6028962b2445b9667f9c00f039daa/9c6898eafd3e0817d8daa48bfbd5b1c9b6bffb5e.png",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": 876,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/e8a6028962b2445b9667f9c00f039daa/ab56114f526b335bb836cf754afbd5903b3ef77c.png",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": 1092,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/banner/1796021978865.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 119,
+        "w": 216,
+        "x": 12,
+        "y": 653
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 68,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 81,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 94,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 107,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 120,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 133,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 146,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 13,
+        "w": 13,
+        "x": 159,
+        "y": 755
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "background": "#08b6dd3d",
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 786
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "font": "13px 400",
+      "id": "mantine-9kc7a01wk-target",
+      "tag": "button",
+      "text": "LibTV 移动端 送 400 积分"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 20,
+        "y": 793
+      },
+      "color": "#f7f7f7",
+      "depth": 11,
+      "font": "13px 400",
+      "id": "libtv-icon-_r_t0_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 820
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "LibTV 桌面端 送 600 积分"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 15,
+        "x": 22,
+        "y": 829
+      },
+      "color": "#ffffff",
+      "depth": 16,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_15n7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 216,
+        "x": 12,
+        "y": 854
+      },
+      "color": "#f7f7f7",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "版本更新记录 v1.5.1"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 21,
+        "y": 862
+      },
+      "color": "#ffffff",
+      "depth": 14,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_16n7inq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 3323,
+        "w": 1200,
+        "x": 240,
+        "y": 60
+      },
+      "color": "#f7f7f7",
+      "depth": 5,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 480,
+        "w": 1200,
+        "x": 240,
+        "y": 60
+      },
+      "color": "#f7f7f7",
+      "depth": 7,
+      "font": "16px 400",
+      "tag": "video"
+    },
+    {
+      "box": {
+        "h": 64,
+        "w": 1120,
+        "x": 280,
+        "y": 60
+      },
+      "color": "#f7f7f7",
+      "depth": 8,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 94,
+        "x": 935,
+        "y": 76
+      },
+      "color": "#ffffff",
+      "depth": 15,
+      "font": "13px 400",
+      "tag": "button",
+      "text": "企业采购"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 946,
+        "y": 84
+      },
+      "color": "#ffffff",
+      "depth": 16,
+      "font": "13px 400",
+      "id": "libtv-icon-_r_2j_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 94,
+        "x": 1037,
+        "y": 76
+      },
+      "color": "#ffffff",
+      "depth": 15,
+      "font": "13px 400",
+      "tag": "button",
+      "text": "积分超市"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 1048,
+        "y": 84
+      },
+      "color": "#04caf6",
+      "depth": 16,
+      "font": "13px 400",
+      "id": "libtv-icon-_r_2l_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 32,
+        "w": 172,
+        "x": 1139,
+        "y": 76
+      },
+      "color": "#ffffff",
+      "depth": 16,
+      "font": "13px 400",
+      "tag": "button",
+      "text": "开通会员 2.5Flash特惠"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 1150,
+        "y": 84
+      },
+      "color": "#04caf6",
+      "depth": 17,
+      "font": "13px 400",
+      "id": "libtv-icon-_r_je_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 32,
+        "w": 81,
+        "x": 1319,
+        "y": 76
+      },
+      "color": "#000000",
+      "depth": 14,
+      "font": "14px 500",
+      "tag": "button",
+      "text": "注册/登录"
+    },
+    {
+      "background": "#1f1f1f",
+      "box": {
+        "h": 270,
+        "w": 240,
+        "x": 1188,
+        "y": 618
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 130,
+        "w": 232,
+        "x": 1192,
+        "y": 622
+      },
+      "color": "#f7f7f7",
+      "depth": 15,
+      "font": "16px 400",
+      "src": "https://www.liblib.tv/assets/login-guide-cover.webp",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 30,
+        "w": 30,
+        "x": 1398,
+        "y": 618
+      },
+      "color": "#ffffff",
+      "depth": 14,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1406,
+        "y": 626
+      },
+      "color": "#ffffff",
+      "depth": 15,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_sp_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 200,
+        "x": 1208,
+        "y": 768
+      },
+      "color": "#ffffff",
+      "depth": 15,
+      "font": "16px 600",
+      "tag": "p",
+      "text": "新人限时红包 注册立领 100 积分"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 36,
+        "w": 208,
+        "x": 1204,
+        "y": 836
+      },
+      "color": "#000000",
+      "depth": 15,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "注册新用户"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1259,
+        "y": 845
+      },
+      "color": "#000000",
+      "depth": 17,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_sq_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#ffffff17",
+      "box": {
+        "h": 38,
+        "w": 250,
+        "x": 715,
+        "y": 124
+      },
+      "color": "#f7f7f7",
+      "depth": 8,
+      "font": "16px 400",
+      "role": "tablist",
+      "tag": "div",
+      "text": "画布创作 对话创作"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 123,
+        "x": 717,
+        "y": 126
+      },
+      "color": "#000000",
+      "depth": 9,
+      "font": "13px 500",
+      "id": "home-creation-tab-canvas",
+      "role": "tab",
+      "tag": "button",
+      "text": "画布创作"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 123,
+        "x": 840,
+        "y": 126
+      },
+      "color": "#ffffff99",
+      "depth": 9,
+      "font": "13px 500",
+      "id": "home-creation-tab-chat",
+      "role": "tab",
+      "tag": "button",
+      "text": "对话创作"
+    },
+    {
+      "box": {
+        "h": 380,
+        "w": 1120,
+        "x": 280,
+        "y": 194
+      },
+      "color": "#f7f7f7",
+      "depth": 9,
+      "font": "16px 400",
+      "id": "home-creation-panel-canvas",
+      "role": "tabpanel",
+      "tag": "div",
+      "text": "新建画布创作 描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作 限时6折 SD 2.5 Flash Wan 3.0 MAGI-2 Seedance 2.5 视频生成 图片生成 音频生成 剧本生成 NEW 智能剪辑"
+    },
+    {
+      "box": {
+        "h": 380,
+        "w": 1120,
+        "x": 280,
+        "y": 194
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "background": "#1f1f1fcc",
+      "box": {
+        "h": 152,
+        "w": 1120,
+        "x": 280,
+        "y": 194
+      },
+      "color": "#ffffff",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "新建画布创作"
+    },
+    {
+      "box": {
+        "h": 15,
+        "w": 15,
+        "x": 832,
+        "y": 252
+      },
+      "color": "#000000",
+      "depth": 15,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_1qldrinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 1120,
+        "x": 280,
+        "y": 378
+      },
+      "color": "#f7f7f7",
+      "depth": 11,
+      "display": "flex",
+      "flex": "row",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 720,
+        "x": 480,
+        "y": 378
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作"
+    },
+    {
+      "box": {
+        "h": 26,
+        "w": 26,
+        "x": 490,
+        "y": 389
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 26,
+        "w": 26,
+        "x": 494,
+        "y": 392
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1165,
+        "y": 395
+      },
+      "color": "#ffffff4d",
+      "depth": 15,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_r5drinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 280,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "限时6折 SD 2.5 Flash"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 405,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Wan 3.0"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 531,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "MAGI-2"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 656,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "Seedance 2.5"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 781,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "视频生成"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 828,
+        "y": 486
+      },
+      "color": "#f7f7f7",
+      "depth": 17,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_lalldrinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 907,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "图片生成"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 953,
+        "y": 486
+      },
+      "color": "#f7f7f7",
+      "depth": 17,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_lclldrinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 1032,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "音频生成"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 1079,
+        "y": 486
+      },
+      "color": "#f7f7f7",
+      "depth": 17,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_lelldrinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 1157,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "剧本生成"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 1204,
+        "y": 486
+      },
+      "color": "#f7f7f7",
+      "depth": 17,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_lglldrinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 86,
+        "w": 117,
+        "x": 1283,
+        "y": 470
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "NEW 智能剪辑"
+    },
+    {
+      "box": {
+        "h": 195,
+        "w": 1120,
+        "x": 280,
+        "y": 606
+      },
+      "color": "#f7f7f7",
+      "depth": 8,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 56,
+        "x": 280,
+        "y": 607
+      },
+      "color": "#ffffff",
+      "depth": 10,
+      "font": "14px 500",
+      "tag": "h2",
+      "text": "最近上新"
+    },
+    {
+      "box": {
+        "h": 159,
+        "w": 211,
+        "x": 280,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "LibTV的第一门AI视频课 课程上新"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 211,
+        "x": 280,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 15,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/d28c5951d0c242eb88d22a63ea3ec66a/eb0ed5ca06b068e36836ddabdcc82c6c37cc8dbf.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 159,
+        "w": 211,
+        "x": 507,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "手机出大片挑战赛 进行中"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 211,
+        "x": 507,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 15,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/fd362a979c5d4b88933b80ad8840f75b/7ec66ecb32ffc3edca8e9582a7635bb76daa1c83.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 159,
+        "w": 211,
+        "x": 734,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "LibTV 桌面端上线 送600积分"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 211,
+        "x": 734,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 15,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/44881ca52c184df08ee4d9731581646f/e4bab72e589062af16ba176f69aa59614dab606f.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 159,
+        "w": 211,
+        "x": 962,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "LibTV × VOGUE 影像合伙人计划 进行中"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 211,
+        "x": 962,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 15,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/ae93620a110f4bebbf8932e6a045ec4d/ab56114f526b335bb836cf754afbd5903b3ef77c.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 159,
+        "w": 211,
+        "x": 1189,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "SeedAudio 1.5 模型上新"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 119,
+        "w": 211,
+        "x": 1189,
+        "y": 642
+      },
+      "color": "#f7f7f7",
+      "depth": 15,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/d28c5951d0c242eb88d22a63ea3ec66a/7cd49da0b8fba5faef040a7f0ed091c9d709f9ed.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 56,
+        "x": 280,
+        "y": 838
+      },
+      "color": "#ffffff",
+      "depth": 12,
+      "font": "14px 500",
+      "tag": "h2",
+      "text": "创作精选"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 1192,
+        "y": 841
+      },
+      "color": "#ffffff99",
+      "depth": 15,
+      "font": "13px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 1192,
+        "y": 841
+      },
+      "color": "#ffffff99",
+      "depth": 16,
+      "font": "13px 400",
+      "id": "libtv-icon-_R_34qhrinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 180,
+        "x": 1212,
+        "y": 839
+      },
+      "color": "#ffffff",
+      "depth": 14,
+      "font": "13px 400",
+      "id": "base-ui-_R_74qhrinq8b9n59fivb_",
+      "name": "",
+      "placeholder": "搜索创作精选",
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 704,
+        "x": 280,
+        "y": 877
+      },
+      "color": "#f7f7f7",
+      "depth": 16,
+      "font": "16px 400",
+      "role": "tablist",
+      "tag": "div",
+      "text": "全部 全网爆款 精选画布 商业广告 教学教程 王者无界剧场计划 专业影视 动漫游戏 教育生活"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 26,
+        "x": 280,
+        "y": 877
+      },
+      "color": "#ffffff",
+      "depth": 17,
+      "font": "13px 500",
+      "role": "tab",
+      "tag": "button",
+      "text": "全部"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 70,
+        "x": 330,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "全网爆款"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 330,
+        "y": 880
+      },
+      "color": "#ffffff99",
+      "depth": 18,
+      "font": "13px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 52,
+        "x": 424,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "精选画布"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 52,
+        "x": 500,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "商业广告"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 52,
+        "x": 576,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "教学教程"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 104,
+        "x": 652,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "王者无界剧场计划"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 52,
+        "x": 780,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "专业影视"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 52,
+        "x": 856,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "动漫游戏"
+    },
+    {
+      "box": {
+        "h": 28,
+        "w": 52,
+        "x": 932,
+        "y": 877
+      },
+      "color": "#ffffff99",
+      "depth": 17,
+      "font": "13px 400",
+      "role": "tab",
+      "tag": "button",
+      "text": "教育生活"
+    },
+    {
+      "box": {
+        "h": 2390,
+        "w": 1120,
+        "x": 280,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "role": "list",
+      "tag": "div",
+      "text": "科幻电影短片《SASHA》 胡小毅AIGC 青城山下丨千年缘 Beichen_ 醉破人间假象真 两头人丨AI片场 《机关烬》 一苛 姬小满｜下山游历的姬小满，怎么就成了《战舞者》？ NamelessHound 云朵那么重 SSN木棽 雾隐镇EP02 SAYLESS 李清照VS所有人｜古人开麦 Rap Battle 全网点赞10万+ 喆FILM “取”经 野也也ouy 甩不掉的毛茸茸 叁小石 《相思"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 280,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "科幻电影短片《SASHA》 胡小毅AIGC"
+    },
+    {
+      "alt": "科幻电影短片《SASHA》",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 280,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/5b06fb8488324ba48707aabe8e52fd6c/4767a52e2ae8ae49759941f6db58087d8fcae1fd4725f0caaabf30ed122ab468.jfif",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "胡小毅AIGC",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/5b06fb8488324ba48707aabe8e52fd6c/fac107309725b16752213296134a8be742dc1cffd1625b8146c45450b4c5a71f.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 328,
+        "y": 2044
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1hu_",
+      "tag": "p",
+      "text": "科幻电影短片《SASHA》"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 328,
+        "y": 2068
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "胡小毅AIGC"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 544,
+        "y": 2045
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1i1_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 555,
+        "y": 2056
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1i2_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 564,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "青城山下丨千年缘 Beichen_"
+    },
+    {
+      "alt": "青城山下丨千年缘",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 564,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/57d6894524b04e64a67a3b58f19d3f01/7c6b18588379da926d0f69e7befc5ca9acf2f92d.jpg",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "Beichen_",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/57d6894524b04e64a67a3b58f19d3f01/07d1e7f7c0a152034cf1afd1198a976e5239112a43554d2a9287a8ff40323834.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 588,
+        "y": 2069
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 612,
+        "y": 2044
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1ij_",
+      "tag": "p",
+      "text": "青城山下丨千年缘"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 612,
+        "y": 2068
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "Beichen_"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 828,
+        "y": 2045
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1im_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 839,
+        "y": 2056
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1in_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 848,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "醉破人间假象真 两头人丨AI片场"
+    },
+    {
+      "alt": "醉破人间假象真",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 848,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/a6ec26653da51e90fabd4900a16a5533f7873f6d.png",
+      "tag": "img"
+    },
+    {
+      "background": "#151515cc",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1072,
+        "y": 1988
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "mantine-x415tljmo-target",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1081,
+        "y": 1997
+      },
+      "color": "#ffffff",
+      "depth": 21,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1sq_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "两头人丨AI片场",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/a4663829586248fea6592807722a4638/9feedf90f0220f5c2ae20c1415650396327dd1ffb695a75b6cab5fb3f232a303.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 872,
+        "y": 2069
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 896,
+        "y": 2044
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1j8_",
+      "tag": "p",
+      "text": "醉破人间假象真"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 896,
+        "y": 2068
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "两头人丨AI片场"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1112,
+        "y": 2045
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1jb_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1123,
+        "y": 2056
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1jc_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 1132,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "《机关烬》 一苛"
+    },
+    {
+      "alt": "《机关烬》",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 1132,
+        "y": 1881
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/6cab4a5aefd6428480ddc17c432e8554/5f171fbca7bc5944ced44b6537951f70f0d7f85a.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "一苛",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 2048
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/web/avatar/avatar1.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 1180,
+        "y": 2044
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1jq_",
+      "tag": "p",
+      "text": "《机关烬》"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 1180,
+        "y": 2068
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "一苛"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1396,
+        "y": 2045
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1jt_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1407,
+        "y": 2056
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1ju_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 280,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "姬小满｜下山游历的姬小满，怎么就成了《战舞者》？ NamelessHound"
+    },
+    {
+      "alt": "姬小满｜下山游历的姬小满，怎么就成了《战舞者》？",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 280,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/f58dcb5db67b40b98b042a2bce7c5a48/1d3cd7109c5f0a846b26723aee7ff40fdf62086e.jpg",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "NamelessHound",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/f58dcb5db67b40b98b042a2bce7c5a48/df853f99a3974861480c64b79a9d1f1e695eb0a8.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 328,
+        "y": 2283
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1ff_",
+      "tag": "p",
+      "text": "姬小满｜下山游历的姬小满，怎么就成了《战舞者》？"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 328,
+        "y": 2307
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "NamelessHound"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 544,
+        "y": 2284
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1fi_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 555,
+        "y": 2295
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1fj_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 564,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "云朵那么重 SSN木棽"
+    },
+    {
+      "alt": "云朵那么重",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 564,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/cd15e710c0a44175a4675f35363d80a5/4c5126f34ad2ed0a65cb7e77542ff50af7b70d63.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "SSN木棽",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/cd15e710c0a44175a4675f35363d80a5/4def8d65c4eff38c0d7211a0a667959152d25171ae26061cb2b0b129c2f57922.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 588,
+        "y": 2308
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 612,
+        "y": 2283
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1g4_",
+      "tag": "p",
+      "text": "云朵那么重"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 612,
+        "y": 2307
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "SSN木棽"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 828,
+        "y": 2284
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1g7_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 839,
+        "y": 2295
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1g8_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 848,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "雾隐镇EP02 SAYLESS"
+    },
+    {
+      "alt": "雾隐镇EP02",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 848,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/79b092db37fb4cc08fee2a9e3720947f/1033472456_51adbac7bf8c4175b40aa125f7bcd36a.png",
+      "tag": "img"
+    },
+    {
+      "background": "#151515cc",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1072,
+        "y": 2227
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "mantine-jaerg2mww-target",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1081,
+        "y": 2236
+      },
+      "color": "#ffffff",
+      "depth": 21,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1sc_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "SAYLESS",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/79b092db37fb4cc08fee2a9e3720947f/d3fe18886de5df2cf05b1dacd1ff583aae1e708eb3589d88c092dc3b7ef9a4a4.jpeg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 872,
+        "y": 2308
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 896,
+        "y": 2283
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1gp_",
+      "tag": "p",
+      "text": "雾隐镇EP02"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 896,
+        "y": 2307
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "SAYLESS"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1112,
+        "y": 2284
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1gs_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1123,
+        "y": 2295
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1gt_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 1132,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "李清照VS所有人｜古人开麦 Rap Battle 全网点赞10万+ 喆FILM"
+    },
+    {
+      "alt": "李清照VS所有人｜古人开麦 Rap Battle",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 1132,
+        "y": 2120
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/a0017827c72f4db795f6fcea81b788c3/6769c4bacb36a73db56bee6cd966cf7bcfd527b9.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "喆FILM",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 2287
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/a0017827c72f4db795f6fcea81b788c3/9d946fd52aa3050d27f3b40ac9f56e277d47ff033fe7968641719ebb529eabd9.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1156,
+        "y": 2308
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 1180,
+        "y": 2283
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1he_",
+      "tag": "p",
+      "text": "李清照VS所有人｜古人开麦 Rap Battle"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 128,
+        "x": 1268,
+        "y": 2308
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "喆FILM"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1396,
+        "y": 2285
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1hh_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1407,
+        "y": 2296
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1hi_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 280,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "“取”经 野也也ouy"
+    },
+    {
+      "alt": "“取”经",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 280,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/bb7e7d2505694c758925a12e523d5199/5da5310d134353229d1a4ff4918a7d9a57155805.jpg",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "野也也ouy",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/bb7e7d2505694c758925a12e523d5199/9b34905d07244ccb9d066fbdcedc3fbfe0aacf51dfd62d5fd549ef91fc634659.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 304,
+        "y": 1591
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 328,
+        "y": 1566
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2ah_",
+      "tag": "p",
+      "text": "“取”经"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 328,
+        "y": 1590
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "野也也ouy"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 544,
+        "y": 1567
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2ak_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 555,
+        "y": 1578
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2al_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 564,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "甩不掉的毛茸茸 叁小石"
+    },
+    {
+      "alt": "甩不掉的毛茸茸",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 564,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/279125a2003841f093717b2278585d77/7553b1d3b2802debded26bfbbfa0014ba83e6d8f.png",
+      "tag": "img"
+    },
+    {
+      "background": "#151515cc",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 788,
+        "y": 1510
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "mantine-os9mybtk2-target",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 797,
+        "y": 1519
+      },
+      "color": "#ffffff",
+      "depth": 21,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2i2_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "叁小石",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/279125a2003841f093717b2278585d77/3254f6ba7a08b4321ee516c397156063e4bd32439baa7e874ef68bc0b9e4e8bf.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 588,
+        "y": 1591
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 612,
+        "y": 1566
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2b8_",
+      "tag": "p",
+      "text": "甩不掉的毛茸茸"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 612,
+        "y": 1590
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "叁小石"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 828,
+        "y": 1567
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2bb_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 839,
+        "y": 1578
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2bc_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 848,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "《相思》 米山药"
+    },
+    {
+      "alt": "《相思》",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 848,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/1d48bd2a5f7c4ce3982534befb65f162/db3ff44947720e13114b2de5f4a292fed81d6220.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "米山药",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/1d48bd2a5f7c4ce3982534befb65f162/2724e0f4453b9388a3ae5e52cb96520ca55763fe.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 896,
+        "y": 1566
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2bq_",
+      "tag": "p",
+      "text": "《相思》"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 896,
+        "y": 1590
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "米山药"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1112,
+        "y": 1567
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2bt_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1123,
+        "y": 1578
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2bu_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 1132,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "坐拢点 ZIv生成中"
+    },
+    {
+      "alt": "坐拢点",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 1132,
+        "y": 1403
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/78bd407ec1984dab889c5cbbbd9cbc0f/200836166be13fe087329ac76b599c9f2a4cb0fb.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "ZIv生成中",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1570
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/78bd407ec1984dab889c5cbbbd9cbc0f/1d44ee0802b6cfef474ab76724a039a00d4cd3aa.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1156,
+        "y": 1591
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 1180,
+        "y": 1566
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2cf_",
+      "tag": "p",
+      "text": "坐拢点"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 1180,
+        "y": 1590
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "ZIv生成中"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1396,
+        "y": 1567
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2ci_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1407,
+        "y": 1578
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2cj_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 280,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "看海的人 ZERO"
+    },
+    {
+      "alt": "看海的人",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 280,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/63ace3a121d741e8af17355f9ef4a79c/e95a5ff19f1ce96942ad5d7754b417d6525d206e.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "ZERO",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/63ace3a121d741e8af17355f9ef4a79c/0c85b07d804c46e047cd05d8ae4f28d42395a8b740609e6334259614751ead68.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 304,
+        "y": 1830
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 328,
+        "y": 1805
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1cu_",
+      "tag": "p",
+      "text": "看海的人"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 328,
+        "y": 1829
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "ZERO"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 544,
+        "y": 1806
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1d1_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 555,
+        "y": 1817
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1d2_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 564,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "ENDLESS 方大钊"
+    },
+    {
+      "alt": "ENDLESS",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 564,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/70c71e5bc230402c8b1131bf452501b8/446ee1cb7f3f6af9e1e7c724234881a70a5c6271.JPG",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "方大钊",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/70c71e5bc230402c8b1131bf452501b8/2208410a160f992761e0537fa7cd82b30a7ed3a213cd82aa6d6a18128437bf1d.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 588,
+        "y": 1830
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 612,
+        "y": 1805
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1dj_",
+      "tag": "p",
+      "text": "ENDLESS"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 612,
+        "y": 1829
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "方大钊"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 828,
+        "y": 1806
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1dm_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 839,
+        "y": 1817
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1dn_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 848,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "东方未来复古 Beichen_"
+    },
+    {
+      "alt": "东方未来复古",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 848,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/57d6894524b04e64a67a3b58f19d3f01/6e4d32ea2613091bd0968ae387a33cceefb05544.jpg",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "Beichen_",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/57d6894524b04e64a67a3b58f19d3f01/07d1e7f7c0a152034cf1afd1198a976e5239112a43554d2a9287a8ff40323834.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 872,
+        "y": 1830
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 896,
+        "y": 1805
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1e8_",
+      "tag": "p",
+      "text": "东方未来复古"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 896,
+        "y": 1829
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "Beichen_"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1112,
+        "y": 1806
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1eb_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1123,
+        "y": 1817
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1ec_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 1132,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "替海点灯的人 一元AIGC"
+    },
+    {
+      "alt": "替海点灯的人",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 1132,
+        "y": 1642
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/b18c2b05e2764e28ab28e57b519697f0/e99587f78434a1d058872d4c4a146bfa983806f3.jpg",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "一元AIGC",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1809
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/web/image/ac8efd3f6ca0afe4078a8ac6fd37059263b4bb5e08a40a3dfda251e5f48c6008.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1156,
+        "y": 1830
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 1180,
+        "y": 1805
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_1et_",
+      "tag": "p",
+      "text": "替海点灯的人"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 1180,
+        "y": 1829
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "一元AIGC"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1396,
+        "y": 1806
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_1f0_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1407,
+        "y": 1817
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_1f1_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 280,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "毛茸环球宇宙 油条"
+    },
+    {
+      "alt": "毛茸环球宇宙",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 280,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/e14ed7c37a3741d88e05fc61a441e265/d16fdcf358927fe4f9ff997c6f6d61d0da985a65.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "油条",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTJuekIOk7sCOJy8ibjicz14Yia9XcMZYpv6rLItRr5ZKZu6SVJ0sg44Bg6WX1Oibv8EkH26fAfDggpM4w/132",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 304,
+        "y": 1113
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 328,
+        "y": 1088
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2d4_",
+      "tag": "p",
+      "text": "毛茸环球宇宙"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 328,
+        "y": 1112
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "油条"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 544,
+        "y": 1089
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2d7_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 555,
+        "y": 1100
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2d8_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 564,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "山海经 郭同学AIGC"
+    },
+    {
+      "alt": "山海经",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 564,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/f1ef5335e79f4120951c069df659ce48/ed86908693619b2285e620fce203a43f8caf9086.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "郭同学AIGC",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/f1ef5335e79f4120951c069df659ce48/d960acb4e15909c44684296cdca47fc3dae38fbaf59cee4c90f2c36d3f8864fc.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 588,
+        "y": 1113
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 612,
+        "y": 1088
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2dp_",
+      "tag": "p",
+      "text": "山海经"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 612,
+        "y": 1112
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "郭同学AIGC"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 828,
+        "y": 1089
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2ds_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 839,
+        "y": 1100
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2dt_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 848,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "搭把手 两头人丨AI片场"
+    },
+    {
+      "alt": "搭把手",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 848,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/13edd450c628b2e638047d81376a170a4c0c87bc.png",
+      "tag": "img"
+    },
+    {
+      "background": "#151515cc",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1072,
+        "y": 1032
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "mantine-ibenczch1-target",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1081,
+        "y": 1041
+      },
+      "color": "#ffffff",
+      "depth": 21,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2ii_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "两头人丨AI片场",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/a4663829586248fea6592807722a4638/9feedf90f0220f5c2ae20c1415650396327dd1ffb695a75b6cab5fb3f232a303.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 872,
+        "y": 1113
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 896,
+        "y": 1088
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2eg_",
+      "tag": "p",
+      "text": "搭把手"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 896,
+        "y": 1112
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "两头人丨AI片场"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1112,
+        "y": 1089
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2ej_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1123,
+        "y": 1100
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2ek_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 1132,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "国风舞剧《上元诀》剧情概念篇预告 JuicyOrangeee"
+    },
+    {
+      "alt": "国风舞剧《上元诀》剧情概念篇预告",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 1132,
+        "y": 925
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/da428f33777346a69dcde3aa5a95915e/64f3c8d6b0b98835b52f2406b932847c51fc993b.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "JuicyOrangeee",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1092
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/da428f33777346a69dcde3aa5a95915e/f8698c97dfee2f14a49f40c9d5c5d1b0bca2fe7107eb06ddc2cca36091621b49.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 1156,
+        "y": 1113
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 1180,
+        "y": 1088
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2f5_",
+      "tag": "p",
+      "text": "国风舞剧《上元诀》剧情概念篇预告"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 1180,
+        "y": 1112
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "JuicyOrangeee"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1396,
+        "y": 1089
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2f8_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1407,
+        "y": 1100
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2f9_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 280,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "Skill: 角色三视图设定｜锁定脸部、SD2.5专业视频分镜提示词生成器、中式古装群像·田园与江湖 《秋风起》原创国风MV 曾小寻"
+    },
+    {
+      "alt": "《秋风起》原创国风MV",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 280,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/6fc0978574fc42009792ba8b00fa0464/a1e635eaf616d1dcb395ece2e9850a84fda65759.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 293,
+        "y": 1288
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2fg_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "曾小寻",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 284,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/6fc0978574fc42009792ba8b00fa0464/4746398d9f71f8a79093a8b43fc44b0394e2b9a706bb049ffdb9f836850636da.png",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 304,
+        "y": 1352
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 328,
+        "y": 1327
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2fr_",
+      "tag": "p",
+      "text": "《秋风起》原创国风MV"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 328,
+        "y": 1351
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "曾小寻"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 544,
+        "y": 1328
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2fu_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 555,
+        "y": 1339
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2fv_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 564,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "My Name is Evan 小胡的AI奇想"
+    },
+    {
+      "alt": "My Name is Evan",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 564,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/a01310d35e6f4eca9b6f1906dbd4fbc2/da623a4a40c00db96c1e9f9c2f5786eabc3ac605.png",
+      "tag": "img"
+    },
+    {
+      "background": "#151515cc",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 788,
+        "y": 1271
+      },
+      "color": "#ffffff",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "mantine-4ai1z5nq4-target",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 797,
+        "y": 1280
+      },
+      "color": "#ffffff",
+      "depth": 21,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2iu_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "小胡的AI奇想",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 568,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/img/a01310d35e6f4eca9b6f1906dbd4fbc2/d007c9c3f78fe66cfdd5d9c6445d2c1bdabf2993b80029702da0214f0e7daceb.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 588,
+        "y": 1352
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 612,
+        "y": 1327
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2gg_",
+      "tag": "p",
+      "text": "My Name is Evan"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 612,
+        "y": 1351
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "小胡的AI奇想"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 828,
+        "y": 1328
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2gj_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 839,
+        "y": 1339
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2gk_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 848,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "发芽 熙勐"
+    },
+    {
+      "alt": "发芽",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 848,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/466bc10448fa47039f9cc2f62d4e755b/1eab8a64990f7d03487cf8daa06a2ddbd59d797b.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "熙勐",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 852,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/466bc10448fa47039f9cc2f62d4e755b/e0ea292192c042d602a540ed9f2ccdbbd3be048a.jpg",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 14,
+        "w": 14,
+        "x": 872,
+        "y": 1352
+      },
+      "color": "#000000",
+      "depth": 20,
+      "font": "16px 400",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 896,
+        "y": 1327
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2h5_",
+      "tag": "p",
+      "text": "发芽"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 896,
+        "y": 1351
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "熙勐"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1112,
+        "y": 1328
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2h8_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1123,
+        "y": 1339
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2h9_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 223,
+        "w": 268,
+        "x": 1132,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "listitem",
+      "tag": "div",
+      "text": "《告白日》 舟游Joey"
+    },
+    {
+      "alt": "《告白日》",
+      "background": "#171717",
+      "box": {
+        "h": 151,
+        "w": 268,
+        "x": 1132,
+        "y": 1164
+      },
+      "color": "#f7f7f7",
+      "depth": 18,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/9def34bbde274f8a8b22f0b2b17ebbf4/6da0650af6b88364c09a246cf990220fae91695b.png",
+      "tag": "img"
+    },
+    {
+      "background": "#363636",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 19,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "alt": "舟游Joey",
+      "box": {
+        "h": 32,
+        "w": 32,
+        "x": 1136,
+        "y": 1331
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "src": "https://libtv-res.liblib.art/upload-images/9def34bbde274f8a8b22f0b2b17ebbf4/b596452da020117772a2dca6205d01616362d4e2.JPG",
+      "tag": "img"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 216,
+        "x": 1180,
+        "y": 1327
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "14px 500",
+      "id": "base-ui-_r_2hl_",
+      "tag": "p",
+      "text": "《告白日》"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 216,
+        "x": 1180,
+        "y": 1351
+      },
+      "color": "#a8a8a8",
+      "depth": 21,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "舟游Joey"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1396,
+        "y": 1328
+      },
+      "color": "#f7f7f7",
+      "depth": 20,
+      "font": "16px 400",
+      "id": "base-ui-_r_2ho_",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1407,
+        "y": 1339
+      },
+      "color": "#f7f7f7",
+      "depth": 22,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_2hp_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 831,
+        "y": 3340
+      },
+      "color": "#ffffff99",
+      "depth": 14,
+      "font": "16px 400",
+      "role": "status",
+      "tag": "span"
+    },
+    {
+      "box": {
+        "h": 19,
+        "w": 19,
+        "x": 830,
+        "y": 3340
+      },
+      "color": "#ffffff99",
+      "depth": 15,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 823,
+        "y": 856
+      },
+      "color": "#ffffff",
+      "depth": 12,
+      "font": "16px 400",
+      "id": "libtv-icon-_R_9qhrinq8b9n59fivb_",
+      "role": "img",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 718,
+        "w": 997,
+        "x": 222,
+        "y": 91
+      },
+      "color": "#f7f7f7",
+      "depth": 6,
+      "display": "block",
+      "font": "16px 400",
+      "role": "dialog",
+      "tag": "section"
+    },
+    {
+      "background": "#0a0a0a",
+      "box": {
+        "h": 718,
+        "w": 997,
+        "x": 222,
+        "y": 91
+      },
+      "color": "#f7f7f7",
+      "depth": 10,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 136,
+        "w": 997,
+        "x": 222,
+        "y": 91
+      },
+      "color": "#f7f7f7",
+      "depth": 11,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 40,
+        "w": 448,
+        "x": 496,
+        "y": 155
+      },
+      "color": "#ffffff",
+      "depth": 12,
+      "font": "28px 600",
+      "tag": "h2",
+      "text": "LibTV 双端上线，随时随地开启创作"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 448,
+        "x": 496,
+        "y": 203
+      },
+      "color": "#ffffff99",
+      "depth": 12,
+      "font": "16px 500",
+      "tag": "p",
+      "text": "手机随手创作，电脑连接本地资产与专业工具，让灵感落地成片"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 408,
+        "w": 680,
+        "x": 428,
+        "y": 259
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/banner/1796118415802.webp",
+      "tag": "img"
+    },
+    {
+      "alt": "",
+      "box": {
+        "h": 286,
+        "w": 140,
+        "x": 388,
+        "y": 383
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "src": "https://liblibai-online.liblib.cloud/banner/1796118428956.webp",
+      "tag": "img"
+    },
+    {
+      "background": "#ffffff0d",
+      "box": {
+        "h": 36,
+        "w": 36,
+        "x": 1159,
+        "y": 115
+      },
+      "color": "#ffffffe6",
+      "depth": 11,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 18,
+        "x": 1168,
+        "y": 124
+      },
+      "color": "#ffffffe6",
+      "depth": 12,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 280,
+        "y": 731
+      },
+      "color": "#ffffff",
+      "depth": 16,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 22,
+        "w": 69,
+        "x": 326,
+        "y": 720
+      },
+      "color": "#ffffff",
+      "depth": 17,
+      "font": "14px 500",
+      "tag": "p",
+      "text": "LibTV App"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 260,
+        "x": 326,
+        "y": 742
+      },
+      "color": "#ffffff99",
+      "depth": 16,
+      "font": "13px 400",
+      "tag": "p",
+      "text": "无限画布，装进口袋，灵感来了，随时创作！"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 36,
+        "w": 89,
+        "x": 609,
+        "y": 723
+      },
+      "color": "#000000",
+      "depth": 15,
+      "font": "14px 400",
+      "tag": "button",
+      "text": "扫码下载"
+    },
+    {
+      "background": "#1f1f1fbf",
+      "box": {
+        "h": 72,
+        "w": 461,
+        "x": 726,
+        "y": 705
+      },
+      "color": "#f7f7f7",
+      "depth": 13,
+      "font": "16px 400",
+      "tag": "button",
+      "text": "LibTV 桌面端 安装最新版送 600 积分 连接本地资产与工具，打造 AI 创作工作台 立即下载"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 752,
+        "y": 731
+      },
+      "color": "#ffffff",
+      "depth": 16,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "background": "#1f1f1f",
+      "box": {
+        "h": 40,
+        "w": 40,
+        "x": 1384,
+        "y": 844
+      },
+      "color": "#ffffff",
+      "depth": 2,
+      "font": "16px 400",
+      "id": "mantine-k4xngg0xh-target",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 1394,
+        "y": 854
+      },
+      "color": "#ffffff",
+      "depth": 3,
+      "font": "16px 400",
+      "id": "libtv-icon-_r_48_",
+      "role": "img",
+      "tag": "svg"
+    }
+  ],
+  "page": {
+    "h": 3383,
+    "w": 1440
+  },
+  "text": "0 3 : 0 2 : 2 3 : 2 1 0 9 SD2.5 Flash限时低价：年卡每秒最低5分钱，月卡0.25元！SD2.5单秒最低0.16元！年卡最高减1300，得15个月+送超20万积分！ 限时抢购 创作 项目 资产 3D-BOX MiniMax M4 插件 社区 学院 名导亲授 创作精选 全网爆款 创作者挑战赛 LibTV 移动端 送 400 积分 LibTV 桌面端 送 600 积分 版本更新记录 v1.5.1 企业采购 积分超市 开通会员 2.5Flash特惠 注册/登录 新人限时红包 注册立领 100 积分 注册新用户 画布创作 对话创作 新建画布创作 描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作 限时6折 SD 2.5 Flash Wan 3.0 MAGI-2 Seedance 2.5 视频生成 图片生成 音频生成 剧本生成 NEW 智能剪辑 最近上新 LibTV的第一门AI视频课 课程上新 手机出大片挑战赛 进行中 LibTV 桌面端上线 送600积分 LibTV × VOGUE 影像合伙人计划 进行中 SeedAudio 1.5 模型上新 创作精选 全部 全网爆款 精选画布 商业广告 教学教程 王者无界剧场计划 专业影视 动漫游戏 教育生活 科幻电影短片《SASHA》 胡小毅AIGC 青城山下丨千年缘 Beichen_ 醉破人间假象真 两头人丨AI片场 《机关烬》 一苛 姬小满｜下山游历的姬小满，怎么就成了《战舞者》？ NamelessHound 云朵那么重 SSN木棽 雾隐镇EP02 SAYLESS 李清照VS所有人｜古人开麦 Rap Battle 全网点赞10万+ 喆FILM “取”经 野也也ouy 甩不掉的毛茸茸 叁小石 《相思》 米山药 坐拢点 ZIv生成中 看海的人 ZERO ENDLESS 方大钊 东方未来复古 Beichen_ 替海点灯的人 一元AIGC 毛茸环球宇宙 油条 山海经 郭同学AIGC 搭把手 两头人丨AI片场 国风舞剧《上元诀》剧情概念篇预告 JuicyOrangeee Skill: 角色三视图设定｜锁定脸部、SD2.5专业视频分镜提示词生成器、中式古装群像·田园与江湖 《秋风起》原创国风MV 曾小寻 My Name is Evan 小胡的AI奇想 发芽 熙勐 《告白日》 舟游Joey 全网百万赞作品｜去创作精选看看 LibTV 双端上线，随时随地开启创作 手机随手创作，电脑连接本地资产与专业工具，让灵感落地成片 LibTV App 下载送 400 积分 无限画布，装进口袋，灵感来了，随时创作！ 扫码下载 LibTV 桌面端 安装最新版送 600 积分 连接本地资产与工具，打造 AI 创作工作台 立即下载",
+  "title": "LibTV - 专业视频创作工具",
+  "url": "https://www.liblib.tv/",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "target": "https://liblib.tv/",
+  "captured_at": "2026-12-04T20:33:40.9311691+08:00",
+  "method": "PowerShell Invoke-WebRequest GET; static HTML only; page JavaScript not executed",
+  "status_code": 200,
+  "content_type": [
+    "text/html; charset=utf-8"
+  ],
+  "final_uri": "https://www.liblib.tv/",
+  "html_lang": "zh",
+  "title": "LibTV - 专业视频创作工具",
+  "description": "LibTV - 专业视频创作工具",
+  "html_bytes": 1180665,
+  "saved_html": "homepage-static.html",
+  "sha256": "fa370153c02f0d8f20ed8d95b10e8deede7bf218b2ceea19029e95cbab350462",
+  "script_tag_count": 124,
+  "unique_external_script_urls": 110,
+  "unique_css_urls": 11,
+  "framework_indicators": [
+    "Next.js asset path /_next/static/ present",
+    "React-style server-streaming markers $RB/$RV/$RC present",
+    "data-mantine-color-scheme attribute present"
+  ],
+  "headings": [
+    "最近上新",
+    "创作精选"
+  ],
+  "runtime_observation": "Not collected: Craft Anything web_site_open still returned consent_required; static fetch was used instead.",
+  "visible_feature_term_counts": [
+    {
+      "term": "画布创作",
+      "count": 3
+    },
+    {
+      "term": "对话创作",
+      "count": 1
+    },
+    {
+      "term": "最近上新",
+      "count": 1
+    },
+    {
+      "term": "创作精选",
+      "count": 3
+    },
+    {
+      "term": "剧本生成",
+      "count": 1
+    },
+    {
+      "term": "智能剪辑",
+      "count": 1
+    },
+    {
+      "term": "视频生成",
+      "count": 1
+    },
+    {
+      "term": "图片生成",
+      "count": 1
+    },
+    {
+      "term": "音频生成",
+      "count": 1
+    },
+    {
+      "term": "工作流",
+      "count": 0
+    },
+    {
+      "term": "资产",
+      "count": 1
+    },
+    {
+      "term": "插件",
+      "count": 1
+    },
+    {
+      "term": "Agent",
+      "count": 1
+    }
+  ],
+  "internal_links": [],
+  "internal_route_counts": [],
+  "visible_anchor_labels": [],
+  "static_analysis": {
+    "tool": "Craft Anything CLI 0.6.1 js-app-map (Deep, built-in static parser)",
+    "evidence_id": "ev_c13193c919e453827ff7f94fec465a89c14d08573bf45b4c846f69488d9d69e2",
+    "graph_id": "ag_b8120a385b516b4a3f7ac45345b9e3c22e300d2a1941ee6efd4159384e12f9c4",
+    "summary": "Web app homepage-static.html: 15 source files, 0 IPC channel(s) (0 paired), 0 window(s), 0 endpoint(s), 0 route(s).",
+    "modules_total": 15,
+    "function_count": 4,
+    "detected_storage": [
+      {
+        "api": "localStorage.getItem",
+        "arg": "libtv:agentConversationSidebar:width",
+        "function": "<anonymous@1>",
+        "line": 1,
+        "module": "homepage-static.html#inline-108",
+        "role": "page"
+      }
+    ],
+    "detected_endpoints": [],
+    "limitations": [
+      {
+        "code": "static_only",
+        "message": "Static reading only: code built at run time (eval, computed requires, remote content) is invisible; IPC pairs need literal channel names."
+      }
+    ]
+  }
+}

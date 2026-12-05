@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="description" content="LibTV 首页复刻练习" />
+    <title>LibTV - 专业视频创作工具</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="promo" role="status">
+      <span class="promo-countdown" aria-label="限时倒计时"><b>03</b><i>:</i><b>03</b><i>:</i><b>26</b><i>:</i><b>17</b></span>
+      <span>SD2.5 Flash限时低价：年卡每秒最低5分钱，月卡0.25元！SD2.5单秒最低0.16元！年卡最高减1300，得15个月+送超20万积分！</span>
+      <a href="#create">限时抢购</a>
+      <button class="icon-button promo-close" aria-label="关闭优惠提示" data-dismiss-promo>×</button>
+    </div>
+
+    <aside class="sidebar" aria-label="LibTV 导航">
+      <a class="sidebar-brand" href="#top" aria-label="LibTV 首页"><img src="assets/libtv-logo-capture.png" alt="LibTV" /></a>
+      <nav class="side-nav" aria-label="创作工具">
+        <button class="side-link active" data-view="create"><span>✚</span>创作</button>
+        <button class="side-link" data-view="projects"><span>▱</span>项目</button>
+        <button class="side-link" data-view="assets"><span>▱</span>资产</button>
+        <button class="side-link" data-view="3d"><span>♙</span>3D-BOX <b class="side-badge">MiniMax M4</b></button>
+        <button class="side-link plugin-link" data-view="plugins"><span>▣</span>插件 <span class="side-chevron">›</span></button>
+      </nav>
+      <div class="side-group-title">社区</div>
+      <nav class="side-nav side-community" aria-label="社区内容">
+        <button class="side-link" data-view="academy"><span>♧</span>学院 <b>名导亲授</b></button>
+        <button class="side-link" data-view="featured"><span>▣</span>创作精选 <b>全网爆款</b></button>
+        <button class="side-link" data-view="challenge"><span>♧</span>创作者挑战赛</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-banner"><img src="assets/sidebar-promo-01.png" alt="LibTV 创作活动" /><div class="banner-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <button class="side-entry active" data-view="mobile"><span>▯</span>LibTV 移动端 <b>送400积分</b></button>
+        <button class="side-entry" data-view="desktop"><span>▱</span>LibTV 桌面端 <b>送600积分</b></button>
+        <button class="side-entry" data-view="updates"><span>☼</span>版本更新记录 <b>v1.5.1</b></button>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <a class="brand mobile-brand" href="#top" aria-label="LibTV 首页"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-word">Lib<span>TV</span></span></a>
+      <div class="top-actions">
+        <button class="top-pill" data-view="enterprise">▤ 企业采购</button>
+        <button class="top-pill" data-view="credits">✦ 积分超市</button>
+        <button class="top-pill member-pill" data-view="membership">◆ 开通会员 <b>2.5Flash特惠</b></button>
+        <button class="login-button" data-action="login">注册/登录</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="creation-area" id="create" aria-label="开始创作">
+        <div class="creation-heading">
+          <div class="creation-tabs" role="tablist" aria-label="创作方式">
+            <button class="creation-tab selected" role="tab" aria-selected="true" data-mode="canvas">画布创作</button>
+            <button class="creation-tab" role="tab" aria-selected="false" data-mode="chat">对话创作</button>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="composer-topline">
+            <button class="new-canvas-button" data-view="projects"><span>＋</span> 新建画布创作</button>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-avatar">✦</div>
+            <textarea id="prompt" rows="2" placeholder="描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作"></textarea>
+            <div class="prompt-bottom">
+              <div class="prompt-tools">
+                <button class="tool-button" data-action="upload"><span class="plus">＋</span> 图片 / 视频</button>
+                <button class="tool-button skill-button" data-action="skills"><span class="sparkle">✧</span> 调用技能</button>
+                <span class="prompt-hint">按 <kbd>/</kbd> 快速调用</span>
+              </div>
+              <button class="start-button" data-start><span>开始创作</span><span class="button-arrow">↑</span></button>
+            </div>
+            <div class="attachment-tray" id="attachments" aria-live="polite"></div>
+          </div>
+          <div class="model-row" aria-label="常用创作工具">
+            <button class="model-chip selected" data-model="SD 2.5 Flash"><span class="model-art"><span class="model-icon" style="--icon-image:url('assets/model-icon-sd25.png')"></span><i>限时6折</i></span><span class="model-name">SD 2.5 Flash</span></button>
+            <button class="model-chip" data-model="Wan 3.0"><span class="model-art"><span class="model-icon" style="--icon-image:url('assets/model-icon-wan.png')"></span></span><span class="model-name">Wan 3.0</span></button>
+            <button class="model-chip" data-model="MAGI-2"><span class="model-art model-magi"><b>MAGI-2</b></span><span class="model-name">MAGI-2</span></button>
+            <button class="model-chip" data-model="Seedance 2.5"><span class="model-art"><span class="model-icon" style="--icon-image:url('assets/model-icon-sd25.png')"></span></span><span class="model-name">Seedance 2.5</span></button>
+            <button class="model-chip" data-model="视频生成"><span class="model-art"><span class="model-symbol video-symbol">▶</span></span><span class="model-name">视频生成</span></button>
+            <button class="model-chip" data-model="图片生成"><span class="model-art"><span class="model-symbol image-symbol">▧</span></span><span class="model-name">图片生成</span></button>
+            <button class="model-chip optional-chip" data-model="音频生成"><span class="model-art"><span class="model-symbol audio-symbol">♫</span></span><span class="model-name">音频生成</span></button>
+            <button class="model-chip optional-chip" data-model="剧本生成"><span class="model-art"><span class="model-symbol script-symbol">▤</span></span><span class="model-name">剧本生成 <i>NEW</i></span></button>
+            <button class="model-chip" data-model="智能剪辑"><span class="model-art"><span class="model-icon" style="--icon-image:url('assets/model-icon-clapper.png')"></span></span><span class="model-name">智能剪辑 <i>NEW</i></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="updates-section" id="academy" aria-labelledby="updates-title">
+        <div class="section-title-row">
+          <div><h2 id="updates-title">最近上新</h2></div>
+          <a class="subtle-link" href="#updates">查看全部 <span>↗</span></a>
+        </div>
+        <div class="updates-grid" id="updates">
+          <a class="update-card" href="#academy"><img src="assets/feature-01.webp" alt="LibTV的第一门AI视频课" /><span class="update-caption"><strong>LibTV的第一门AI视频课</strong><span class="update-tag">课程上新</span></span></a>
+          <a class="update-card" href="#community"><img src="assets/feature-02.webp" alt="手机出大片挑战赛" /><span class="update-caption"><strong>手机出大片挑战赛</strong><span class="update-tag live-tag">进行中</span></span></a>
+          <a class="update-card" href="#desktop"><img src="assets/feature-03.webp" alt="LibTV 桌面端上线" /><span class="update-caption"><strong>LibTV 桌面端上线</strong><span class="update-tag">送600积分</span></span></a>
+          <a class="update-card" href="#community"><img src="assets/feature-04.webp" alt="LibTV × VOGUE 影像合伙人计划" /><span class="update-caption"><strong>LibTV × VOGUE 影像合伙人计划</strong><span class="update-tag live-tag">进行中</span></span></a>
+          <a class="update-card" href="#tools"><img src="assets/feature-05.webp" alt="SeedAudio 1.5 模型上新" /><span class="update-caption"><strong>SeedAudio 1.5 模型上新</strong><span class="update-tag">模型上新</span></span></a>
+        </div>
+      </section>
+
+      <section class="showcase-section" id="community" aria-labelledby="showcase-title">
+        <div class="section-title-row showcase-heading">
+          <div><h2 id="showcase-title">创作精选</h2></div>
+          <label class="showcase-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="showcase-search" type="search" placeholder="搜索创作精选" /></label>
+        </div>
+        <div class="showcase-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="作品分类">
+            <button class="filter-tab active" data-filter="all">全部</button>
+            <button class="filter-tab hot-filter" data-filter="viral">🔥 全网爆款</button>
+            <button class="filter-tab" data-filter="canvas">精选画布</button>
+            <button class="filter-tab" data-filter="ads">商业广告</button>
+            <button class="filter-tab" data-filter="tutorial">教学教程</button>
+            <button class="filter-tab long-filter" data-filter="king">王者无界剧场计划</button>
+            <button class="filter-tab" data-filter="film">专业影视</button>
+            <button class="filter-tab" data-filter="anime">动漫游戏</button>
+            <button class="filter-tab" data-filter="life">教育生活</button>
+          </div>
+        </div>
+        <div class="gallery" id="gallery" aria-live="polite"></div>
+        <div class="gallery-footer"><span>灵感还在继续</span><button class="load-more" data-load-more>发现更多作品 <span>↓</span></button></div>
+      </section>
+    </main>
+
+    <aside class="red-packet" aria-label="新人限时红包"><button class="packet-close" aria-label="关闭" data-dismiss-packet>×</button><img src="assets/login-guide-cover.webp" alt="新人注册活动" /><strong>新人限时红包<br />注册立领 <em>100 积分</em></strong><button class="packet-cta" data-action="login">➜ 注册新用户</button></aside>
+    <div class="launch-overlay" id="launch-overlay" role="dialog" aria-modal="true" aria-labelledby="launch-title">
+      <section class="launch-modal">
+        <button class="launch-close" aria-label="关闭" data-close-launch>×</button>
+        <h2 id="launch-title">LibTV 双端上线，随时随地开启创作</h2>
+        <p>手机随手创作，电脑连接本地资产与专业工具，让灵感落地成片</p>
+        <img class="launch-visual" src="assets/desktop-launch-visual.png" alt="LibTV 手机和桌面端创作界面" />
+        <div class="launch-options">
+          <article><span class="launch-device">▯</span><div><strong>LibTV App <b>下载送 400 积分</b></strong><small>无限画布，装进口袋，灵感来了，随时创作！</small></div><button data-view="mobile">扫码下载</button></article>
+          <article><span class="launch-device">▱</span><div><strong>LibTV 桌面端 <b>安装最新版送 600 积分</b></strong><small>连接本地资产与工具，打造 AI 创作工作台</small></div><button data-view="desktop">立即下载</button></article>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-word">Lib<span>TV</span></span></a><span>专业 AI 视频创作工具</span><span class="footer-copy">© LibTV · 本地复刻练习</span></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <input id="file-picker" type="file" accept="image/*,video/*,audio/*" multiple hidden />
+    <input id="backup-picker" type="file" accept="application/json,.json" hidden />
+    <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-frame">
+        <header class="dialog-header"><div><span class="dialog-kicker">LIBTV STUDIO</span><h2 id="dialog-title">面板</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="关闭">×</button></header>
+        <div class="dialog-body" id="dialog-content"></div>
+      </div>
+    </dialog>
+  </body>
+</html>

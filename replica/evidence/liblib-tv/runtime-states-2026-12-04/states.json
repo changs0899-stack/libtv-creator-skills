@@ -1,0 +1,80 @@
+{
+  "states": [
+    {
+      "changed": [
+        "expanded"
+      ],
+      "file": "state-1.png",
+      "index": 0,
+      "kind": "menu",
+      "label": "插件",
+      "sha256": "98e6231b6aec1df344f900bc1bf2065471371e8a931dd88765e1030ee5d3ee22"
+    },
+    {
+      "changed": [],
+      "file": "state-2.png",
+      "index": 1,
+      "kind": "dialog",
+      "label": "学院 名导亲授",
+      "sha256": "f5b0d95ba5a501aa5c49e4ecb12e010f7a7447a4b89f15fe2fe28d60db78f2b6"
+    },
+    {
+      "changed": [],
+      "file": "state-3.png",
+      "index": 2,
+      "kind": "dialog",
+      "label": "LibTV 移动端 送 400 积分",
+      "sha256": "4fcdf23a026e31344b052b2bc54f9b1fe27d865d55f84ab5b769b8069e136c77"
+    },
+    {
+      "changed": [
+        "tab selected"
+      ],
+      "file": "state-4.png",
+      "index": 3,
+      "kind": "tab",
+      "label": "对话创作",
+      "sha256": "e2457d2156b39e29853c69b1997fbcb3203fd91cbe7087fe9cda635a1a48ed62"
+    },
+    {
+      "changed": [],
+      "file": "state-5.png",
+      "index": 4,
+      "kind": "menu",
+      "label": "描述想法、上传参考图或输入 / 调用技能，让 Agent 帮你开始画布创作",
+      "sha256": "b77d2b1baede737f3968e9bb6690af928429e8c8854774af7ba43a1aa1841731"
+    },
+    {
+      "changed": [
+        "tab selected"
+      ],
+      "file": "state-6.png",
+      "index": 5,
+      "kind": "tab",
+      "label": "全网爆款",
+      "sha256": "1129952970600b1a1656f56ba60cbd791492756db525d3e9d1f60c08678411b1"
+    },
+    {
+      "changed": [
+        "tab selected"
+      ],
+      "file": "state-7.png",
+      "index": 6,
+      "kind": "tab",
+      "label": "精选画布",
+      "sha256": "8bf2761c1fcc7474c9dc4c15dd0636268e83d868de075dd5eca0f00b2b78ca0d"
+    },
+    {
+      "changed": [
+        "tab selected"
+      ],
+      "file": "state-8.png",
+      "index": 7,
+      "kind": "tab",
+      "label": "商业广告",
+      "sha256": "0b7b4bfa3f97c17e3407f035ca13bf0e41f7f5730e11c49dad472fa8210ed427"
+    }
+  ],
+  "url": "https://www.liblib.tv/",
+  "width": 1440
+}

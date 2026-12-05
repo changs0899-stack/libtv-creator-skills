@@ -1,0 +1,1 @@
+{"caller":"mcp","duration_ms":3,"error":"This needs a Chromium-based browser installed.","error_code":"engine_missing","kind":"tool_call","ok":false,"params":{"height":1000,"settle_ms":1500,"url":"http://127.0.0.1:8765/","width":1440},"time":"2026-12-04T14:53:15Z","tool":"web_site_open","ts":1796395995}
