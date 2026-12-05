@@ -16,6 +16,18 @@
 .academy-highlights article>span{color:#09c9ee;font-size:11px;letter-spacing:.08em}
 .academy-highlights h3{margin:22px 0 7px;font-size:16px}
 .academy-highlights p{margin:0;color:#999;font-size:12px;line-height:1.7}
+.academy-progress-summary{color:#8fddea;font-size:11px;white-space:nowrap}
+.tutorial-card.completed{outline:1px solid #08c5e855}
+.academy-done-badge{position:absolute;z-index:2;top:10px;right:10px;padding:4px 8px;border-radius:12px;background:#08c5e8;color:#071317;font-size:10px;font-weight:700}
+.academy-practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 34px 28px;border-top:1px solid #ffffff12;background:#171717}
+.academy-practice-card{padding:17px;border:1px solid #ffffff12;border-radius:14px;background:#1d1d1d}
+.academy-practice-card h3{margin:9px 0 7px;font-size:16px}.academy-practice-card p{margin:0 0 13px;color:#999;font-size:12px;line-height:1.7}
+.academy-practice-card button,.academy-practice-link{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:9px;background:#f0f0f0;color:#151515;font-size:11px;font-weight:600;text-decoration:none}
+.academy-practice-card button:disabled{background:#08c5e8;color:#071317;cursor:default}
+.academy-material-links{display:flex;gap:7px;flex-wrap:wrap}.academy-material-links a{color:#13c8e9;font-size:11px;text-decoration:underline}.academy-muted{color:#777;font-size:11px}
+.event-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.event-actions .secondary-action{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #ffffff20;border-radius:11px;color:#ddd;font-size:12px;text-decoration:none}
+.event-sync-note{margin-top:12px;color:#888;font-size:11px;line-height:1.7}
+@media(max-width:900px){.academy-practice{grid-template-columns:1fr;padding:16px 18px 22px}}
 body.public-route .red-packet{display:none}
 .plugin-hero h1,.public-hero h1{overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:1100px){.academy-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -750,7 +750,7 @@ function renderActivityDetail(id) {
   } else if (state === '评审中') {
     awards = '<section class="event-results"><div class="event-results-empty">评审进行中，获奖作品结果尚未公布</div></section>';
   }
-  return '<button class="public-back" data-event-back>‹ <span>返回</span></button><article class="event-detail"><div class="event-cover"><img src="' + image + '" alt="' + escapeHTML(title) + '" /><span class="event-status">' + escapeHTML(state) + '</span></div><div class="event-detail-copy"><h1>' + escapeHTML(title) + '</h1><div class="event-facts"><span>活动时间：' + escapeHTML(date) + '</span><span class="event-status-text">' + escapeHTML(state) + '</span></div><p class="event-reward">' + escapeHTML(reward) + '</p><button class="desktop-download" data-event-create>去创作</button></div></article>' + awards;
+  return '<button class="public-back" data-event-back>‹ <span>返回</span></button><article class="event-detail"><div class="event-cover"><img src="' + image + '" alt="' + escapeHTML(title) + '" /><span class="event-status">' + escapeHTML(state) + '</span></div><div class="event-detail-copy"><h1>' + escapeHTML(title) + '</h1><div class="event-facts"><span>活动时间：' + escapeHTML(date) + '</span><span class="event-status-text">' + escapeHTML(state) + '</span></div><p class="event-reward">' + escapeHTML(reward) + '</p><div class="event-actions"><button class="desktop-download" data-event-create>登录后报名 / 创作</button><a class="secondary-action" href="https://www.liblib.tv/activity/' + encodeURIComponent(id) + '" target="_blank" rel="noopener noreferrer">官方规则与报名 ↗</a></div><p class="event-sync-note">本地保存的是公开状态快照；完整规则正文、报名资格和实时状态以官方活动页为准。</p></div></article>' + awards;
 }
 
 function renderAcademyInline(source) {
@@ -830,14 +830,29 @@ function renderAcademyMarkdown(markdown) {
   return blocks.join('');
 }
 
+function readAcademyProgress() {
+  try { return JSON.parse(localStorage.getItem('libtv-replica:academy-progress-v1') || '{}'); }
+  catch { return {}; }
+}
+
 function renderAcademyArticle(articleId) {
   const article = window.LIBTV_ACADEMY_ARTICLES?.find((item) => item.articleId === articleId);
   if (!article) return '<section class="updates-empty"><h2>未找到该教程</h2><button class="secondary-action" data-article-back>返回学院</button></section>';
   const tags = (article.tags || []).map((tag) => `<span>${escapeHTML(tag)}</span>`).join('');
+  const done = Boolean(readAcademyProgress()[articleId]?.done);
+  const mediaUrls = [...new Set([...String(article.contentMd || '').matchAll(/<(?:img|video)\b[^>]*src=["']([^"']+)["']/gi)].map((m) => m[1]))].slice(0, 8);
+  const materials = mediaUrls.length
+    ? mediaUrls.map((url, index) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">素材 ${String(index + 1).padStart(2, '0')} ↗</a>`).join('')
+    : '<span class="academy-muted">本文没有可单独打开的媒体素材。</span>';
   return `<button class="public-back" data-article-back>‹ <span>返回学院</span></button>
     <article class="academy-article">
-      <header class="academy-article-header"><span class="public-eyebrow">LIBTV ACADEMY · 公开教程</span><h1>${escapeHTML(article.title)}</h1><p>${escapeHTML(article.summary || '')}</p><div class="academy-article-meta"><span>阅读约 ${Number(article.readingMinutes) || 0} 分钟</span><span>访客可读</span></div><div class="academy-article-tags">${tags}</div></header>
+      <header class="academy-article-header"><span class="public-eyebrow">LIBTV ACADEMY · 公开教程</span><h1>${escapeHTML(article.title)}</h1><p>${escapeHTML(article.summary || '')}</p><div class="academy-article-meta"><span>阅读约 ${Number(article.readingMinutes) || 0} 分钟</span><span>访客可读</span><span>${done ? '已完成 ✓' : '学习中'}</span></div><div class="academy-article-tags">${tags}</div></header>
       <div class="academy-article-content">${renderAcademyMarkdown(article.contentMd)}</div>
+      <section class="academy-practice">
+        <div class="academy-practice-card"><span class="public-eyebrow">PROGRESS</span><h3>学习进度</h3><p>完成阅读后保存到本机，下次继续学习。</p><button data-complete-article="${escapeHTML(articleId)}" ${done ? 'disabled' : ''}>${done ? '已完成 ✓' : '标记为已读完'}</button></div>
+        <div class="academy-practice-card"><span class="public-eyebrow">MATERIALS</span><h3>素材包 · ${mediaUrls.length}</h3><p>打开教程中的公开配图与视频，按课程步骤练习。</p><div class="academy-material-links">${materials}</div></div>
+        <div class="academy-practice-card"><span class="public-eyebrow">AI PRACTICE</span><h3>AI 跟练</h3><p>把课程提示词带入本地制作台，按“剧本 → 资产 → 分镜 → 生成 → 剪辑”逐步验收。</p><a class="academy-practice-link" href="libtv-studio/index.html?course=${encodeURIComponent(article.title)}">打开本地跟练画布 ↗</a></div>
+      </section>
       <footer class="academy-article-footer"><button class="secondary-action" data-article-back>返回学院教程</button></footer>
     </article>`;
 }
@@ -867,6 +882,14 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   outlet.querySelectorAll('[data-tutorial-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy-article', true, null, button.dataset.tutorialId)));
   outlet.querySelector('[data-event-back]')?.addEventListener('click', () => navigatePublicPage('challenge'));
   outlet.querySelectorAll('[data-article-back]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy', false, null, null, true)));
+  outlet.querySelectorAll('[data-complete-article]').forEach((button) => button.addEventListener('click', () => {
+    const progress = readAcademyProgress();
+    progress[button.dataset.completeArticle] = { done: true, completedAt: new Date().toISOString() };
+    try { localStorage.setItem('libtv-replica:academy-progress-v1', JSON.stringify(progress)); } catch {}
+    button.textContent = '已完成 ✓';
+    button.disabled = true;
+    showToast('学习进度已保存到本机。');
+  }));
   outlet.querySelector('[data-event-create]')?.addEventListener('click', openLogin);
   outlet.querySelectorAll('[data-course-tab]').forEach((button) => button.addEventListener('click', () => {
     outlet.querySelectorAll('[data-course-tab]').forEach((tab) => tab.classList.toggle('selected', tab === button));
@@ -896,7 +919,8 @@ function setupAcademyTools(root) {
   const categories = ['全部', '基础教程', '视频功能', '图片功能', '音频功能', '文字功能'];
   tools.innerHTML = `
     <input class="academy-search" type="search" placeholder="搜索教程、模型或功能" aria-label="搜索学院教程" />
-    <div class="academy-categories">${categories.map((name, i) => `<button class="${i === 0 ? 'selected' : ''}" data-academy-category="${name}">${name}</button>`).join('')}</div>`;
+    <div class="academy-categories">${categories.map((name, i) => `<button class="${i === 0 ? 'selected' : ''}" data-academy-category="${name}">${name}</button>`).join('')}</div>
+    <span class="academy-progress-summary"></span>`;
   tabs.after(tools);
 
   const articles = window.LIBTV_ACADEMY_ARTICLES || [];
@@ -906,6 +930,13 @@ function setupAcademyTools(root) {
     const haystack = [article.title, article.summary, ...(article.tags || [])].join(' ').toLowerCase();
     card.dataset.search = haystack;
     card.dataset.tags = (article.tags || []).join('|');
+    if (readAcademyProgress()[article.articleId]?.done) {
+      card.classList.add('completed');
+      const badge = document.createElement('span');
+      badge.className = 'academy-done-badge';
+      badge.textContent = '已完成 ✓';
+      card.prepend(badge);
+    }
   });
 
   const empty = document.createElement('div');
@@ -959,6 +990,10 @@ function setupAcademyTools(root) {
       applyFilters();
     });
   });
+
+  const doneCount = articles.filter((article) => readAcademyProgress()[article.articleId]?.done).length;
+  const progressSummary = tools.querySelector('.academy-progress-summary');
+  if (progressSummary) progressSummary.textContent = `已完成 ${doneCount} / ${articles.length}`;
 
   root.querySelectorAll('[data-course-tab]').forEach((button) => {
     button.addEventListener('click', () => {
