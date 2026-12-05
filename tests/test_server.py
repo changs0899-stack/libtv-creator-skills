@@ -59,6 +59,24 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(order["status"], "pending_payment")
         status, _, _ = self.request("/api/commerce/orders", "POST", {"itemId": "unknown"})
         self.assertEqual(status, 400)
+    def test_app_state_and_task_queue(self):
+        status, _, _ = self.request("/api/state/projects", "PUT", {"value": [{"id": "p1", "title": "Demo"}]})
+        self.assertEqual(status, 200)
+        status, body, _ = self.request("/api/state/projects")
+        self.assertEqual(json.loads(body)["value"][0]["id"], "p1")
+
+        status, body, _ = self.request("/api/tasks", "POST", {"kind": "image.generate", "payload": {"shot": 1}})
+        self.assertEqual(status, 201)
+        task = json.loads(body)["task"]
+        self.assertEqual(task["status"], "queued")
+        status, body, _ = self.request(f"/api/tasks/{task['id']}", "PATCH",
+                                       {"status": "completed", "result": {"url": "local://image.png"}, "cost": 0.2})
+        self.assertEqual(status, 200)
+        updated = json.loads(body)["task"]
+        self.assertEqual(updated["status"], "completed")
+        self.assertEqual(updated["cost"], 0.2)
+        status, body, _ = self.request("/api/tasks")
+        self.assertEqual(json.loads(body)["tasks"][0]["id"], task["id"])
 
 
 if __name__ == "__main__":

@@ -67,6 +67,21 @@ def init_db(db_path: Path) -> None:
           stack TEXT,
           created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS app_state (
+          key TEXT PRIMARY KEY,
+          value TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS tasks (
+          id TEXT PRIMARY KEY,
+          kind TEXT NOT NULL,
+          status TEXT NOT NULL,
+          payload TEXT,
+          result TEXT,
+          cost REAL NOT NULL DEFAULT 0,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
         """)
 
 
@@ -122,6 +137,62 @@ def create_order(db_path: Path, item_id: str) -> dict:
     return order
 
 
+def get_state(db_path: Path, key: str):
+    with closing(db_connect(db_path)) as conn:
+        row = conn.execute("SELECT value FROM app_state WHERE key=?", (key,)).fetchone()
+    return json.loads(row["value"]) if row else None
+
+
+def put_state(db_path: Path, key: str, value) -> None:
+    raw = json.dumps(value, ensure_ascii=False)
+    with closing(db_connect(db_path)) as conn:
+        conn.execute(
+            "INSERT INTO app_state(key,value,updated_at) VALUES(?,?,?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+            (key, raw, now_iso()),
+        )
+        conn.commit()
+
+
+def list_tasks(db_path: Path) -> list[dict]:
+    with closing(db_connect(db_path)) as conn:
+        rows = conn.execute("SELECT * FROM tasks ORDER BY created_at DESC LIMIT 100").fetchall()
+    result = []
+    for row in rows:
+        item = dict(row)
+        item["payload"] = json.loads(item["payload"] or "{}")
+        item["result"] = json.loads(item["result"] or "{}")
+        result.append(item)
+    return result
+
+
+def create_task(db_path: Path, kind: str, payload: dict) -> dict:
+    task_id = "task_" + uuid.uuid4().hex[:16]
+    timestamp = now_iso()
+    with closing(db_connect(db_path)) as conn:
+        conn.execute(
+            "INSERT INTO tasks(id,kind,status,payload,result,cost,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+            (task_id, kind, "queued", json.dumps(payload, ensure_ascii=False), "{}", 0, timestamp, timestamp),
+        )
+        conn.commit()
+    return next(t for t in list_tasks(db_path) if t["id"] == task_id)
+
+
+def update_task(db_path: Path, task_id: str, status: str, result=None, cost: float | None = None) -> dict:
+    with closing(db_connect(db_path)) as conn:
+        row = conn.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if not row:
+            raise KeyError("task not found")
+        next_result = json.dumps(result if result is not None else json.loads(row["result"] or "{}"), ensure_ascii=False)
+        next_cost = float(cost) if cost is not None else float(row["cost"])
+        conn.execute(
+            "UPDATE tasks SET status=?, result=?, cost=?, updated_at=? WHERE id=?",
+            (status, next_result, next_cost, now_iso(), task_id),
+        )
+        conn.commit()
+    return next(t for t in list_tasks(db_path) if t["id"] == task_id)
+
+
 def record_error(db_path: Path, message: str, stack: str = "") -> None:
     with closing(db_connect(db_path)) as conn:
         conn.execute("INSERT INTO client_errors(message,stack,created_at) VALUES(?,?,?)", (message[:2000], stack[:8000], now_iso()))
@@ -162,6 +233,11 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(200, CATALOG)
         if path == "/api/commerce/orders":
             return self._json(200, {"orders": list_orders(self.db_path)})
+        if path.startswith("/api/state/"):
+            key = path.rsplit("/", 1)[-1]
+            return self._json(200, {"key": key, "value": get_state(self.db_path, key)})
+        if path == "/api/tasks":
+            return self._json(200, {"tasks": list_tasks(self.db_path)})
         if path.startswith("/api/"):
             return self._json(404, {"ok": False, "error": "not_found"})
         return self._serve_static(path)
@@ -178,12 +254,45 @@ class StudioHandler(BaseHTTPRequestHandler):
             if path == "/api/commerce/orders":
                 order = create_order(self.db_path, str(body.get("itemId") or ""))
                 return self._json(201, {"ok": True, "order": order, "paymentRequired": True})
+            if path == "/api/tasks":
+                kind = str(body.get("kind") or "").strip()
+                if not kind:
+                    return self._json(400, {"ok": False, "error": "kind required"})
+                task = create_task(self.db_path, kind, body.get("payload") or {})
+                return self._json(201, {"ok": True, "task": task})
             if path == "/api/client-errors":
                 record_error(self.db_path, str(body.get("message") or "unknown"), str(body.get("stack") or ""))
                 return self._json(202, {"ok": True})
             return self._json(404, {"ok": False, "error": "not_found"})
         except ValueError as e:
             return self._json(400, {"ok": False, "error": str(e)})
+        except Exception as e:
+            return self._json(500, {"ok": False, "error": type(e).__name__})
+
+    def do_PUT(self):  # noqa: N802
+        path = urlparse(self.path).path
+        try:
+            body = self._body()
+            if path.startswith("/api/state/"):
+                key = path.rsplit("/", 1)[-1]
+                put_state(self.db_path, key, body.get("value"))
+                return self._json(200, {"ok": True, "key": key})
+            return self._json(404, {"ok": False, "error": "not_found"})
+        except Exception as e:
+            return self._json(500, {"ok": False, "error": type(e).__name__})
+
+    def do_PATCH(self):  # noqa: N802
+        path = urlparse(self.path).path
+        try:
+            body = self._body()
+            if path.startswith("/api/tasks/"):
+                task_id = path.rsplit("/", 1)[-1]
+                task = update_task(self.db_path, task_id, str(body.get("status") or "updated"),
+                                    body.get("result"), body.get("cost"))
+                return self._json(200, {"ok": True, "task": task})
+            return self._json(404, {"ok": False, "error": "not_found"})
+        except KeyError:
+            return self._json(404, {"ok": False, "error": "task not found"})
         except Exception as e:
             return self._json(500, {"ok": False, "error": type(e).__name__})
 

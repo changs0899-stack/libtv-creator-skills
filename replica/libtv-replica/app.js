@@ -136,12 +136,34 @@ function closeDialog() {
   if (dialog.open) dialog.close();
 }
 
+function syncAppState(key, value) {
+  if (location.protocol === 'file:') return;
+  fetch(`/api/state/${key}`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ value }),
+  }).catch(() => {});
+}
+
+function reportClientError(message, stack = '') {
+  if (location.protocol === 'file:') return;
+  fetch('/api/client-errors', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: String(message).slice(0, 2000), stack: String(stack).slice(0, 8000) }),
+  }).catch(() => {});
+}
+
+window.addEventListener('error', (event) => reportClientError(event.message, event.error?.stack || ''));
+window.addEventListener('unhandledrejection', (event) => reportClientError('unhandledrejection', String(event.reason?.stack || event.reason || '')));
+
 function saveProjects() {
   writeStore(storageKeys.projects, projects);
+  syncAppState('projects', projects);
 }
 
 function saveHistory() {
-  writeStore(storageKeys.history, historyEntries.slice(0, 30));
+  const entries = historyEntries.slice(0, 30);
+  writeStore(storageKeys.history, entries);
+  syncAppState('history', entries);
 }
 
 function dateLabel(value) {
