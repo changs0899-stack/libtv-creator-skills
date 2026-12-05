@@ -77,6 +77,13 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(updated["cost"], 0.2)
         status, body, _ = self.request("/api/tasks")
         self.assertEqual(json.loads(body)["tasks"][0]["id"], task["id"])
+    def test_client_error_reporting(self):
+        status, _, _ = self.request("/api/client-errors", "POST", {"message": "boom", "stack": "trace"})
+        self.assertEqual(status, 202)
+        status, body, _ = self.request("/api/client-errors")
+        errors = json.loads(body)["errors"]
+        self.assertEqual(errors[0]["message"], "boom")
+
     def test_asset_metadata_crud(self):
         asset = {"id": "a1", "name": "ref.png", "type": "image/png", "size": 1234, "createdAt": "2026-12-06T00:00:00Z"}
         status, _, _ = self.request("/api/assets", "POST", asset)

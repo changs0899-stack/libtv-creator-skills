@@ -65,6 +65,8 @@ try {
   console.log('TASK_STATE', JSON.stringify(taskState));
   const taskCenter = await value(`Boolean(document.querySelector('.task-center'))`);
   check('task center', taskCenter);
+  const errorLog = await value(`Boolean(document.querySelector('.error-log'))`);
+  check('error log', errorLog);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
   await value(`document.querySelector('[data-view="academy"]').click()`);

@@ -242,6 +242,12 @@ def record_error(db_path: Path, message: str, stack: str = "") -> None:
         conn.commit()
 
 
+def list_client_errors(db_path: Path, limit: int = 50) -> list[dict]:
+    with closing(db_connect(db_path)) as conn:
+        rows = conn.execute("SELECT id,message,stack,created_at FROM client_errors ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+    return [dict(r) for r in rows]
+
+
 class StudioHandler(BaseHTTPRequestHandler):
     server_version = "LibTVLocalStudio/0.1"
     static_root: Path = DEFAULT_STATIC
@@ -281,6 +287,8 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(200, {"key": key, "value": get_state(self.db_path, key)})
         if path == "/api/tasks":
             return self._json(200, {"tasks": list_tasks(self.db_path)})
+        if path == "/api/client-errors":
+            return self._json(200, {"errors": list_client_errors(self.db_path)})
         if path == "/api/assets":
             return self._json(200, {"assets": list_assets(self.db_path)})
         if path.startswith("/api/artifacts/"):
