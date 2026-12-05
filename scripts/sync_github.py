@@ -85,7 +85,13 @@ def main() -> None:
         }
         if sha:
             body["sha"] = sha
-        api("PUT", endpoint, body)
+        try:
+            api("PUT", endpoint, body)
+        except RuntimeError as e:
+            if rel_posix.startswith(".github/workflows/") and "404" in str(e):
+                print(f"SKIP {rel_posix}: gh token lacks workflow scope; run `gh auth refresh -s workflow` to upload CI")
+                continue
+            raise
         print(f"[{i}/{len(files)}] {rel_posix}")
     print(f"done: https://github.com/{owner}/{args.repo}")
 
