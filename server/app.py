@@ -273,6 +273,53 @@ def usage_summary(db_path: Path) -> dict:
     }
 
 
+def export_workspace(db_path: Path) -> dict:
+    with closing(db_connect(db_path)) as conn:
+        state_rows = conn.execute("SELECT key,value FROM app_state").fetchall()
+    state = {r["key"]: json.loads(r["value"]) for r in state_rows}
+    return {
+        "format": "libtv-full-workspace", "version": 1, "exportedAt": now_iso(),
+        "state": state, "progress": get_progress(db_path), "assets": list_assets(db_path),
+        "tasks": list_tasks(db_path), "orders": list_orders(db_path),
+    }
+
+
+def import_workspace(db_path: Path, backup: dict) -> dict:
+    if backup.get("format") != "libtv-full-workspace" or int(backup.get("version") or 0) != 1:
+        raise ValueError("unsupported backup format")
+    counts = {"state": 0, "progress": 0, "assets": 0, "tasks": 0, "orders": 0}
+    for key, value in (backup.get("state") or {}).items():
+        put_state(db_path, key, value)
+        counts["state"] += 1
+    for article_id, item in (backup.get("progress") or {}).items():
+        set_progress(db_path, article_id, bool(item.get("done")))
+        counts["progress"] += 1
+    for asset in backup.get("assets") or []:
+        upsert_asset(db_path, {
+            "id": asset.get("id"), "name": asset.get("name"), "type": asset.get("type"),
+            "size": asset.get("size"), "createdAt": asset.get("created_at"),
+            **(asset.get("metadata") or {}),
+        })
+        counts["assets"] += 1
+    with closing(db_connect(db_path)) as conn:
+        for task in backup.get("tasks") or []:
+            conn.execute(
+                "INSERT OR REPLACE INTO tasks(id,kind,status,payload,result,cost,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+                (task["id"], task["kind"], task["status"], json.dumps(task.get("payload") or {}, ensure_ascii=False),
+                 json.dumps(task.get("result") or {}, ensure_ascii=False), float(task.get("cost") or 0),
+                 task.get("created_at") or now_iso(), task.get("updated_at") or now_iso()),
+            )
+            counts["tasks"] += 1
+        for order in backup.get("orders") or []:
+            conn.execute(
+                "INSERT OR IGNORE INTO orders(id,item_id,amount,currency,status,created_at) VALUES(?,?,?,?,?,?)",
+                (order["id"], order["item_id"], order["amount"], order["currency"], order["status"], order["created_at"]),
+            )
+            counts["orders"] += 1
+        conn.commit()
+    return counts
+
+
 def list_client_errors(db_path: Path, limit: int = 50) -> list[dict]:
     with closing(db_connect(db_path)) as conn:
         rows = conn.execute("SELECT id,message,stack,created_at FROM client_errors ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
@@ -322,6 +369,8 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(200, {"errors": list_client_errors(self.db_path)})
         if path == "/api/usage/summary":
             return self._json(200, usage_summary(self.db_path))
+        if path == "/api/backup/export":
+            return self._json(200, export_workspace(self.db_path))
         if path == "/api/assets":
             return self._json(200, {"assets": list_assets(self.db_path)})
         if path.startswith("/api/artifacts/"):
@@ -352,6 +401,9 @@ class StudioHandler(BaseHTTPRequestHandler):
             if path == "/api/commerce/orders":
                 order = create_order(self.db_path, str(body.get("itemId") or ""))
                 return self._json(201, {"ok": True, "order": order, "paymentRequired": True})
+            if path == "/api/backup/import":
+                counts = import_workspace(self.db_path, body.get("backup") or {})
+                return self._json(200, {"ok": True, "counts": counts})
             if path == "/api/tasks":
                 kind = str(body.get("kind") or "").strip()
                 if not kind:

@@ -181,6 +181,8 @@ python -m server.worker --once   # 处理一个 queued 任务
 python -m server.worker --loop   # 持续轮询
 ```
 
+项目面板的“导出备份”会优先下载完整工作区 JSON（项目状态、学院进度、资产元数据、任务和订单）；导入时调用 `/api/backup/import` 合并到 SQLite，同时恢复浏览器项目。
+
 任务类型支持：
 
 - `tts.speak`：`text`、`voice`、`language`、`duration`；

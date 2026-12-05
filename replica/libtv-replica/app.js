@@ -637,8 +637,12 @@ function openSkills() {
   });
 }
 
-function exportBackup() {
-  const backup = { format: 'libtv-replica-backup', version: 1, exportedAt: new Date().toISOString(), projects, history: historyEntries };
+async function exportBackup() {
+  let backup = { format: 'libtv-replica-backup', version: 1, exportedAt: new Date().toISOString(), projects, history: historyEntries };
+  try {
+    const response = await fetch('/api/backup/export');
+    if (response.ok) backup = await response.json();
+  } catch {}
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -646,13 +650,24 @@ function exportBackup() {
   link.download = `libtv-local-backup-${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast('项目和创作记录备份已导出。');
+  showToast('完整工作区备份已导出。');
 }
 
 async function importBackup(file) {
   try {
-    if (file.size > 5 * 1024 * 1024) throw new Error('备份文件不能超过 5 MB');
-    const backup = JSON.parse(await file.text());
+    if (file.size > 20 * 1024 * 1024) throw new Error('备份文件不能超过 20 MB');
+    let backup = JSON.parse(await file.text());
+    if (backup.format === 'libtv-full-workspace') {
+      const response = await fetch('/api/backup/import', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ backup }),
+      });
+      if (!response.ok) throw new Error('服务端恢复失败');
+      const state = backup.state || {};
+      backup = { format: 'libtv-replica-backup', version: 1,
+        projects: Array.isArray(state.projects) ? state.projects : [],
+        history: Array.isArray(state.history) ? state.history : [] };
+    }
     if (backup.format !== 'libtv-replica-backup' || backup.version !== 1 || !Array.isArray(backup.projects)) {
       throw new Error('备份格式不匹配');
     }

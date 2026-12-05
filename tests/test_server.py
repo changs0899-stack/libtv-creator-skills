@@ -77,6 +77,18 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(updated["cost"], 0.2)
         status, body, _ = self.request("/api/tasks")
         self.assertEqual(json.loads(body)["tasks"][0]["id"], task["id"])
+    def test_workspace_backup_export_import(self):
+        self.request("/api/state/projects", "PUT", {"value": [{"id": "p1", "title": "Demo"}]})
+        self.request("/api/academy/progress", "POST", {"articleId": "a1", "done": True})
+        status, body, _ = self.request("/api/backup/export")
+        self.assertEqual(status, 200)
+        backup = json.loads(body)
+        self.assertEqual(backup["format"], "libtv-full-workspace")
+        self.assertEqual(backup["state"]["projects"][0]["id"], "p1")
+        status, body, _ = self.request("/api/backup/import", "POST", {"backup": backup})
+        self.assertEqual(status, 200)
+        self.assertGreaterEqual(json.loads(body)["counts"]["state"], 1)
+
     def test_usage_summary(self):
         from server.app import update_task
         t1 = self.request("/api/tasks", "POST", {"kind": "tts.speak", "payload": {"text": "x"}})
