@@ -1,1 +1,3 @@
 .*profile*/
+# Replica needs its images and screenshots
+!*.png
