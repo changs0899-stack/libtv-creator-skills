@@ -1,0 +1,138 @@
+[
+  {
+    "route": "/",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [
+      {
+        "tag": "A",
+        "cls": "update-card",
+        "right": 508,
+        "left": 348
+      },
+      {
+        "tag": "IMG",
+        "cls": "",
+        "right": 508,
+        "left": 348
+      },
+      {
+        "tag": "SPAN",
+        "cls": "update-caption",
+        "right": 480,
+        "left": 348
+      },
+      {
+        "tag": "STRONG",
+        "cls": "",
+        "right": 424,
+        "left": 348
+      },
+      {
+        "tag": "SPAN",
+        "cls": "update-tag",
+        "right": 480,
+        "left": 428
+      },
+      {
+        "tag": "A",
+        "cls": "update-card",
+        "right": 676,
+        "left": 516
+      },
+      {
+        "tag": "IMG",
+        "cls": "",
+        "right": 676,
+        "left": 516
+      },
+      {
+        "tag": "SPAN",
+        "cls": "update-caption",
+        "right": 676,
+        "left": 516
+      }
+    ],
+    "redPacket": "flex",
+    "h1": ""
+  },
+  {
+    "route": "/activity",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "挑战赛"
+  },
+  {
+    "route": "/activity/72",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "抖音商城 × LibTV｜双十一毛茸茸节AI创作大赛"
+  },
+  {
+    "route": "/academy",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "right": 394,
+        "left": 332
+      }
+    ],
+    "redPacket": "none",
+    "h1": "学院"
+  },
+  {
+    "route": "/academy/article/01a0d2362f7a7267bf58f4cb881b2e07",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "「基础功能」画布与节点"
+  },
+  {
+    "route": "/plugin",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "LibTV Plugin，让你的 Agent 开始创作"
+  },
+  {
+    "route": "/desktop",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "LibTV 桌面端，让创作在桌面延续"
+  },
+  {
+    "route": "/mobile",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "LibTV 移动端"
+  },
+  {
+    "route": "/3d-box",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "LibTV 3D-BOX · 你的专业影视空间"
+  },
+  {
+    "route": "/feature-updates",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "offenders": [],
+    "redPacket": "none",
+    "h1": "版本更新记录"
+  }
+]
