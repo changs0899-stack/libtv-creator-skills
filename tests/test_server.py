@@ -77,6 +77,16 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(updated["cost"], 0.2)
         status, body, _ = self.request("/api/tasks")
         self.assertEqual(json.loads(body)["tasks"][0]["id"], task["id"])
+    def test_asset_metadata_crud(self):
+        asset = {"id": "a1", "name": "ref.png", "type": "image/png", "size": 1234, "createdAt": "2026-12-06T00:00:00Z"}
+        status, _, _ = self.request("/api/assets", "POST", asset)
+        self.assertEqual(status, 201)
+        status, body, _ = self.request("/api/assets")
+        self.assertEqual(json.loads(body)["assets"][0]["name"], "ref.png")
+        status, _, _ = self.request("/api/assets/a1", "DELETE")
+        self.assertEqual(status, 200)
+        status, body, _ = self.request("/api/assets")
+        self.assertEqual(json.loads(body)["assets"], [])
 
 
 if __name__ == "__main__":

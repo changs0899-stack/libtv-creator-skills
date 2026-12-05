@@ -82,6 +82,14 @@ def init_db(db_path: Path) -> None:
           created_at TEXT NOT NULL,
           updated_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS assets (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          type TEXT NOT NULL,
+          size INTEGER NOT NULL DEFAULT 0,
+          created_at TEXT NOT NULL,
+          metadata TEXT
+        );
         """)
 
 
@@ -193,6 +201,40 @@ def update_task(db_path: Path, task_id: str, status: str, result=None, cost: flo
     return next(t for t in list_tasks(db_path) if t["id"] == task_id)
 
 
+def list_assets(db_path: Path) -> list[dict]:
+    with closing(db_connect(db_path)) as conn:
+        rows = conn.execute("SELECT * FROM assets ORDER BY created_at DESC LIMIT 500").fetchall()
+    result = []
+    for row in rows:
+        item = dict(row)
+        item["metadata"] = json.loads(item["metadata"] or "{}")
+        result.append(item)
+    return result
+
+
+def upsert_asset(db_path: Path, asset: dict) -> dict:
+    asset_id = str(asset.get("id") or "")
+    if not asset_id:
+        raise ValueError("id required")
+    created = str(asset.get("createdAt") or now_iso())
+    metadata = {k: v for k, v in asset.items() if k not in {"id", "name", "type", "size", "createdAt", "blob", "url"}}
+    with closing(db_connect(db_path)) as conn:
+        conn.execute(
+            "INSERT INTO assets(id,name,type,size,created_at,metadata) VALUES(?,?,?,?,?,?) "
+            "ON CONFLICT(id) DO UPDATE SET name=excluded.name, type=excluded.type, size=excluded.size, metadata=excluded.metadata",
+            (asset_id, str(asset.get("name") or "asset"), str(asset.get("type") or "application/octet-stream"),
+             int(asset.get("size") or 0), created, json.dumps(metadata, ensure_ascii=False)),
+        )
+        conn.commit()
+    return next(a for a in list_assets(db_path) if a["id"] == asset_id)
+
+
+def delete_asset(db_path: Path, asset_id: str) -> None:
+    with closing(db_connect(db_path)) as conn:
+        conn.execute("DELETE FROM assets WHERE id=?", (asset_id,))
+        conn.commit()
+
+
 def record_error(db_path: Path, message: str, stack: str = "") -> None:
     with closing(db_connect(db_path)) as conn:
         conn.execute("INSERT INTO client_errors(message,stack,created_at) VALUES(?,?,?)", (message[:2000], stack[:8000], now_iso()))
@@ -238,6 +280,8 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(200, {"key": key, "value": get_state(self.db_path, key)})
         if path == "/api/tasks":
             return self._json(200, {"tasks": list_tasks(self.db_path)})
+        if path == "/api/assets":
+            return self._json(200, {"assets": list_assets(self.db_path)})
         if path.startswith("/api/"):
             return self._json(404, {"ok": False, "error": "not_found"})
         return self._serve_static(path)
@@ -260,6 +304,9 @@ class StudioHandler(BaseHTTPRequestHandler):
                     return self._json(400, {"ok": False, "error": "kind required"})
                 task = create_task(self.db_path, kind, body.get("payload") or {})
                 return self._json(201, {"ok": True, "task": task})
+            if path == "/api/assets":
+                asset = upsert_asset(self.db_path, body)
+                return self._json(201, {"ok": True, "asset": asset})
             if path == "/api/client-errors":
                 record_error(self.db_path, str(body.get("message") or "unknown"), str(body.get("stack") or ""))
                 return self._json(202, {"ok": True})
@@ -295,6 +342,14 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(404, {"ok": False, "error": "task not found"})
         except Exception as e:
             return self._json(500, {"ok": False, "error": type(e).__name__})
+
+    def do_DELETE(self):  # noqa: N802
+        path = urlparse(self.path).path
+        if path.startswith("/api/assets/"):
+            asset_id = path.rsplit("/", 1)[-1]
+            delete_asset(self.db_path, asset_id)
+            return self._json(200, {"ok": True, "deleted": asset_id})
+        return self._json(404, {"ok": False, "error": "not_found"})
 
     def _serve_static(self, path: str):
         root = self.static_root.resolve()

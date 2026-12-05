@@ -1,0 +1,75 @@
+const port = process.env.CDP_PORT || '9224';
+const pages = await fetch(`http://127.0.0.1:${port}/json`).then(r => r.json());
+const page = pages.find(p => p.type === 'page');
+if (!page) throw new Error('no page target');
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+let seq = 0;
+const waiting = new Map();
+ws.onmessage = (event) => {
+  const msg = JSON.parse(event.data);
+  if (msg.id && waiting.has(msg.id)) {
+    const { resolve, reject } = waiting.get(msg.id);
+    waiting.delete(msg.id);
+    if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+    else resolve(msg.result);
+  }
+};
+await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+
+function evaluate(expression) {
+  const id = ++seq;
+  return new Promise((resolve, reject) => {
+    waiting.set(id, { resolve, reject });
+    ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true } }));
+  });
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function value(expression) {
+  const result = await evaluate(expression);
+  if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails).slice(0, 1600));
+  return result.result?.value;
+}
+const checks = [];
+function check(name, condition, detail = '') {
+  checks.push({ name, ok: Boolean(condition), detail });
+  if (!condition) throw new Error(`FAIL ${name}: ${detail}`);
+}
+
+try {
+  await sleep(1800);
+  const state = await value(`({ href: location.href, ready: document.readyState, cards: document.querySelectorAll('.work-card').length, worksType: typeof works })`);
+  console.log('PAGE_STATE', JSON.stringify(state));
+  check('home rendered', state.ready !== 'loading' && state.cards >= 20, JSON.stringify(state));
+  const total = await value(`typeof works === 'undefined' ? null : works.length`);
+  if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
+
+  await value(`document.querySelector('[data-view="membership"]').click()`);
+  await sleep(1200);
+  const plans = await value(`document.querySelectorAll('[data-buy-item]').length`);
+  check('membership plans', plans >= 3, `plans=${plans}`);
+  await value(`document.querySelector('[data-close-dialog]')?.click()`);
+
+  await value(`document.querySelector('[data-view="academy"]').click()`);
+  await sleep(500);
+  const search = await value(`Boolean(document.querySelector('.academy-search'))`);
+  check('academy search', search);
+  await value(`(() => { const el=document.querySelector('.academy-search'); el.value='画布'; el.dispatchEvent(new Event('input',{bubbles:true})); return true; })()`);
+  await sleep(250);
+  const visibleCards = await value(`[...document.querySelectorAll('.tutorial-card')].filter(c=>!c.hidden).length`);
+  check('academy filter', visibleCards > 0 && visibleCards < 15, `visible=${visibleCards}`);
+
+  await value(`document.querySelector('.tutorial-card:not([hidden]) [data-tutorial-id]').click()`);
+  await sleep(500);
+  const practice = await value(`Boolean(document.querySelector('.academy-practice'))`);
+  check('academy practice', practice);
+  await value(`document.querySelector('[data-complete-article]').click()`);
+  const saved = await value(`Object.keys(JSON.parse(localStorage.getItem('libtv-replica:academy-progress-v1')||'{}')).length`);
+  check('progress saved', saved >= 1, `entries=${saved}`);
+
+  console.log(JSON.stringify({ ok: true, checks }, null, 2));
+} catch (error) {
+  console.log(JSON.stringify({ ok: false, checks, error: String(error) }, null, 2));
+  process.exitCode = 1;
+} finally {
+  ws.close();
+}

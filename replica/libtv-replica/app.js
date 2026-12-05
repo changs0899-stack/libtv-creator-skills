@@ -144,6 +144,14 @@ function syncAppState(key, value) {
   }).catch(() => {});
 }
 
+function syncAssetMetadata(asset) {
+  if (location.protocol === 'file:') return;
+  fetch('/api/assets', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: asset.id, name: asset.name, type: asset.type, size: asset.size, createdAt: asset.createdAt }),
+  }).catch(() => {});
+}
+
 function reportClientError(message, stack = '') {
   if (location.protocol === 'file:') return;
   fetch('/api/client-errors', {
@@ -648,6 +656,7 @@ async function storeAsset(file) {
   }
   asset.url = URL.createObjectURL(file);
   uploadedAssets.unshift(asset);
+  syncAssetMetadata(asset);
   return asset;
 }
 
@@ -666,6 +675,7 @@ async function loadStoredAssets() {
 }
 
 async function deleteStoredAsset(id) {
+  if (location.protocol !== 'file:') fetch(`/api/assets/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
   const asset = uploadedAssets.find((item) => item.id === id);
   if (asset?.url) URL.revokeObjectURL(asset.url);
   try {
