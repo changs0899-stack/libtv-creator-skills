@@ -401,6 +401,14 @@ class StudioHandler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/health":
             return self._json(200, {"ok": True, "service": "libtv-local-studio", "database": "sqlite"})
+        if path.startswith("/api/render-plan/"):
+            project_id = path.rsplit("/", 1)[-1]
+            projects = get_state(self.db_path, "projects") or []
+            project = next((p for p in projects if p.get("id") == project_id), None)
+            if not project:
+                return self._json(404, {"ok": False, "error": "project not found"})
+            from .render import build_render_plan
+            return self._json(200, build_render_plan(project, ARTIFACT_DIR))
         if path == "/api/providers":
             from .providers import provider_status
             return self._json(200, provider_status())
