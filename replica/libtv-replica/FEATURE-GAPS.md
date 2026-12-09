@@ -19,6 +19,7 @@
 - 图像任务完成后按 `projectId/shotId` 回写 `app_state.projects`：镜头保存 generatedImage、任务资产 ID 和 `image_ready` 状态；导演台显示生成图缩略图。测试覆盖回写与项目更新时间。
 - 新增“图生视频”批量入口，只挑选已有首帧的镜头，携带 firstFrameUrl/imageUrl 并保留原始镜号；视频执行器未注册时分发 API 返回明确错误，任务保持 `pending_provider`。后端测试增至 24 项。
 - 镜头图片新增最多 12 个历史版本，记录 URL、任务 ID 和时间；导演台可切换当前版本，统一 project.json 与导回流程保留 generatedImage/imageVersions。
+- 导演台新增人工审阅状态（待审阅/通过/需重拍）、审阅意见和通过/重拍统计；审阅结果随统一 JSON 导出。E2E 增加统计与导出断言，并改为等待应用就绪以避免字体加载造成的偶发失败。
 
 ## 2026-12-06 回归状态
 

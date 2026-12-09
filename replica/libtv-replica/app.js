@@ -167,7 +167,8 @@ function toUnifiedProject(project) {
     videoPrompt: shot.videoPrompt || [shot.movement, shot.visual].filter(Boolean).join('；'),
     generatedImage: shot.generatedImage || '',
     imageVersions: shot.imageVersions || [],
-    status: 'draft',
+    status: ['approved', 'needs_refilm'].includes(shot.reviewStatus) ? shot.reviewStatus : 'draft',
+    reviewNote: shot.reviewNote || '',
     assetIds: Array.isArray(shot.assetIds) ? shot.assetIds : [],
   }));
   const duration = shots.reduce((sum, shot) => sum + shot.durationSec, 0);
@@ -619,6 +620,8 @@ function unifiedToLocalProject(data) {
       note: shot.sfx || '', imagePrompt: shot.imagePrompt || '', videoPrompt: shot.videoPrompt || '',
       generatedImage: shot.generatedImage || '', imageUrl: shot.imageUrl || shot.generatedImage || '',
       imageVersions: shot.imageVersions || [], generationStatus: shot.generationStatus || '',
+      reviewStatus: ['approved', 'needs_refilm'].includes(shot.status) ? shot.status : 'draft',
+      reviewNote: shot.reviewNote || '',
     })),
   };
 }
@@ -695,11 +698,12 @@ function openDirectorBoard(id) {
         <label class="field-label">运镜<input data-shot-index="${index}" data-shot-field="movement" maxlength="80" value="${escapeHTML(shot.movement || '')}" placeholder="固定、推近、跟拍…" /></label>
         <label class="field-label">参考素材<select data-shot-index="${index}" data-shot-field="assetId"><option value="">不关联素材</option>${shot.assetId && !attachedAssets.some((asset) => asset.id === shot.assetId) ? '<option value="" disabled>原素材不在此浏览器</option>' : ''}${assetOptions.replace(`value="${escapeHTML(shot.assetId || '')}"`, `value="${escapeHTML(shot.assetId || '')}" selected`)}</select></label>
         <label class="field-label">台词 / 旁白 / 字幕<input data-shot-index="${index}" data-shot-field="note" maxlength="160" value="${escapeHTML(shot.note || '')}" placeholder="填写后可导出 SRT；也可写制作备注" /></label>
+        <div class="shot-review-row"><label class="field-label">审阅状态<select data-shot-index="${index}" data-shot-field="reviewStatus"><option value="draft" ${(!shot.reviewStatus || shot.reviewStatus === 'draft') ? 'selected' : ''}>待审阅</option><option value="approved" ${shot.reviewStatus === 'approved' ? 'selected' : ''}>通过</option><option value="needs_refilm" ${shot.reviewStatus === 'needs_refilm' ? 'selected' : ''}>需重拍</option></select></label><label class="field-label">审阅意见<input data-shot-index="${index}" data-shot-field="reviewNote" maxlength="200" value="${escapeHTML(shot.reviewNote || '')}" placeholder="穿帮、表演、连续性、修改建议" /></label></div>
       </div>
     </article>`).join('');
   const timeline = project.storyboard.map((shot, index) => `<div class="timeline-segment" data-timeline-segment="${index}" title="镜头 ${index + 1} · ${Math.max(1, Number(shot.seconds) || 1)} 秒"><span>${index + 1}</span></div>`).join('');
   showDialog(`${project.title} · 导演台`, `
-    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><button class="secondary-action" type="button" data-export-csv>导出 CSV</button><button class="secondary-action" type="button" data-batch-image>批量出图</button><button class="secondary-action" type="button" data-batch-video>批量视频</button><button class="secondary-action" type="button" data-image-to-video>图生视频</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
+    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span><span class="board-review-summary" id="board-review-summary"></span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><button class="secondary-action" type="button" data-export-csv>导出 CSV</button><button class="secondary-action" type="button" data-batch-image>批量出图</button><button class="secondary-action" type="button" data-batch-video>批量视频</button><button class="secondary-action" type="button" data-image-to-video>图生视频</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
     <div class="board-config"><label class="field-label">画幅比例<select id="board-aspect"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 竖屏</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 横屏</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 方形</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 竖版</option></select></label><div class="board-total"><span>镜头数</span><strong id="board-shot-count">${project.storyboard.length}</strong></div><div class="board-total"><span>预估时长</span><strong id="board-total-seconds">${totalSeconds}s</strong></div><span class="template-disclaimer">模板草案，不是 AI 生成</span></div>
     <div class="timeline-track" id="timeline-track">${timeline || '<span class="timeline-empty">添加镜头后显示时间线</span>'}</div>
     <div class="shot-list" id="shot-list">${cards || '<div class="empty-state"><span class="empty-icon">▤</span><strong>还没有分镜</strong><p>可从项目描述生成模板草案，也可以直接添加镜头。</p></div>'}</div>`, () => {
@@ -772,6 +776,16 @@ function openDirectorBoard(id) {
   dialog.classList.add('wide-dialog');
 }
 
+function reviewSummary(project) {
+  const shots = project.storyboard || [];
+  return {
+    total: shots.length,
+    approved: shots.filter((shot) => shot.reviewStatus === 'approved').length,
+    needsRefilm: shots.filter((shot) => shot.reviewStatus === 'needs_refilm').length,
+    draft: shots.filter((shot) => !shot.reviewStatus || shot.reviewStatus === 'draft').length,
+  };
+}
+
 function updateBoardTotals(project) {
   const shots = project.storyboard || [];
   const seconds = shots.reduce((total, shot) => total + Math.max(1, Number(shot.seconds) || 1), 0);
@@ -779,6 +793,9 @@ function updateBoardTotals(project) {
   const duration = dialogContent.querySelector('#board-total-seconds');
   if (count) count.textContent = String(shots.length);
   if (duration) duration.textContent = `${seconds}s`;
+  const review = reviewSummary(project);
+  const reviewLabel = dialogContent.querySelector('#board-review-summary');
+  if (reviewLabel) reviewLabel.textContent = `审阅 ${review.approved}/${review.total} 通过 · ${review.needsRefilm} 待重拍`;
   const track = dialogContent.querySelector('#timeline-track');
   if (!track) return;
   const total = Math.max(1, seconds);

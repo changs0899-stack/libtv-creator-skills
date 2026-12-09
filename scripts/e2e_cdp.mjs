@@ -5,8 +5,10 @@ if (!page) throw new Error('no page target');
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 let seq = 0;
 const waiting = new Map();
+const runtimeExceptions = [];
 ws.onmessage = (event) => {
   const msg = JSON.parse(event.data);
+  if (msg.method === 'Runtime.exceptionThrown') runtimeExceptions.push(msg.params?.exceptionDetails);
   if (msg.id && waiting.has(msg.id)) {
     const { resolve, reject } = waiting.get(msg.id);
     waiting.delete(msg.id);
@@ -39,8 +41,17 @@ function check(name, condition, detail = '') {
 }
 
 try {
-  await sleep(1800);
-  const state = await value(`({ href: location.href, ready: document.readyState, cards: document.querySelectorAll('.work-card').length, worksType: typeof works })`);
+  await send('Runtime.enable');
+  await send('Page.enable');
+  await send('Page.reload', { ignoreCache: true });
+  for (let i = 0; i < 50; i += 1) {
+    if (await value(`typeof works !== 'undefined'`)) break;
+    await sleep(300);
+  }
+  if (runtimeExceptions.length) console.log('RUNTIME_EXCEPTIONS', JSON.stringify(runtimeExceptions).slice(0, 3000));
+  const state = await value(`({ href: location.href, ready: document.readyState, cards: document.querySelectorAll('.work-card').length, worksType: typeof works,
+    awards: typeof window.LIBTV_ACTIVITY_AWARDS, articles: typeof window.LIBTV_ACADEMY_ARTICLES, catalog: typeof window.LIBTV_SKILL_CATALOG,
+    resources: performance.getEntriesByType('resource').filter(r=>r.name.endsWith('.js')).map(r=>({name:r.name.split('/').pop(),duration:Math.round(r.duration),size:r.transferSize})) })`);
   console.log('PAGE_STATE', JSON.stringify(state));
   check('home rendered', state.ready !== 'loading' && state.cards >= 20, JSON.stringify(state));
   for (let i = 0; i < 10; i += 1) {
@@ -60,6 +71,10 @@ try {
   check('batch generation drafts', drafts.length === 1 && drafts[0].status === 'pending_provider' && drafts[0].payload.shotIndex === 1);
   const imageToVideo = await value(`generationTaskDrafts({ id:'p1', aspectRatio:'9:16', storyboard:[{ id:'s1', visual:'one' },{ id:'s2', visual:'two', generatedImage:'/api/artifacts/s2.png' }] }, 'video.generate', true)`);
   check('image to video drafts', imageToVideo.length === 1 && imageToVideo[0].payload.shotIndex === 2 && imageToVideo[0].payload.firstFrameUrl.includes('s2.png'));
+  const review = await value(`reviewSummary({ storyboard:[{reviewStatus:'approved'},{reviewStatus:'needs_refilm'},{}] })`);
+  check('review summary', review.total === 3 && review.approved === 1 && review.needsRefilm === 1 && review.draft === 1);
+  const reviewed = await value(`toUnifiedProject({ id:'p2', title:'Review', storyboard:[{ reviewStatus:'approved', reviewNote:'ok' }] })`);
+  check('review export', reviewed.shots[0].status === 'approved' && reviewed.shots[0].reviewNote === 'ok');
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 
