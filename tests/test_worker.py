@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from server.app import create_task, init_db
+from server.app import create_task, get_state, init_db, put_state
 from server.worker import run_once
 
 
@@ -35,7 +35,10 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(result["result"]["seconds"], 3.2)
 
     def test_fal_image_task_completes_with_urls(self):
-        task = create_task(self.db, "image.generate", {"prompt": "door", "provider": "fal"})
+        put_state(self.db, "projects", [{"id": "p1", "storyboard": [{"id": "s1", "assetIds": []}]}])
+        task = create_task(self.db, "image.generate", {
+            "prompt": "door", "provider": "fal", "projectId": "p1", "shotId": "s1",
+        })
         fake = {"request_id": "req1", "result": {"images": [{"url": "https://example.com/a.png"}]}}
         def fake_download(url, target):
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -51,6 +54,11 @@ class WorkerTests(unittest.TestCase):
         artifact = result["result"]["artifacts"][0]
         self.assertTrue(artifact["artifactUrl"].endswith(".jpg"))
         self.assertTrue(Path(artifact["path"]).is_file())
+        projects = get_state(self.db, "projects")
+        shot = projects[0]["storyboard"][0]
+        self.assertEqual(shot["generationStatus"], "image_ready")
+        self.assertEqual(shot["generatedImage"], artifact["artifactUrl"])
+        self.assertIn(task["id"], shot["assetIds"])
 
     def test_unknown_kind_fails(self):
         task = create_task(self.db, "video.generate", {"prompt": "test"})

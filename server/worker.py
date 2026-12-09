@@ -19,7 +19,7 @@ import wave
 from contextlib import closing
 from pathlib import Path
 
-from .app import DEFAULT_DB, db_connect, init_db, list_tasks, now_iso, update_task
+from .app import DEFAULT_DB, db_connect, get_state, init_db, list_tasks, now_iso, put_state, update_task
 
 ARTIFACT_DIR = Path(os.environ.get("STUDIO_ARTIFACTS", str(DEFAULT_DB.parent / "artifacts")))
 VOICESTUDIO = os.environ.get("VOICESTUDIO_URL", "http://localhost:3900").rstrip("/")
@@ -185,6 +185,39 @@ def run_task(task: dict) -> dict:
     return result
 
 
+def link_image_to_project(db_path: Path, task: dict, result: dict) -> None:
+    payload = task.get("payload") or {}
+    project_id = payload.get("projectId")
+    shot_id = payload.get("shotId")
+    if not project_id or not shot_id:
+        return
+    projects = get_state(db_path, "projects")
+    if not isinstance(projects, list):
+        return
+    artifact = next((a for a in result.get("artifacts", []) if a.get("artifactUrl")), None)
+    image_url = artifact["artifactUrl"] if artifact else (result.get("images") or [None])[0]
+    if not image_url:
+        return
+    changed = False
+    for project in projects:
+        if project.get("id") != project_id:
+            continue
+        for shot in project.get("storyboard") or []:
+            if shot.get("id") != shot_id:
+                continue
+            asset_ids = shot.setdefault("assetIds", [])
+            if task["id"] not in asset_ids:
+                asset_ids.append(task["id"])
+            shot["generatedImage"] = image_url
+            shot["imageUrl"] = image_url
+            shot["generationStatus"] = "image_ready"
+            changed = True
+        if changed:
+            project["updatedAt"] = now_iso()
+    if changed:
+        put_state(db_path, "projects", projects)
+
+
 def run_once(db_path: Path = DEFAULT_DB):
     init_db(db_path)
     task = claim_next(db_path)
@@ -192,7 +225,10 @@ def run_once(db_path: Path = DEFAULT_DB):
         return None
     try:
         result = run_task(task)
-        return update_task(db_path, task["id"], "completed", result=result, cost=0)
+        updated = update_task(db_path, task["id"], "completed", result=result, cost=0)
+        if task["kind"] == "image.generate":
+            link_image_to_project(db_path, task, result)
+        return updated
     except Exception as e:
         return update_task(db_path, task["id"], "failed", result={"error": repr(e)}, cost=0)
 

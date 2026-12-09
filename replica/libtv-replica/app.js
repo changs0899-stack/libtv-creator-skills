@@ -680,6 +680,7 @@ function openDirectorBoard(id) {
   const cards = project.storyboard.map((shot, index) => `
     <article class="shot-card" data-shot-card="${index}">
       <header class="shot-card-header"><div class="shot-number">${String(index + 1).padStart(2, '0')}</div><div class="shot-card-title"><strong>镜头 ${index + 1}</strong><span>${Math.max(1, Number(shot.seconds) || 1)} 秒</span></div><div class="shot-order"><button type="button" aria-label="上移镜头" data-move-shot="${index}" data-direction="-1" ${index === 0 ? 'disabled' : ''}>↑</button><button type="button" aria-label="下移镜头" data-move-shot="${index}" data-direction="1" ${index === project.storyboard.length - 1 ? 'disabled' : ''}>↓</button><button type="button" class="shot-delete" aria-label="删除镜头" data-delete-shot="${index}">×</button></div></header>
+      ${shot.generatedImage ? `<a class="shot-generated-preview" href="${escapeHTML(shot.generatedImage)}" target="_blank" rel="noopener"><img src="${escapeHTML(shot.generatedImage)}" alt="镜头 ${index + 1} 生成图" loading="lazy"><span>已生成 · 点击查看原图</span></a>` : ''}
       <div class="shot-fields">
         <label class="field-label">段落 / 情绪<input data-shot-index="${index}" data-shot-field="scene" maxlength="80" value="${escapeHTML(shot.scene || '')}" /></label>
         <label class="field-label">画面描述<textarea data-shot-index="${index}" data-shot-field="visual" rows="3" placeholder="主体、动作、环境、光线">${escapeHTML(shot.visual || '')}</textarea></label>
