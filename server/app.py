@@ -175,13 +175,15 @@ def list_tasks(db_path: Path) -> list[dict]:
     return result
 
 
-def create_task(db_path: Path, kind: str, payload: dict) -> dict:
+def create_task(db_path: Path, kind: str, payload: dict, status: str = "queued") -> dict:
+    if status not in {"queued", "pending_provider"}:
+        raise ValueError("invalid task status")
     task_id = "task_" + uuid.uuid4().hex[:16]
     timestamp = now_iso()
     with closing(db_connect(db_path)) as conn:
         conn.execute(
             "INSERT INTO tasks(id,kind,status,payload,result,cost,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
-            (task_id, kind, "queued", json.dumps(payload, ensure_ascii=False), "{}", 0, timestamp, timestamp),
+            (task_id, kind, status, json.dumps(payload, ensure_ascii=False), "{}", 0, timestamp, timestamp),
         )
         conn.commit()
     return next(t for t in list_tasks(db_path) if t["id"] == task_id)
@@ -248,7 +250,7 @@ def usage_summary(db_path: Path) -> dict:
     by_kind: dict[str, dict] = {}
     total_cost = 0.0
     audio_seconds = 0.0
-    statuses = {"queued": 0, "running": 0, "completed": 0, "failed": 0}
+    statuses = {"queued": 0, "running": 0, "completed": 0, "failed": 0, "pending_provider": 0}
     for row in rows:
         kind = row["kind"]
         bucket = by_kind.setdefault(kind, {"total": 0, "completed": 0, "failed": 0, "cost": 0.0})
@@ -415,7 +417,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 kind = str(body.get("kind") or "").strip()
                 if not kind:
                     return self._json(400, {"ok": False, "error": "kind required"})
-                task = create_task(self.db_path, kind, body.get("payload") or {})
+                status = "pending_provider" if body.get("status") == "pending_provider" else "queued"
+                task = create_task(self.db_path, kind, body.get("payload") or {}, status)
                 return self._json(201, {"ok": True, "task": task})
             if path == "/api/assets":
                 asset = upsert_asset(self.db_path, body)

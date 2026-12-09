@@ -56,6 +56,8 @@ try {
   check('csv export', csv.includes('shot,scene,durationSec') && csv.includes('"S,1"') && csv.includes('"Door ""open"""'));
   const roundtrip = await value(`unifiedToLocalProject(${JSON.stringify(unified)})`);
   check('unified import', roundtrip.title === 'Unified' && roundtrip.storyboard.length === 1 && roundtrip.storyboard[0].seconds === 4);
+  const drafts = await value(`generationTaskDrafts({ id:'p1', aspectRatio:'9:16', storyboard:[{ id:'s1', visual:'Door', imagePrompt:'Door', videoPrompt:'Push' }] }, 'image.generate')`);
+  check('batch generation drafts', drafts.length === 1 && drafts[0].status === 'pending_provider' && drafts[0].payload.shotIndex === 1);
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 

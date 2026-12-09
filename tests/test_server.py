@@ -100,6 +100,18 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertGreaterEqual(json.loads(body)["counts"]["state"], 1)
 
+    def test_pending_provider_task_not_claimed(self):
+        from server.worker import run_once
+        status, body, _ = self.request("/api/tasks", "POST", {
+            "kind": "image.generate", "status": "pending_provider",
+            "payload": {"projectId": "p1", "shotIndex": 1},
+        })
+        self.assertEqual(status, 201)
+        self.assertEqual(json.loads(body)["task"]["status"], "pending_provider")
+        self.assertIsNone(run_once(Path(self.tmp.name) / "studio.db"))
+        status, body, _ = self.request("/api/usage/summary")
+        self.assertEqual(json.loads(body)["pending_provider"], 1)
+
     def test_usage_summary(self):
         from server.app import update_task
         t1 = self.request("/api/tasks", "POST", {"kind": "tts.speak", "payload": {"text": "x"}})
