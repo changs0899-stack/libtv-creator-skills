@@ -221,6 +221,39 @@ def link_image_to_project(db_path: Path, task: dict, result: dict) -> None:
         put_state(db_path, "projects", projects)
 
 
+def link_video_to_project(db_path: Path, task: dict, result: dict) -> None:
+    payload = task.get("payload") or {}
+    project_id = payload.get("projectId")
+    shot_id = payload.get("shotId")
+    video_url = result.get("artifactUrl") or (result.get("videos") or [None])[0] or result.get("videoUrl")
+    if not project_id or not shot_id or not video_url:
+        return
+    projects = get_state(db_path, "projects")
+    if not isinstance(projects, list):
+        return
+    changed = False
+    for project in projects:
+        if project.get("id") != project_id:
+            continue
+        for shot in project.get("storyboard") or []:
+            if shot.get("id") != shot_id:
+                continue
+            asset_ids = shot.setdefault("assetIds", [])
+            if task["id"] not in asset_ids:
+                asset_ids.append(task["id"])
+            versions = shot.setdefault("videoVersions", [])
+            versions.append({"url": video_url, "taskId": task["id"], "createdAt": now_iso()})
+            shot["videoVersions"] = versions[-12:]
+            shot["generatedVideo"] = video_url
+            shot["videoUrl"] = video_url
+            shot["generationStatus"] = "video_ready"
+            changed = True
+        if changed:
+            project["updatedAt"] = now_iso()
+    if changed:
+        put_state(db_path, "projects", projects)
+
+
 def run_once(db_path: Path = DEFAULT_DB):
     init_db(db_path)
     task = claim_next(db_path)
@@ -231,6 +264,8 @@ def run_once(db_path: Path = DEFAULT_DB):
         updated = update_task(db_path, task["id"], "completed", result=result, cost=0)
         if task["kind"] == "image.generate":
             link_image_to_project(db_path, task, result)
+        elif task["kind"] == "video.generate":
+            link_video_to_project(db_path, task, result)
         return updated
     except Exception as e:
         return update_task(db_path, task["id"], "failed", result={"error": repr(e)}, cost=0)

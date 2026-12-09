@@ -62,6 +62,18 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(shot["imageVersions"][0]["taskId"], task["id"])
         self.assertIn(task["id"], shot["assetIds"])
 
+    def test_video_result_links_to_shot(self):
+        put_state(self.db, "projects", [{"id": "p1", "storyboard": [{"id": "s1", "assetIds": []}]}])
+        task = create_task(self.db, "video.generate", {"projectId": "p1", "shotId": "s1"})
+        with patch("server.worker.run_task", return_value={"artifactUrl": "/api/artifacts/v.mp4"}):
+            result = run_once(self.db)
+        self.assertEqual(result["status"], "completed")
+        shot = get_state(self.db, "projects")[0]["storyboard"][0]
+        self.assertEqual(shot["generatedVideo"], "/api/artifacts/v.mp4")
+        self.assertEqual(shot["generationStatus"], "video_ready")
+        self.assertEqual(len(shot["videoVersions"]), 1)
+        self.assertIn(task["id"], shot["assetIds"])
+
     def test_unknown_kind_fails(self):
         task = create_task(self.db, "video.generate", {"prompt": "test"})
         result = run_once(self.db)
