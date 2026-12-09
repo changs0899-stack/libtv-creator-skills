@@ -77,6 +77,8 @@ try {
   check('review summary', review.total === 3 && review.approved === 1 && review.needsRefilm === 1 && review.draft === 1);
   const reviewed = await value(`toUnifiedProject({ id:'p2', title:'Review', storyboard:[{ reviewStatus:'approved', reviewNote:'ok' }] })`);
   check('review export', reviewed.shots[0].status === 'approved' && reviewed.shots[0].reviewNote === 'ok');
+  const report = await value(`reviewReportMarkdown({ title:'Review', storyboard:[{ scene:'S1', seconds:3, reviewStatus:'needs_refilm', reviewNote:'Continuity', generatedImage:'a.png' }] })`);
+  check('review report', report.includes('需重拍') && report.includes('Continuity') && report.includes('总镜头：1'));
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 

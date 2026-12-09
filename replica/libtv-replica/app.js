@@ -706,7 +706,7 @@ function openDirectorBoard(id) {
     </article>`).join('');
   const timeline = project.storyboard.map((shot, index) => `<div class="timeline-segment" data-timeline-segment="${index}" title="镜头 ${index + 1} · ${Math.max(1, Number(shot.seconds) || 1)} 秒"><span>${index + 1}</span></div>`).join('');
   showDialog(`${project.title} · 导演台`, `
-    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span><span class="board-review-summary" id="board-review-summary"></span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><label class="board-review-filter">审阅筛选<select id="board-review-filter"><option value="all">全部镜头</option><option value="draft">待审阅</option><option value="needs_refilm">需重拍</option><option value="approved">已通过</option></select></label><button class="secondary-action" type="button" data-approve-filter>当前筛选全部通过</button><button class="secondary-action" type="button" data-export-csv>导出 CSV</button><button class="secondary-action" type="button" data-batch-image>批量出图</button><button class="secondary-action" type="button" data-batch-video>批量视频</button><button class="secondary-action" type="button" data-image-to-video>已通过图生视频</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
+    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span><span class="board-review-summary" id="board-review-summary"></span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><label class="board-review-filter">审阅筛选<select id="board-review-filter"><option value="all">全部镜头</option><option value="draft">待审阅</option><option value="needs_refilm">需重拍</option><option value="approved">已通过</option></select></label><button class="secondary-action" type="button" data-approve-filter>当前筛选全部通过</button><button class="secondary-action" type="button" data-export-review>审阅报告</button><button class="secondary-action" type="button" data-export-csv>导出 CSV</button><button class="secondary-action" type="button" data-batch-image>批量出图</button><button class="secondary-action" type="button" data-batch-video>批量视频</button><button class="secondary-action" type="button" data-image-to-video>已通过图生视频</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
     <div class="board-config"><label class="field-label">画幅比例<select id="board-aspect"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 竖屏</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 横屏</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 方形</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 竖版</option></select></label><div class="board-total"><span>镜头数</span><strong id="board-shot-count">${project.storyboard.length}</strong></div><div class="board-total"><span>预估时长</span><strong id="board-total-seconds">${totalSeconds}s</strong></div><span class="template-disclaimer">模板草案，不是 AI 生成</span></div>
     <div class="timeline-track" id="timeline-track">${timeline || '<span class="timeline-empty">添加镜头后显示时间线</span>'}</div>
     <div class="shot-list" id="shot-list">${cards || '<div class="empty-state"><span class="empty-icon">▤</span><strong>还没有分镜</strong><p>可从项目描述生成模板草案，也可以直接添加镜头。</p></div>'}</div>`, () => {
@@ -779,6 +779,10 @@ function openDirectorBoard(id) {
       downloadTextFile(`timeline-${project.id}.edl`, projectToEDL(project), 'text/plain;charset=utf-8');
       showToast('EDL 时间线已导出，可进入支持 CMX3600 的剪辑软件。');
     });
+    dialogContent.querySelector('[data-export-review]').addEventListener('click', () => {
+      downloadTextFile(`review-${project.id}.md`, reviewReportMarkdown(project), 'text/markdown;charset=utf-8');
+      showToast('审阅报告已导出。');
+    });
     dialogContent.querySelector('[data-export-csv]').addEventListener('click', () => {
       downloadTextFile(`storyboard-${project.id}.csv`, projectToCSV(project), 'text/csv;charset=utf-8');
       showToast('分镜 CSV 已导出，可用 Excel 或 Sheets 打开。');
@@ -802,6 +806,31 @@ function openDirectorBoard(id) {
     }));
   });
   dialog.classList.add('wide-dialog');
+}
+
+function reviewReportMarkdown(project) {
+  const summary = reviewSummary(project);
+  const labels = { approved: '✅ 通过', needs_refilm: '🔁 需重拍', draft: '⏳ 待审阅' };
+  const rows = (project.storyboard || []).map((shot, index) => {
+    const status = labels[shot.reviewStatus] || labels.draft;
+    return [
+      `镜头 ${String(index + 1).padStart(2, '0')}`,
+      shot.scene || '', `${Number(shot.seconds) || 3}s`, status,
+      shot.reviewNote || '', shot.generatedImage || '',
+    ].map((cell) => String(cell).replace(/[|\r\n]+/g, ' '));
+  });
+  return [
+    `# ${project.title} · 镜头审阅报告`, '',
+    `- 导出时间：${new Date().toLocaleString('zh-CN')}`,
+    `- 总镜头：${summary.total}`,
+    `- 通过：${summary.approved}`,
+    `- 需重拍：${summary.needsRefilm}`,
+    `- 待审阅：${summary.draft}`, '',
+    '| 镜头 | 段落 | 时长 | 状态 | 审阅意见 | 当前图片 |',
+    '| --- | --- | ---: | --- | --- | --- |',
+    ...rows.map((row) => `| ${row.join(' | ')} |`), '',
+    '> 本报告由本地制作台生成；图片 URL 为本地 artifact 或远程 Provider 地址。',
+  ].join('\n');
 }
 
 function reviewSummary(project) {
