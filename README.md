@@ -191,6 +191,12 @@ python -m server.worker --loop   # 持续轮询
 
 项目面板的“导出备份”会优先下载完整工作区 JSON（项目状态、学院进度、资产元数据、任务和订单）；导入时调用 `/api/backup/import` 合并到 SQLite，同时恢复浏览器项目。
 
+项目详情中的“导出 project.json”生成 `schemaVersion=1.0` 统一项目，包含分镜、时长、景别、运镜、提示词和导出规格。转入 AI Video Production Editor：
+
+```bash
+python -m studio.cli export-ai-editor your.project.json --out path/to/ai-editor-project
+```
+
 任务类型支持：
 
 - `tts.speak`：`text`、`voice`、`language`、`duration`；

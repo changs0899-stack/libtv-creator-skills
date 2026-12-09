@@ -47,6 +47,8 @@ try {
     if (await value(`Boolean(window.LIBTV_SKILL_CATALOG)`)) break;
     await sleep(200);
   }
+  const unified = await value(`toUnifiedProject({ id:'p-e2e', title:'Unified', prompt:'brief', aspectRatio:'9:16', storyboard:[{ id:'s1', scene:'S1', visual:'Door', seconds:4, shotSize:'近景', movement:'推进' }] })`);
+  check('unified project export', unified.schemaVersion === '1.0' && unified.shots.length === 1 && unified.shots[0].durationSec === 4, JSON.stringify(unified).slice(0, 180));
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 
