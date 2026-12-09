@@ -150,8 +150,34 @@ try {
 
   await send('Network.enable');
   await send('Network.setBlockedURLs', { urls: ['*://127.0.0.1:8787/api/*'] });
+  const directorProject = {
+    id: 'e2e-director', title: 'Director E2E', prompt: 'A door opens。Ming enters。Grandma smiles。The key turns。The guitar starts。The city glows。',
+    mode: 'canvas', model: 'SD 2.5 Flash', aspectRatio: '9:16', storyboard: [], attachments: [],
+    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), status: '草稿',
+  };
+  await value(`localStorage.setItem('libtv-replica:projects', JSON.stringify([${JSON.stringify(directorProject)}]))`);
   await send('Page.reload', { ignoreCache: true });
-  await sleep(2200);
+  for (let i = 0; i < 50; i += 1) {
+    if (await value(`typeof works !== 'undefined'`)) break;
+    await sleep(300);
+  }
+  await value(`document.querySelector('[data-view="projects"]').click()`);
+  await sleep(400);
+  await value(`document.querySelector('[data-open-project="e2e-director"]').click()`);
+  await sleep(400);
+  await value(`document.querySelector('[data-generate-board="e2e-director"]').click()`);
+  await sleep(800);
+  const shotCards = await value(`document.querySelectorAll('.shot-card').length`);
+  check('director storyboard generated', shotCards === 6, `shots=${shotCards}`);
+  await value(`(() => { const s=document.querySelector('select[data-shot-field="reviewStatus"]'); s.value='approved'; s.dispatchEvent(new Event('input',{bubbles:true})); return true; })()`);
+  await sleep(250);
+  const reviewText = await value(`document.querySelector('#board-review-summary')?.textContent || ''`);
+  check('director review update', reviewText.includes('1/6'), reviewText);
+  await value(`(() => { const f=document.querySelector('#board-review-filter'); f.value='approved'; f.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await sleep(200);
+  const visibleShots = await value(`[...document.querySelectorAll('.shot-card')].filter(c=>!c.hidden).length`);
+  check('director review filter', visibleShots === 1, `visible=${visibleShots}`);
+
   await value(`document.querySelector('[data-view="tasks"]').click()`);
   await sleep(900);
   const localMode = await value(`document.querySelector('.task-center')?.innerText.includes('浏览器本地模式') || false`);
