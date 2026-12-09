@@ -113,7 +113,38 @@ def run_seedvc(payload: dict, task_id: str) -> dict:
     }
 
 
-def run_fal_image(payload: dict) -> dict:
+def image_extension(data: bytes) -> str:
+    if data.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return ".webp"
+    if data[:6] in {b"GIF87a", b"GIF89a"}:
+        return ".gif"
+    return ".img"
+
+
+def archive_images(urls: list[str], task_id: str) -> list[dict]:
+    from studio.adapters.fal_image import download
+    artifacts = []
+    for index, url in enumerate(urls[:4]):
+        try:
+            provisional = ARTIFACT_DIR / f"{task_id}-{index + 1}"
+            size = download(url, provisional)
+            suffix = image_extension(provisional.read_bytes()[:16])
+            target = provisional.with_suffix(suffix)
+            provisional.rename(target)
+            artifacts.append({
+                "remoteUrl": url, "path": str(target), "bytes": size,
+                "artifactUrl": f"/api/artifacts/{target.name}",
+            })
+        except Exception as exc:
+            artifacts.append({"remoteUrl": url, "archiveError": repr(exc)[:500]})
+    return artifacts
+
+
+def run_fal_image(payload: dict, task_id: str = "") -> dict:
     from studio.adapters.fal_image import collect_image_urls, generate
     prompt = str(payload.get("prompt") or "").strip()
     if not prompt:
@@ -125,7 +156,8 @@ def run_fal_image(payload: dict) -> dict:
     images = collect_image_urls(raw)
     if not images:
         raise RuntimeError("FAL completed without an image URL")
-    return {"provider": "fal", "model": endpoint, "images": images,
+    artifacts = archive_images(images, task_id) if task_id else []
+    return {"provider": "fal", "model": endpoint, "images": images, "artifacts": artifacts,
             "request_id": raw.get("request_id"), "remote": True}
 
 
@@ -134,7 +166,7 @@ def run_task(task: dict) -> dict:
     if task["kind"] == "seedvc.convert":
         return run_seedvc(payload, task["id"])
     if task["kind"] == "image.generate":
-        return run_fal_image(payload)
+        return run_fal_image(payload, task["id"])
     if task["kind"] != "tts.speak":
         raise ValueError(f"unsupported task kind: {task['kind']}")
     text = str(payload.get("text") or "").strip()

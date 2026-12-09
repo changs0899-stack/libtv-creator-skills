@@ -437,7 +437,10 @@ class StudioHandler(BaseHTTPRequestHandler):
                 return self._json(404, {"ok": False, "error": "artifact not found"})
             data = file.read_bytes()
             self.send_response(200)
-            self.send_header("Content-Type", "audio/wav" if file.suffix == ".wav" else "application/octet-stream")
+            content_types = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".mp4": "video/mp4",
+                             ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+                             ".webp": "image/webp", ".gif": "image/gif", ".json": "application/json"}
+            self.send_header("Content-Type", content_types.get(file.suffix.lower(), "application/octet-stream"))
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)

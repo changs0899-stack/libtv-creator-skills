@@ -15,6 +15,7 @@
 - 新增 `/api/providers` 能力注册表与任务中心 Provider 状态条：FAL、ARK、Gemini、OpenAI、ComfyUI、VoiceStudio、Seed-VC 的配置状态可见，不返回密钥；FAL 仅表示 key 存在，余额/权限仍需执行验证。测试增至 20 项。
 - `pending_provider` 任务可通过 `/api/tasks/{id}/dispatch` 选择已配置 Provider 并转为 `queued`；任务中心提供分发按钮。worker 新增 FAL 图像执行器并回写图片 URL，测试使用 mock，未产生真实生成费用；后端测试增至 22 项。
 - 任务中心新增失败重试、排队/待配置任务取消和成本回填；PATCH 仅传 cost 时保留原状态，cancelled 计入用量。后端测试增至 23 项。
+- FAL 图片完成后自动下载归档，按文件头识别 JPG/PNG/WebP/GIF，并通过 `/api/artifacts/` 提供；任务中心优先显示本地图片，可一键存入 IndexedDB 素材库并同步元数据。归档失败保留远程 URL，不影响任务完成状态。
 
 ## 2026-12-06 回归状态
 
