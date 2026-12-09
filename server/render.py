@@ -31,6 +31,30 @@ def artifact_path(url: str, artifacts_dir: Path) -> Path | None:
     return None
 
 
+def srt_timestamp(seconds: float) -> str:
+    total_ms = max(0, round(seconds * 1000))
+    h, rem = divmod(total_ms, 3_600_000)
+    m, rem = divmod(rem, 60_000)
+    s, ms = divmod(rem, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def build_srt(project: dict) -> str:
+    cursor = 0.0
+    index = 1
+    blocks = []
+    for shot in project.get("storyboard") or []:
+        start = cursor
+        duration = min(30, max(0.5, float(shot.get("seconds") or 3)))
+        cursor += duration
+        text = str(shot.get("note") or "").strip()
+        if not text:
+            continue
+        blocks.append(f"{index}\n{srt_timestamp(start)} --> {srt_timestamp(cursor)}\n{text}\n")
+        index += 1
+    return "\n".join(blocks)
+
+
 def build_render_plan(project: dict, artifacts_dir: Path, fps: int = 30) -> dict:
     aspect = project.get("aspectRatio") or "9:16"
     width, height = RESOLUTIONS.get(aspect, (1080, 1920))

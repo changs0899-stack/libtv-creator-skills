@@ -197,7 +197,7 @@ python -m server.worker --loop   # 持续轮询
 python -m studio.cli export-ai-editor your.project.json --out path/to/ai-editor-project
 ```
 
-MP4 时间线渲染还需要 FFmpeg。未加入 PATH 时设置 `FFMPEG_PATH` 指向 `ffmpeg.exe`，worker 会逐镜归一化、拼接并输出无声 MP4；SRT 烧录和混音仍在后续流程：
+MP4 时间线渲染还需要 FFmpeg。未加入 PATH 时设置 `FFMPEG_PATH` 指向 `ffmpeg.exe`，worker 会逐镜归一化、拼接，并可按镜头备注烧录 SRT、混入项目 `audioUrl` 指向的旁白/BGM：
 
 ```powershell
 $env:FFMPEG_PATH="C:\path\to\ffmpeg.exe"

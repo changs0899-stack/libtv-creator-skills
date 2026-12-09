@@ -187,7 +187,7 @@ function toUnifiedProject(project) {
       fps: 30, recipe: 'local_ffmpeg',
     },
     skillsUsed: ['libtv-ai-video', 'storyboard-prompt-builder', 'batch-storyboard-video', 'continuity-refilm'],
-    metadata: { source: 'libtv-replica', createdAt: project.createdAt, updatedAt: project.updatedAt },
+    metadata: { source: 'libtv-replica', createdAt: project.createdAt, updatedAt: project.updatedAt, audioUrl: project.audioUrl || '' },
   };
 }
 
@@ -416,6 +416,7 @@ function openProject(id) {
     <form class="project-editor" data-project-form="${escapeHTML(project.id)}">
       <label class="field-label">项目名称<input name="title" maxlength="60" value="${escapeHTML(project.title)}" /></label>
       <label class="field-label">创作描述<textarea name="prompt" rows="5" placeholder="写下创作想法">${escapeHTML(project.prompt)}</textarea></label>
+      <label class="field-label">旁白 / BGM 地址<input name="audioUrl" value="${escapeHTML(project.audioUrl || '')}" placeholder="/api/artifacts/narration.wav 或 file:///本地音频.wav" /></label>
       <label class="field-label">画幅比例<select name="aspectRatio"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 · 竖屏短视频</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 · 横屏视频</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 · 方形画面</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 · 竖版海报</option></select></label>
       <div class="project-facts"><span>模式：${project.mode === 'chat' ? '对话创作' : '画布创作'}</span><span>模型：${escapeHTML(project.model)}</span><span>镜头：${project.storyboard?.length || 0}</span><span>状态：${escapeHTML(project.status)}</span></div>
       <div class="project-next-step"><div><strong>导演台 / 分镜</strong><span>${project.storyboard?.length ? `${project.storyboard.length} 个镜头 · 可继续编辑` : '把创作描述整理成镜头草案'}</span></div><div><button class="secondary-action" type="button" data-generate-board="${escapeHTML(project.id)}">${project.storyboard?.length ? '重新生成草案' : '生成分镜草案'}</button><button class="primary-action" type="button" data-open-director="${escapeHTML(project.id)}">打开导演台</button><a class="secondary-action framecraft-link" target="_blank" rel="noopener" href="${escapeHTML('libtv-studio/index.html?title=' + encodeURIComponent(project.title) + '&prompt=' + encodeURIComponent(project.prompt || '') + '&aspect=' + encodeURIComponent(project.aspectRatio || '9:16'))}">Framecraft 制作台 ↗</a></div></div>
@@ -428,6 +429,7 @@ function openProject(id) {
       project.title = String(data.get('title')).trim() || '未命名创作';
       project.prompt = String(data.get('prompt')).trim();
       project.aspectRatio = String(data.get('aspectRatio'));
+      project.audioUrl = String(data.get('audioUrl') || '').trim();
       project.updatedAt = new Date().toISOString();
       saveProjects();
       showToast('项目已保存在本地。');
@@ -444,6 +446,7 @@ function openProject(id) {
       project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
+      project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
       project.storyboard = makeStoryboard(project.prompt);
       project.updatedAt = new Date().toISOString();
       saveProjects();
@@ -453,6 +456,7 @@ function openProject(id) {
       project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
+      project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
       project.updatedAt = new Date().toISOString();
       saveProjects();
       try { localStorage.setItem('fc-import-project', JSON.stringify(project)); } catch {}
@@ -461,6 +465,7 @@ function openProject(id) {
       project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
+      project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
       saveProjects();
       openDirectorBoard(project.id);
     });
@@ -468,6 +473,7 @@ function openProject(id) {
       project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
+      project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
       const unified = toUnifiedProject(project);
       downloadJsonFile(unified, `${project.title.replace(/[^\w\u4e00-\u9fff-]+/g, '-').slice(0, 40) || 'libtv-project'}.project.json`);
       showToast(`已导出统一 project.json（${unified.shots.length} 镜），可用 studio.cli 转入 AI Editor。`);
@@ -615,6 +621,7 @@ function unifiedToLocalProject(data) {
     mode: 'canvas', model: 'SD 2.5 Flash', status: '草稿',
     aspectRatio: ['9:16', '16:9', '1:1', '4:5'].includes(data.aspectRatio) ? data.aspectRatio : '9:16',
     createdAt: data.metadata?.createdAt || now, updatedAt: data.metadata?.updatedAt || now,
+    audioUrl: data.metadata?.audioUrl || data.audioUrl || '',
     storyboard: (data.shots || []).map((shot, index) => ({
       id: shot.id || newId(), scene: shot.sceneId || `段落 ${index + 1}`,
       visual: shot.visual || shot.imagePrompt || '', shotSize: shot.shotSize || '',
