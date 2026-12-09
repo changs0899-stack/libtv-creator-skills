@@ -1118,10 +1118,43 @@ function buildPublishKit(project) {
   };
 }
 
+function summarizePublishMetrics(records) {
+  const totals = { views: 0, likes: 0, comments: 0, shares: 0 };
+  const byPlatform = {};
+  (records || []).forEach((record) => {
+    const platform = record.platform || 'other';
+    byPlatform[platform] = byPlatform[platform] || { views: 0, likes: 0, comments: 0, shares: 0, posts: 0 };
+    byPlatform[platform].posts += 1;
+    ['views', 'likes', 'comments', 'shares'].forEach((key) => {
+      const value = Math.max(0, Number(record[key]) || 0);
+      totals[key] += value;
+      byPlatform[platform][key] += value;
+    });
+  });
+  const interactions = totals.likes + totals.comments + totals.shares;
+  return { ...totals, interactions, engagementRate: totals.views ? interactions / totals.views : 0, byPlatform };
+}
+
 function openPublishKit(id) {
   const project = projects.find((item) => item.id === id);
   if (!project) return;
   const kit = buildPublishKit(project);
+  const metrics = summarizePublishMetrics(project.publishMetrics);
+  const metricRows = (project.publishMetrics || []).slice(-8).reverse().map((record) => `<tr><td>${escapeHTML(record.platform)}</td><td>${Number(record.views || 0).toLocaleString()}</td><td>${Number(record.likes || 0).toLocaleString()}</td><td>${Number(record.comments || 0).toLocaleString()}</td><td>${Number(record.shares || 0).toLocaleString()}</td></tr>`).join('');
+  const metricsPanel = `<section class="publish-metrics">
+    <h3>数据复盘 <small>手动录入 · 未连接平台 OAuth</small></h3>
+    <div class="metric-cards"><span>播放 <b>${metrics.views.toLocaleString()}</b></span><span>互动 <b>${metrics.interactions.toLocaleString()}</b></span><span>互动率 <b>${(metrics.engagementRate * 100).toFixed(1)}%</b></span></div>
+    <form id="metric-form" class="metric-form">
+      <select name="platform"><option value="youtube">YouTube Shorts</option><option value="tiktok">TikTok</option><option value="reels">Instagram Reels</option></select>
+      <input name="views" type="number" min="0" placeholder="播放" />
+      <input name="likes" type="number" min="0" placeholder="点赞" />
+      <input name="comments" type="number" min="0" placeholder="评论" />
+      <input name="shares" type="number" min="0" placeholder="分享" />
+      <button type="submit" class="secondary-action">添加数据</button>
+    </form>
+    ${metricRows ? `<table><thead><tr><th>平台</th><th>播放</th><th>点赞</th><th>评论</th><th>分享</th></tr></thead><tbody>${metricRows}</tbody></table>` : '<p class="academy-muted">暂无数据记录。</p>'}
+    <button class="secondary-action" data-export-metrics>导出数据 CSV</button>
+  </section>`;
   showDialog('泰国平台发布包', `
     <div class="publish-kit">
       <p class="dialog-lead">用于 YouTube Shorts、TikTok 和 Instagram Reels 的发布前准备；不会自动上传或调用平台账号。</p>
@@ -1132,6 +1165,7 @@ function openPublishKit(id) {
       <div class="publish-checks">
         ${[['rights', '素材、音乐、声音与肖像权已确认'], ['subtitles', '泰文字幕已校对'], ['safeZone', '标题/字幕避开平台 UI 安全区'], ['cta', '结尾 CTA 与封面已检查']].map(([key, label]) => `<label><input type="checkbox" data-publish-check="${key}" ${kit.checks[key] ? 'checked' : ''} /> ${label}</label>`).join('')}
       </div>
+      ${metricsPanel}
       <div class="dialog-actions spread"><button class="secondary-action" data-export-publish>导出发布文本</button><div><button class="secondary-action" data-copy-publish>复制文案</button><button class="primary-action" data-save-publish>保存发布包</button></div></div>
     </div>`, () => {
     const readKit = () => ({
@@ -1157,6 +1191,28 @@ function openPublishKit(id) {
     dialogContent.querySelector('[data-export-publish]').addEventListener('click', () => {
       downloadTextFile(`publish-${project.id}.txt`, text(), 'text/plain;charset=utf-8');
       showToast('发布文本已导出。');
+    });
+    dialogContent.querySelector('#metric-form')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      project.publishKit = readKit();
+      const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+      const record = {
+        platform: values.platform,
+        views: Number(values.views) || 0, likes: Number(values.likes) || 0,
+        comments: Number(values.comments) || 0, shares: Number(values.shares) || 0,
+        recordedAt: new Date().toISOString(),
+      };
+      project.publishMetrics = [...(project.publishMetrics || []), record];
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      showToast('发布数据已记录。');
+      openPublishKit(id);
+    });
+    dialogContent.querySelector('[data-export-metrics]')?.addEventListener('click', () => {
+      const header = ['platform', 'views', 'likes', 'comments', 'shares', 'recordedAt'];
+      const rows = (project.publishMetrics || []).map((record) => header.map((key) => csvCell(record[key])));
+      downloadTextFile(`publish-metrics-${project.id}.csv`, '﻿' + [header, ...rows].map((row) => row.join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+      showToast('发布数据 CSV 已导出。');
     });
   });
 }
