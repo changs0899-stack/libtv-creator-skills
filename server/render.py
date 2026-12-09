@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 
 RESOLUTIONS = {
@@ -21,8 +22,8 @@ def artifact_path(url: str, artifacts_dir: Path) -> Path | None:
         name = Path(parsed.path).name
         candidate = artifacts_dir / name
         return candidate if candidate.is_file() else None
-    if url.startswith("file://"):
-        candidate = Path(parsed.path)
+    if parsed.scheme == "file":
+        candidate = Path(url2pathname(parsed.path))
         return candidate if candidate.is_file() else None
     if not parsed.scheme and url:
         candidate = Path(url)
@@ -58,7 +59,7 @@ def build_render_plan(project: dict, artifacts_dir: Path, fps: int = 30) -> dict
                 f"fps={fps},format=yuv420p"
             ),
         }
-        if kind == "missing" or (source_url and not path and not urlparse(source_url).scheme):
+        if kind == "missing" or (source_url and not path):
             missing.append(index)
         shots.append(item)
     return {

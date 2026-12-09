@@ -1,0 +1,30 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from server.ffmpeg_render import segment_command
+from server.render import build_render_plan
+
+
+class FFmpegCommandTests(unittest.TestCase):
+    def test_image_segment_command(self):
+        shot = {
+            "kind": "image", "localPath": "a.png", "durationSec": 3,
+            "videoFilter": "scale=1080:1920,fps=30,format=yuv420p",
+        }
+        cmd = segment_command("ffmpeg", shot, Path("out.mp4"), 30)
+        self.assertIn("-loop", cmd)
+        self.assertIn("1", cmd)
+        self.assertIn("libx264", cmd)
+        self.assertIn("yuv420p", cmd)
+        self.assertEqual(cmd[-1], "out.mp4")
+
+    def test_missing_media_blocks_render(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = build_render_plan({"id": "p", "aspectRatio": "9:16", "storyboard": [{"seconds": 2}]}, Path(tmp))
+            self.assertFalse(plan["ready"])
+            self.assertEqual(plan["missingShots"], [1])
+
+
+if __name__ == "__main__":
+    unittest.main()

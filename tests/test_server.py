@@ -110,6 +110,13 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertGreaterEqual(json.loads(body)["counts"]["state"], 1)
 
+    def test_render_endpoint_creates_queue_task(self):
+        status, body, _ = self.request("/api/render", "POST", {"projectId": "p1"})
+        self.assertEqual(status, 201)
+        task = json.loads(body)["task"]
+        self.assertEqual(task["kind"], "render.timeline")
+        self.assertEqual(task["status"], "queued")
+
     def test_pending_provider_task_not_claimed(self):
         from server.worker import run_once
         status, body, _ = self.request("/api/tasks", "POST", {

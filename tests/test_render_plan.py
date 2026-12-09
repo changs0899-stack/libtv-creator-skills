@@ -25,6 +25,15 @@ class RenderPlanTests(unittest.TestCase):
             self.assertEqual(plan["shots"][0]["localPath"], str(artifacts / "img1.png"))
             self.assertTrue(plan["shots"][0]["approved"])
             self.assertIn("scale=1080:1920", plan["shots"][0]["videoFilter"])
+    def test_file_uri_is_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            artifacts = Path(tmp)
+            image = artifacts / "img.png"
+            image.write_bytes(b"png")
+            project = {"id": "p", "storyboard": [{"seconds": 1, "generatedImage": image.as_uri()}]}
+            plan = build_render_plan(project, artifacts)
+            self.assertEqual(plan["missingShots"], [])
+            self.assertEqual(plan["shots"][0]["localPath"], str(image))
 
 
 if __name__ == "__main__":

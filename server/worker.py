@@ -161,8 +161,20 @@ def run_fal_image(payload: dict, task_id: str = "") -> dict:
             "request_id": raw.get("request_id"), "remote": True}
 
 
-def run_task(task: dict) -> dict:
+def run_task(task: dict, db_path: Path | None = None) -> dict:
     payload = task["payload"]
+    if task["kind"] == "render.timeline":
+        if db_path is None:
+            raise ValueError("render.timeline requires database context")
+        from .ffmpeg_render import render_project
+        project_id = payload.get("projectId")
+        projects = get_state(db_path, "projects") or []
+        project = next((p for p in projects if p.get("id") == project_id), None)
+        if not project:
+            raise ValueError(f"project not found: {project_id}")
+        output = ARTIFACT_DIR / f"{task['id']}.mp4"
+        return render_project(project, ARTIFACT_DIR, ARTIFACT_DIR / f"{task['id']}-render",
+                              output, str(payload.get("ffmpegPath") or ""))
     if task["kind"] == "seedvc.convert":
         return run_seedvc(payload, task["id"])
     if task["kind"] == "image.generate":
@@ -260,7 +272,7 @@ def run_once(db_path: Path = DEFAULT_DB):
     if not task:
         return None
     try:
-        result = run_task(task)
+        result = run_task(task, db_path)
         updated = update_task(db_path, task["id"], "completed", result=result, cost=0)
         if task["kind"] == "image.generate":
             link_image_to_project(db_path, task, result)

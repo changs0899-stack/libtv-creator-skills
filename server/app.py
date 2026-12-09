@@ -495,6 +495,12 @@ class StudioHandler(BaseHTTPRequestHandler):
                     return self._json(400, {"ok": False, "error": "no configured provider"})
                 task = dispatch_task(self.db_path, task_id, requested, str(body.get("model") or ""))
                 return self._json(200, {"ok": True, "task": task})
+            if path == "/api/render":
+                project_id = str(body.get("projectId") or "")
+                if not project_id:
+                    return self._json(400, {"ok": False, "error": "projectId required"})
+                task = create_task(self.db_path, "render.timeline", {"projectId": project_id})
+                return self._json(201, {"ok": True, "task": task})
             if path == "/api/tasks":
                 kind = str(body.get("kind") or "").strip()
                 if not kind:
