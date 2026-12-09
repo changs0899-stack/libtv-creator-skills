@@ -204,6 +204,25 @@ def update_task(db_path: Path, task_id: str, status: str, result=None, cost: flo
     return next(t for t in list_tasks(db_path) if t["id"] == task_id)
 
 
+def dispatch_task(db_path: Path, task_id: str, provider: str, model: str = "") -> dict:
+    with closing(db_connect(db_path)) as conn:
+        row = conn.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if not row:
+            raise KeyError("task not found")
+        if row["status"] != "pending_provider":
+            raise ValueError("only pending_provider tasks can be dispatched")
+        payload = json.loads(row["payload"] or "{}")
+        payload["provider"] = provider
+        if model:
+            payload["model"] = model
+        conn.execute(
+            "UPDATE tasks SET status='queued', payload=?, updated_at=? WHERE id=?",
+            (json.dumps(payload, ensure_ascii=False), now_iso(), task_id),
+        )
+        conn.commit()
+    return next(t for t in list_tasks(db_path) if t["id"] == task_id)
+
+
 def list_assets(db_path: Path) -> list[dict]:
     with closing(db_connect(db_path)) as conn:
         rows = conn.execute("SELECT * FROM assets ORDER BY created_at DESC LIMIT 500").fetchall()
@@ -416,6 +435,22 @@ class StudioHandler(BaseHTTPRequestHandler):
             if path == "/api/backup/import":
                 counts = import_workspace(self.db_path, body.get("backup") or {})
                 return self._json(200, {"ok": True, "counts": counts})
+            if path.startswith("/api/tasks/") and path.endswith("/dispatch"):
+                task_id = path.split("/")[-2]
+                tasks = list_tasks(self.db_path)
+                task = next((t for t in tasks if t["id"] == task_id), None)
+                if not task:
+                    return self._json(404, {"ok": False, "error": "task not found"})
+                requested = str(body.get("provider") or "")
+                if not requested:
+                    from .providers import provider_status
+                    candidates = [p for p in provider_status()["providers"]
+                                  if p.get("configured") and task["kind"] in p.get("kinds", [])]
+                    requested = candidates[0]["id"] if candidates else ""
+                if not requested:
+                    return self._json(400, {"ok": False, "error": "no configured provider"})
+                task = dispatch_task(self.db_path, task_id, requested, str(body.get("model") or ""))
+                return self._json(200, {"ok": True, "task": task})
             if path == "/api/tasks":
                 kind = str(body.get("kind") or "").strip()
                 if not kind:

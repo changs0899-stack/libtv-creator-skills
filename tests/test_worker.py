@@ -34,6 +34,15 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(result["status"], "completed")
         self.assertEqual(result["result"]["seconds"], 3.2)
 
+    def test_fal_image_task_completes_with_urls(self):
+        task = create_task(self.db, "image.generate", {"prompt": "door", "provider": "fal"})
+        fake = {"request_id": "req1", "result": {"images": [{"url": "https://example.com/a.png"}]}}
+        with patch("studio.adapters.fal_image.generate", return_value=fake):
+            result = run_once(self.db)
+        self.assertEqual(result["id"], task["id"])
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["result"]["images"], ["https://example.com/a.png"])
+
     def test_unknown_kind_fails(self):
         task = create_task(self.db, "video.generate", {"prompt": "test"})
         result = run_once(self.db)

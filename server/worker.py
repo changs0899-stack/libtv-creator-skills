@@ -113,10 +113,28 @@ def run_seedvc(payload: dict, task_id: str) -> dict:
     }
 
 
+def run_fal_image(payload: dict) -> dict:
+    from studio.adapters.fal_image import collect_image_urls, generate
+    prompt = str(payload.get("prompt") or "").strip()
+    if not prompt:
+        raise ValueError("image.generate requires prompt")
+    if payload.get("provider") not in {None, "", "fal"}:
+        raise ValueError(f"unsupported image provider: {payload.get('provider')}")
+    endpoint = str(payload.get("model") or "fal-ai/nano-banana-2.1")
+    raw = generate(endpoint, prompt)
+    images = collect_image_urls(raw)
+    if not images:
+        raise RuntimeError("FAL completed without an image URL")
+    return {"provider": "fal", "model": endpoint, "images": images,
+            "request_id": raw.get("request_id"), "remote": True}
+
+
 def run_task(task: dict) -> dict:
     payload = task["payload"]
     if task["kind"] == "seedvc.convert":
         return run_seedvc(payload, task["id"])
+    if task["kind"] == "image.generate":
+        return run_fal_image(payload)
     if task["kind"] != "tts.speak":
         raise ValueError(f"unsupported task kind: {task['kind']}")
     text = str(payload.get("text") or "").strip()

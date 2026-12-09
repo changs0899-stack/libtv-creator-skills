@@ -200,7 +200,8 @@ python -m studio.cli export-ai-editor your.project.json --out path/to/ai-editor-
 任务类型支持：
 
 - `tts.speak`：`text`、`voice`、`language`、`duration`；
-- `seedvc.convert`：`source`（干净人声 guide）、`steps`、可选 `target` / `checkpoint` / `config` / `semiTone`。
+- `seedvc.convert`：`source`（干净人声 guide）、`steps`、可选 `target` / `checkpoint` / `config` / `semiTone`；
+- `image.generate`：分发时指定 `provider=fal`，worker 调用 FAL 并回写图片 URL。
 
 产物写入 `server/data/artifacts/`，通过 `/api/artifacts/<task-id>.wav` 访问。其他生成类型保留为 failed/unsupported，待接 Provider。
 

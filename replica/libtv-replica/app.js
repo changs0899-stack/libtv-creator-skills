@@ -1652,9 +1652,12 @@ async function openTaskCenter() {
     const result = task.result || {};
     const error = result.error ? `<p class="task-error">${escapeHTML(result.error)}</p>` : '';
     const audio = result.artifactUrl ? `<audio controls preload="none" src="${escapeHTML(result.artifactUrl)}"></audio>` : '';
+    const images = Array.isArray(result.images) && result.images.length ? `<div class="task-images">${result.images.slice(0, 4).map((url) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener"><img src="${escapeHTML(url)}" alt="生成结果" loading="lazy"></a>`).join('')}</div>` : '';
+    const provider = task.payload?.provider ? `<small>${escapeHTML(task.payload.provider)}${task.payload.model ? ` · ${escapeHTML(task.payload.model)}` : ''}</small>` : '';
+    const dispatch = connected && task.status === 'pending_provider' ? `<button class="secondary-action task-dispatch" data-dispatch-task="${escapeHTML(task.id)}">配置并分发</button>` : '';
     return `<article class="task-row">
-      <div class="task-main"><strong>${escapeHTML(task.kind)}</strong><span class="task-status ${escapeHTML(task.status)}">${escapeHTML(task.status)}</span><small>${escapeHTML(task.id)} · ${escapeHTML(String(task.created_at || '').slice(0, 19).replace('T', ' '))}</small></div>
-      ${error}${audio}
+      <div class="task-main"><strong>${escapeHTML(task.kind)}</strong><span class="task-status ${escapeHTML(task.status)}">${escapeHTML(task.status)}</span><small>${escapeHTML(task.id)} · ${escapeHTML(String(task.created_at || '').slice(0, 19).replace('T', ' '))}</small>${provider}${dispatch}</div>
+      ${error}${audio}${images}
     </article>`;
   }).join('') : '<div class="academy-empty">暂无任务。可在下方创建一条泰语 TTS 测试任务。</div>';
 
@@ -1683,6 +1686,21 @@ async function openTaskCenter() {
     </div>`, () => {
     dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
     dialogContent.querySelector('#task-refresh')?.addEventListener('click', openTaskCenter);
+    dialogContent.querySelectorAll('[data-dispatch-task]').forEach((button) => button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        const response = await fetch(`/api/tasks/${encodeURIComponent(button.dataset.dispatchTask)}/dispatch`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'dispatch failed');
+        showToast('任务已分发为 queued；worker 将按 Provider 执行。');
+        openTaskCenter();
+      } catch (error) {
+        showToast(`分发失败：${error.message}`);
+        button.disabled = false;
+      }
+    }));
     dialogContent.querySelector('#task-create-form')?.addEventListener('submit', async (event) => {
       event.preventDefault();
       const values = Object.fromEntries(new FormData(event.currentTarget).entries());

@@ -122,6 +122,19 @@ class StudioServerTests(unittest.TestCase):
         status, body, _ = self.request("/api/usage/summary")
         self.assertEqual(json.loads(body)["pending_provider"], 1)
 
+    def test_dispatch_pending_task(self):
+        from unittest.mock import patch
+        status, body, _ = self.request("/api/tasks", "POST", {
+            "kind": "image.generate", "status": "pending_provider", "payload": {"prompt": "x"},
+        })
+        task_id = json.loads(body)["task"]["id"]
+        with patch("server.providers.fal_key", return_value="test-key"):
+            status, body, _ = self.request(f"/api/tasks/{task_id}/dispatch", "POST", {"provider": "fal"})
+        self.assertEqual(status, 200)
+        task = json.loads(body)["task"]
+        self.assertEqual(task["status"], "queued")
+        self.assertEqual(task["payload"]["provider"], "fal")
+
     def test_usage_summary(self):
         from server.app import update_task
         t1 = self.request("/api/tasks", "POST", {"kind": "tts.speak", "payload": {"text": "x"}})

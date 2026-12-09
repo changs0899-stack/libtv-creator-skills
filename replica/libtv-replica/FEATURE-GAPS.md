@@ -13,6 +13,7 @@
 - 导演台新增 CSV 分镜导出（含转义与 BOM）；统一 `project.json` 可通过项目备份入口导回并重建分镜，E2E 验证往返与 CSV 转义。
 - 分镜可批量提交图像/视频任务，逐镜携带提示词、画幅和参考资产；无 API 时写入浏览器队列。任务新增 `pending_provider` 状态，worker 只领取 `queued`，后端测试增至 19 项。
 - 新增 `/api/providers` 能力注册表与任务中心 Provider 状态条：FAL、ARK、Gemini、OpenAI、ComfyUI、VoiceStudio、Seed-VC 的配置状态可见，不返回密钥；FAL 仅表示 key 存在，余额/权限仍需执行验证。测试增至 20 项。
+- `pending_provider` 任务可通过 `/api/tasks/{id}/dispatch` 选择已配置 Provider 并转为 `queued`；任务中心提供分发按钮。worker 新增 FAL 图像执行器并回写图片 URL，测试使用 mock，未产生真实生成费用；后端测试增至 22 项。
 
 ## 2026-12-06 回归状态
 
