@@ -36,7 +36,8 @@ class StudioServerTests(unittest.TestCase):
 
     def test_ai_editor_integration_status(self):
         from unittest.mock import patch
-        with patch("studio.adapters.ai_editor_client.AIEditorClient.health",
+        with patch("studio.adapters.ai_editor_client.AIEditorClient.__init__", return_value=None), \
+             patch("studio.adapters.ai_editor_client.AIEditorClient.health",
                    return_value={"ok": True, "app": "ai-video-production-editor", "tools": 653}):
             status, body, _ = self.request("/api/integrations/ai-editor")
         self.assertEqual(status, 200)
