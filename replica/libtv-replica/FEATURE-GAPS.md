@@ -5,6 +5,7 @@
 - 仓库已设为 PUBLIC，GitHub Pages 发布于 <https://changs0899-stack.github.io/libtv-creator-skills/>；活动深链与静态资源基址已适配项目子路径。
 - 主站顶栏和项目详情新增 Framecraft 一体化制作台入口；项目标题、创作描述和画幅可通过查询参数传入并自动打开新建项目对话框。
 - E2E 新增制作台入口与 brief 导入断言并通过；README 技能清单更新为 16 个。
+- GitHub Pages 无后端时，任务中心自动切换浏览器本地模式：任务、用量和前端错误日志保存到 localStorage，可创建排队任务；连接 SQLite 服务后恢复完整 worker/订单能力。E2E 已用 API 阻断验证。
 
 ## 2026-12-06 回归状态
 

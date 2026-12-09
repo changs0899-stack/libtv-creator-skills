@@ -16,12 +16,15 @@ ws.onmessage = (event) => {
 };
 await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
 
-function evaluate(expression) {
+function send(method, params = {}) {
   const id = ++seq;
   return new Promise((resolve, reject) => {
     waiting.set(id, { resolve, reject });
-    ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true } }));
+    ws.send(JSON.stringify({ id, method, params }));
   });
+}
+function evaluate(expression) {
+  return send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function value(expression) {
@@ -106,6 +109,21 @@ try {
 
   const studioHref = await value(`document.querySelector('.studio-link')?.getAttribute('href') || ''`);
   check('studio entry', studioHref.includes('libtv-studio/index.html'), studioHref);
+
+  await send('Network.enable');
+  await send('Network.setBlockedURLs', { urls: ['*://127.0.0.1:8787/api/*'] });
+  await send('Page.reload', { ignoreCache: true });
+  await sleep(2200);
+  await value(`document.querySelector('[data-view="tasks"]').click()`);
+  await sleep(900);
+  const localMode = await value(`document.querySelector('.task-center')?.innerText.includes('浏览器本地模式') || false`);
+  check('static local task mode', localMode);
+  await value(`(() => { const input=document.querySelector('#task-create-form input[name="text"]'); input.value='E2E static task'; document.querySelector('#task-create-form').requestSubmit(); return true; })()`);
+  await sleep(1000);
+  const localTasks = await value(`JSON.parse(localStorage.getItem('libtv-replica:tasks-v1')||'[]').length`);
+  check('static task saved', localTasks >= 1, `tasks=${localTasks}`);
+  await send('Network.setBlockedURLs', { urls: [] });
+
   const studioUrl = await value(`new URL('libtv-studio/index.html?title=E2E%20Film&prompt=brief&aspect=9:16', document.baseURI).href`);
   await value(`location.href=${JSON.stringify(studioUrl)}`);
   await sleep(2200);

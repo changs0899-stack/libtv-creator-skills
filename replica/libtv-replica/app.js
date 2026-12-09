@@ -201,11 +201,44 @@ function syncAssetMetadata(asset) {
   }).catch(() => {});
 }
 
+function readLocalTasks() {
+  try { return JSON.parse(localStorage.getItem('libtv-replica:tasks-v1') || '[]'); }
+  catch { return []; }
+}
+
+function writeLocalTasks(tasks) {
+  localStorage.setItem('libtv-replica:tasks-v1', JSON.stringify(tasks.slice(0, 100)));
+}
+
+function localUsage(tasks) {
+  const finished = tasks.filter((task) => ['completed', 'failed'].includes(task.status));
+  return {
+    total: tasks.length,
+    completed: tasks.filter((task) => task.status === 'completed').length,
+    failed: tasks.filter((task) => task.status === 'failed').length,
+    queued: tasks.filter((task) => task.status === 'queued').length,
+    running: tasks.filter((task) => task.status === 'running').length,
+    completionRate: finished.length ? tasks.filter((task) => task.status === 'completed').length / finished.length : 0,
+    audioSeconds: tasks.reduce((sum, task) => sum + Number(task.result?.seconds || 0), 0),
+    totalCost: tasks.reduce((sum, task) => sum + Number(task.cost || 0), 0), currency: 'CREDITS',
+  };
+}
+
+function readLocalErrors() {
+  try { return JSON.parse(localStorage.getItem('libtv-replica:errors-v1') || '[]'); }
+  catch { return []; }
+}
+
 function reportClientError(message, stack = '') {
+  const entry = { message: String(message).slice(0, 2000), stack: String(stack).slice(0, 8000), created_at: new Date().toISOString() };
+  try {
+    const errors = [entry, ...readLocalErrors()].slice(0, 20);
+    localStorage.setItem('libtv-replica:errors-v1', JSON.stringify(errors));
+  } catch {}
   if (location.protocol === 'file:') return;
   fetch('/api/client-errors', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: String(message).slice(0, 2000), stack: String(stack).slice(0, 8000) }),
+    body: JSON.stringify(entry),
   }).catch(() => {});
 }
 
@@ -1346,16 +1379,23 @@ async function openTaskCenter() {
   let tasks = [];
   let errors = [];
   let usage = null;
-  let connected = true;
+  let connected = false;
   try {
     const [response, errorResponse, usageResponse] = await Promise.all([
       fetch('/api/tasks'), fetch('/api/client-errors'), fetch('/api/usage/summary'),
     ]);
-    if (!response.ok) throw new Error('tasks unavailable');
-    tasks = (await response.json()).tasks || [];
-    if (errorResponse.ok) errors = (await errorResponse.json()).errors || [];
-    if (usageResponse.ok) usage = await usageResponse.json();
-  } catch { connected = false; }
+    if (response.ok) {
+      connected = true;
+      tasks = (await response.json()).tasks || [];
+      if (errorResponse.ok) errors = (await errorResponse.json()).errors || [];
+      if (usageResponse.ok) usage = await usageResponse.json();
+    }
+  } catch {}
+  if (!connected) {
+    tasks = readLocalTasks();
+    errors = readLocalErrors();
+    usage = localUsage(tasks);
+  }
 
   const rows = tasks.length ? tasks.slice(0, 30).map((task) => {
     const result = task.result || {};
@@ -1376,7 +1416,7 @@ async function openTaskCenter() {
 
   showDialog('任务中心', `
     <div class="task-center">
-      <div class="panel-intro"><p>本地队列状态：<b>${connected ? 'SQLite 已连接' : '服务未连接'}</b>。执行 <code>python -m server.worker --loop</code> 处理 queued 任务。</p><button class="secondary-action" id="task-refresh">刷新</button></div>
+      <div class="panel-intro"><p>本地队列状态：<b>${connected ? 'SQLite 已连接' : '浏览器本地模式'}</b>。${connected ? '执行 <code>python -m server.worker --loop</code> 处理 queued 任务。' : '任务只保存在当前浏览器；运行 <code>python -m server.app</code> 与 worker 后可执行真实 TTS / Seed-VC。'}</p><button class="secondary-action" id="task-refresh">刷新</button></div>
       ${usageCards}
       <form id="task-create-form" class="task-create">
         <input name="text" required placeholder="泰语旁白文本，例如：ประตูข้างหลัง แสงในฝ่ามือ" />
@@ -1393,18 +1433,25 @@ async function openTaskCenter() {
     dialogContent.querySelector('#task-create-form')?.addEventListener('submit', async (event) => {
       event.preventDefault();
       const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+      const payload = { text: values.text, voice: values.voice, language: values.language };
       try {
         const response = await fetch('/api/tasks', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kind: 'tts.speak', payload: { text: values.text, voice: values.voice, language: values.language } }),
+          body: JSON.stringify({ kind: 'tts.speak', payload }),
         });
         if (!response.ok) throw new Error('create failed');
         showToast('TTS 任务已进入队列，worker 启动后自动执行。');
-        openTaskCenter();
-      } catch { showToast('任务创建失败，请确认 python -m server.app 正在运行。'); }
+      } catch {
+        const timestamp = new Date().toISOString();
+        const local = readLocalTasks();
+        local.unshift({ id: `browser_${crypto.randomUUID()}`, kind: 'tts.speak', status: 'queued', payload, result: {}, cost: 0, created_at: timestamp, updated_at: timestamp });
+        writeLocalTasks(local);
+        showToast('任务已保存到当前浏览器；连接本地服务与 worker 后可执行。');
+      }
+      openTaskCenter();
     });
     if (window.taskCenterTimer) clearInterval(window.taskCenterTimer);
-    window.taskCenterTimer = setInterval(() => {
+    if (connected) window.taskCenterTimer = setInterval(() => {
       const form = dialogContent.querySelector('#task-create-form');
       const typing = form && form.contains(document.activeElement);
       if (dialog.open && dialogTitle.textContent === '任务中心' && !typing) openTaskCenter();
