@@ -58,6 +58,8 @@ try {
   check('unified import', roundtrip.title === 'Unified' && roundtrip.storyboard.length === 1 && roundtrip.storyboard[0].seconds === 4);
   const drafts = await value(`generationTaskDrafts({ id:'p1', aspectRatio:'9:16', storyboard:[{ id:'s1', visual:'Door', imagePrompt:'Door', videoPrompt:'Push' }] }, 'image.generate')`);
   check('batch generation drafts', drafts.length === 1 && drafts[0].status === 'pending_provider' && drafts[0].payload.shotIndex === 1);
+  const imageToVideo = await value(`generationTaskDrafts({ id:'p1', aspectRatio:'9:16', storyboard:[{ id:'s1', visual:'one' },{ id:'s2', visual:'two', generatedImage:'/api/artifacts/s2.png' }] }, 'video.generate', true)`);
+  check('image to video drafts', imageToVideo.length === 1 && imageToVideo[0].payload.shotIndex === 2 && imageToVideo[0].payload.firstFrameUrl.includes('s2.png'));
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 

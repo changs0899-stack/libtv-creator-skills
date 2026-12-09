@@ -139,6 +139,17 @@ class StudioServerTests(unittest.TestCase):
         status, _, _ = self.request(f"/api/tasks/{task_id}/retry", "POST", {})
         self.assertEqual(status, 400)
 
+    def test_video_dispatch_waits_for_executor(self):
+        status, body, _ = self.request("/api/tasks", "POST", {
+            "kind": "video.generate", "status": "pending_provider", "payload": {"prompt": "x"},
+        })
+        task_id = json.loads(body)["task"]["id"]
+        status, body, _ = self.request(f"/api/tasks/{task_id}/dispatch", "POST", {"provider": "fal"})
+        self.assertEqual(status, 400)
+        status, body, _ = self.request("/api/tasks")
+        task = next(t for t in json.loads(body)["tasks"] if t["id"] == task_id)
+        self.assertEqual(task["status"], "pending_provider")
+
     def test_dispatch_pending_task(self):
         from unittest.mock import patch
         status, body, _ = self.request("/api/tasks", "POST", {

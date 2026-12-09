@@ -475,6 +475,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 task = next((t for t in tasks if t["id"] == task_id), None)
                 if not task:
                     return self._json(404, {"ok": False, "error": "task not found"})
+                if task["kind"] == "video.generate":
+                    return self._json(400, {"ok": False, "error": "video executor not registered; task remains pending_provider"})
                 requested = str(body.get("provider") or "")
                 if not requested:
                     from .providers import provider_status

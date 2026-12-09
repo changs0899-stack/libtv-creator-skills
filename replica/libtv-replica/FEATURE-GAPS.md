@@ -17,6 +17,7 @@
 - 任务中心新增失败重试、排队/待配置任务取消和成本回填；PATCH 仅传 cost 时保留原状态，cancelled 计入用量。后端测试增至 23 项。
 - FAL 图片完成后自动下载归档，按文件头识别 JPG/PNG/WebP/GIF，并通过 `/api/artifacts/` 提供；任务中心优先显示本地图片，可一键存入 IndexedDB 素材库并同步元数据。归档失败保留远程 URL，不影响任务完成状态。
 - 图像任务完成后按 `projectId/shotId` 回写 `app_state.projects`：镜头保存 generatedImage、任务资产 ID 和 `image_ready` 状态；导演台显示生成图缩略图。测试覆盖回写与项目更新时间。
+- 新增“图生视频”批量入口，只挑选已有首帧的镜头，携带 firstFrameUrl/imageUrl 并保留原始镜号；视频执行器未注册时分发 API 返回明确错误，任务保持 `pending_provider`。后端测试增至 24 项。
 
 ## 2026-12-06 回归状态
 
