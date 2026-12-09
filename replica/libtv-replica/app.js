@@ -385,6 +385,14 @@ function openProject(id) {
       saveProjects();
       openDirectorBoard(project.id);
     });
+    dialogContent.querySelector('.framecraft-link')?.addEventListener('click', () => {
+      project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
+      project.prompt = String(new FormData(form).get('prompt')).trim();
+      project.aspectRatio = String(new FormData(form).get('aspectRatio'));
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      try { localStorage.setItem('fc-import-project', JSON.stringify(project)); } catch {}
+    });
     dialogContent.querySelector('[data-open-director]').addEventListener('click', () => {
       project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
       project.prompt = String(new FormData(form).get('prompt')).trim();
@@ -1292,18 +1300,32 @@ function renderPublicPage(page, data) {
   return `${back}<section class="public-hero desktop-hero"><span class="public-eyebrow">LIBTV STUDIO</span><h1>${escapeHTML(data.title)}</h1><p>${escapeHTML(data.subtitle)}</p><button class="desktop-download" data-public-action="download-not-installed">下载 MacOS 版 LibTV</button><small>安装登录最新版，立刻领取 600 积分奖励</small></section><section class="desktop-features"><h2>从灵感到交付，覆盖专业创作全链路</h2><p>充分发挥桌面端的性能和生态优势，带来优于 LibTV 网页端的创作体验。</p><div class="desktop-feature-grid">${data.features.map(([title,desc],i) => `<article><img src="assets/desktop-0${i+1}.webp" alt="${escapeHTML(title)}" loading="lazy" /><h3>${escapeHTML(title)}</h3><p>${escapeHTML(desc)}</p></article>`).join('')}</div><button class="desktop-download secondary-download" data-public-action="download-not-installed">开始你的本地影视创作</button></section>`;
 }
 
+function readLocalOrders() {
+  try { return JSON.parse(localStorage.getItem('libtv-replica:orders-v1') || '[]'); }
+  catch { return []; }
+}
+
+function writeLocalOrders(orders) {
+  localStorage.setItem('libtv-replica:orders-v1', JSON.stringify(orders.slice(0, 50)));
+}
+
 async function openCommerceView(view) {
   const titles = { membership: '开通会员', credits: '积分超市', enterprise: '企业采购' };
   showDialog(titles[view] || '本地商业化', '<div class="commerce-loading">正在读取本地商品、配额与订单…</div>');
   let catalog = null;
   let orders = [];
+  let commerceConnected = false;
   try {
     const [catalogResponse, ordersResponse] = await Promise.all([
       fetch('/api/commerce/catalog'), fetch('/api/commerce/orders'),
     ]);
     if (catalogResponse.ok) catalog = await catalogResponse.json();
-    if (ordersResponse.ok) orders = (await ordersResponse.json()).orders || [];
+    if (ordersResponse.ok) {
+      orders = (await ordersResponse.json()).orders || [];
+      commerceConnected = true;
+    }
   } catch {}
+  if (!commerceConnected) orders = readLocalOrders();
   if (!catalog) {
     catalog = {
       paymentEnabled: false, currency: 'CNY',
@@ -1315,7 +1337,7 @@ async function openCommerceView(view) {
   const memberships = catalog.memberships || [];
   const creditPacks = catalog.credits || [];
   const orderRows = orders.length ? orders.slice(0, 6).map((order) => `
-    <tr><td>${escapeHTML(order.item_id)}</td><td>¥${Number(order.amount) / 100}</td><td>${escapeHTML(order.status)}</td><td>${escapeHTML(String(order.created_at || '').slice(0, 16).replace('T', ' '))}</td></tr>`).join('')
+    <tr><td>${escapeHTML(order.item_id)}</td><td>¥${Number(order.amount)}</td><td>${escapeHTML(order.status)}</td><td>${escapeHTML(String(order.created_at || '').slice(0, 16).replace('T', ' '))}</td></tr>`).join('')
     : '<tr><td colspan="4">暂无本地订单</td></tr>';
   const cards = view === 'enterprise' ? `
     <div class="commerce-enterprise">
@@ -1340,13 +1362,14 @@ async function openCommerceView(view) {
     <section class="commerce-orders"><h3>最近订单</h3><table><thead><tr><th>项目</th><th>金额</th><th>状态</th><th>创建时间</th></tr></thead><tbody>${orderRows}</tbody></table></section>`;
   showDialog(titles[view], `
     <div class="commerce-panel">
-      <div class="panel-intro"><p>会员、积分、订单和配额的本地数据模型已就绪；真实支付、发票和发货等待商户服务接入。</p><span class="local-badge">LOCAL · NO PAYMENT</span></div>
+      <div class="panel-intro"><p>会员、积分、订单和配额的本地数据模型已就绪；真实支付、发票和发货等待商户服务接入。订单保存在${commerceConnected ? 'SQLite' : '当前浏览器'}。</p><span class="local-badge">LOCAL · NO PAYMENT</span></div>
       ${cards}
       <div class="dialog-actions"><button class="secondary-action" data-close-dialog>关闭</button></div>
     </div>`, () => {
     dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
     dialogContent.querySelectorAll('[data-buy-item]').forEach((button) => button.addEventListener('click', async () => {
       button.disabled = true;
+      const item = [...memberships, ...creditPacks].find((entry) => entry.id === button.dataset.buyItem);
       try {
         const response = await fetch('/api/commerce/orders', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1355,11 +1378,19 @@ async function openCommerceView(view) {
         if (!response.ok) throw new Error('order failed');
         const result = await response.json();
         showToast(`订单 ${result.order.id} 已创建，等待支付服务接入。`);
-        openCommerceView(view);
       } catch {
-        showToast('本地服务未连接，订单未创建；请运行 python -m server.app。');
-        button.disabled = false;
+        const timestamp = new Date().toISOString();
+        const local = readLocalOrders();
+        const order = {
+          id: `browser_${crypto.randomUUID()}`, item_id: button.dataset.buyItem,
+          amount: Number(item?.price || 0), currency: catalog.currency || 'CNY',
+          status: 'pending_payment', created_at: timestamp,
+        };
+        local.unshift(order);
+        writeLocalOrders(local);
+        showToast(`本地订单 ${order.id} 已保存，等待支付服务接入。`);
       }
+      openCommerceView(view);
     }));
     dialogContent.querySelector('#enterprise-lead-form')?.addEventListener('submit', (event) => {
       event.preventDefault();

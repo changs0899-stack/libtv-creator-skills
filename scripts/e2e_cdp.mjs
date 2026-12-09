@@ -43,6 +43,10 @@ try {
   const state = await value(`({ href: location.href, ready: document.readyState, cards: document.querySelectorAll('.work-card').length, worksType: typeof works })`);
   console.log('PAGE_STATE', JSON.stringify(state));
   check('home rendered', state.ready !== 'loading' && state.cards >= 20, JSON.stringify(state));
+  for (let i = 0; i < 10; i += 1) {
+    if (await value(`Boolean(window.LIBTV_SKILL_CATALOG)`)) break;
+    await sleep(200);
+  }
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 
@@ -122,13 +126,24 @@ try {
   await sleep(1000);
   const localTasks = await value(`JSON.parse(localStorage.getItem('libtv-replica:tasks-v1')||'[]').length`);
   check('static task saved', localTasks >= 1, `tasks=${localTasks}`);
+  await value(`document.querySelector('[data-view="membership"]').click()`);
+  await sleep(800);
+  await value(`document.querySelector('[data-buy-item]').click()`);
+  await sleep(1000);
+  const localOrders = await value(`JSON.parse(localStorage.getItem('libtv-replica:orders-v1')||'[]').length`);
+  check('static order saved', localOrders >= 1, `orders=${localOrders}`);
   await send('Network.setBlockedURLs', { urls: [] });
 
+  await value(`localStorage.setItem('fc-import-project', JSON.stringify({ title:'E2E Film', prompt:'brief', aspectRatio:'9:16', storyboard:[{ scene:'Scene 1', visual:'E2E storyboard visual', seconds:4, shotSize:'近景', movement:'推进' }] }))`);
   const studioUrl = await value(`new URL('libtv-studio/index.html?title=E2E%20Film&prompt=brief&aspect=9:16', document.baseURI).href`);
   await value(`location.href=${JSON.stringify(studioUrl)}`);
   await sleep(2200);
   const imported = await value(`({ open: document.querySelector('#project-dialog')?.open, name: document.querySelector('#project-name')?.value })`);
   check('studio brief import', imported.open && imported.name === 'E2E Film', JSON.stringify(imported));
+  await value(`document.querySelector('#project-form').requestSubmit()`);
+  await sleep(900);
+  const storyboardVisible = await value(`document.querySelector('.imported-storyboard')?.innerText.includes('E2E storyboard visual') || false`);
+  check('storyboard transfer', storyboardVisible);
 
   console.log(JSON.stringify({ ok: true, checks }, null, 2));
 } catch (error) {
