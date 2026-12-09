@@ -52,6 +52,10 @@ try {
   const handoff = await value(`(() => { const p={title:'Cut',storyboard:[{seconds:2,note:'Hello'},{seconds:3,note:''},{seconds:4,note:'World'}]}; return { srt:projectToSRT(p), edl:projectToEDL(p) }; })()`);
   check('srt export', handoff.srt.includes('00:00:00,000 --> 00:00:02,000') && handoff.srt.includes('00:00:05,000 --> 00:00:09,000') && handoff.srt.includes('World'));
   check('edl export', handoff.edl.includes('001  AX') && handoff.edl.includes('00:00:09:00') && handoff.edl.includes('SHOT_03'));
+  const csv = await value(`projectToCSV({ title:'Cut', storyboard:[{ scene:'S,1', visual:'Door "open"', seconds:2 }] })`);
+  check('csv export', csv.includes('shot,scene,durationSec') && csv.includes('"S,1"') && csv.includes('"Door ""open"""'));
+  const roundtrip = await value(`unifiedToLocalProject(${JSON.stringify(unified)})`);
+  check('unified import', roundtrip.title === 'Unified' && roundtrip.storyboard.length === 1 && roundtrip.storyboard[0].seconds === 4);
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 

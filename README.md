@@ -191,7 +191,7 @@ python -m server.worker --loop   # 持续轮询
 
 项目面板的“导出备份”会优先下载完整工作区 JSON（项目状态、学院进度、资产元数据、任务和订单）；导入时调用 `/api/backup/import` 合并到 SQLite，同时恢复浏览器项目。
 
-导演台可按分镜时间轴导出 **SRT 字幕**（填写台词/旁白/字幕的镜头）和 **CMX3600 EDL**（30fps 时间线）。项目详情中的“导出 project.json”生成 `schemaVersion=1.0` 统一项目，包含分镜、时长、景别、运镜、提示词和导出规格。转入 AI Video Production Editor：
+导演台可按分镜时间轴导出 **SRT 字幕**（填写台词/旁白/字幕的镜头）、**CMX3600 EDL**（30fps 时间线）和 **CSV 分镜表**。项目详情中的“导出 project.json”生成 `schemaVersion=1.0` 统一项目，包含分镜、时长、景别、运镜、提示词和导出规格；该 JSON 也可通过“导入备份”直接导回项目列表。转入 AI Video Production Editor：
 
 ```bash
 python -m studio.cli export-ai-editor your.project.json --out path/to/ai-editor-project

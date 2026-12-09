@@ -586,6 +586,39 @@ function projectToEDL(project, fps = 30) {
   return lines.join('\n') + '\n';
 }
 
+function csvCell(value) {
+  const text = String(value ?? '');
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function projectToCSV(project) {
+  const header = ['shot', 'scene', 'durationSec', 'shotSize', 'cameraMove', 'visual', 'dialogueOrNote', 'imagePrompt', 'videoPrompt', 'status'];
+  const rows = (project.storyboard || []).map((shot, index) => [
+    index + 1, shot.scene || '', shot.seconds || 3, shot.shotSize || '', shot.movement || '',
+    shot.visual || '', shot.note || '', shot.imagePrompt || shot.visual || '',
+    shot.videoPrompt || '', shot.status || 'draft',
+  ]);
+  return '﻿' + [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
+}
+
+function unifiedToLocalProject(data) {
+  const now = new Date().toISOString();
+  return {
+    id: typeof data.id === 'string' ? data.id : newId(),
+    title: String(data.title || '导入的统一项目').slice(0, 60),
+    prompt: data.script?.sourceText || data.logline || '',
+    mode: 'canvas', model: 'SD 2.5 Flash', status: '草稿',
+    aspectRatio: ['9:16', '16:9', '1:1', '4:5'].includes(data.aspectRatio) ? data.aspectRatio : '9:16',
+    createdAt: data.metadata?.createdAt || now, updatedAt: data.metadata?.updatedAt || now,
+    storyboard: (data.shots || []).map((shot, index) => ({
+      id: shot.id || newId(), scene: shot.sceneId || `段落 ${index + 1}`,
+      visual: shot.visual || shot.imagePrompt || '', shotSize: shot.shotSize || '',
+      movement: shot.cameraMove || '', seconds: Number(shot.durationSec) || 3,
+      note: shot.sfx || '', imagePrompt: shot.imagePrompt || '', videoPrompt: shot.videoPrompt || '',
+    })),
+  };
+}
+
 function downloadTextFile(filename, text, type = 'text/plain;charset=utf-8') {
   const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
@@ -615,7 +648,7 @@ function openDirectorBoard(id) {
     </article>`).join('');
   const timeline = project.storyboard.map((shot, index) => `<div class="timeline-segment" data-timeline-segment="${index}" title="镜头 ${index + 1} · ${Math.max(1, Number(shot.seconds) || 1)} 秒"><span>${index + 1}</span></div>`).join('');
   showDialog(`${project.title} · 导演台`, `
-    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
+    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><button class="secondary-action" type="button" data-export-csv>导出 CSV</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
     <div class="board-config"><label class="field-label">画幅比例<select id="board-aspect"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 竖屏</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 横屏</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 方形</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 竖版</option></select></label><div class="board-total"><span>镜头数</span><strong id="board-shot-count">${project.storyboard.length}</strong></div><div class="board-total"><span>预估时长</span><strong id="board-total-seconds">${totalSeconds}s</strong></div><span class="template-disclaimer">模板草案，不是 AI 生成</span></div>
     <div class="timeline-track" id="timeline-track">${timeline || '<span class="timeline-empty">添加镜头后显示时间线</span>'}</div>
     <div class="shot-list" id="shot-list">${cards || '<div class="empty-state"><span class="empty-icon">▤</span><strong>还没有分镜</strong><p>可从项目描述生成模板草案，也可以直接添加镜头。</p></div>'}</div>`, () => {
@@ -653,6 +686,10 @@ function openDirectorBoard(id) {
     dialogContent.querySelector('[data-export-edl]').addEventListener('click', () => {
       downloadTextFile(`timeline-${project.id}.edl`, projectToEDL(project), 'text/plain;charset=utf-8');
       showToast('EDL 时间线已导出，可进入支持 CMX3600 的剪辑软件。');
+    });
+    dialogContent.querySelector('[data-export-csv]').addEventListener('click', () => {
+      downloadTextFile(`storyboard-${project.id}.csv`, projectToCSV(project), 'text/csv;charset=utf-8');
+      showToast('分镜 CSV 已导出，可用 Excel 或 Sheets 打开。');
     });
     dialogContent.querySelector('[data-board-back]').addEventListener('click', () => openProject(project.id));
     dialogContent.querySelectorAll('[data-delete-shot]').forEach((button) => button.addEventListener('click', () => {
@@ -841,6 +878,10 @@ async function importBackup(file) {
   try {
     if (file.size > 20 * 1024 * 1024) throw new Error('备份文件不能超过 20 MB');
     let backup = JSON.parse(await file.text());
+    if (backup.schemaVersion === '1.0' && Array.isArray(backup.shots)) {
+      const imported = unifiedToLocalProject(backup);
+      backup = { format: 'libtv-replica-backup', version: 1, projects: [imported], history: [] };
+    }
     if (backup.format === 'libtv-full-workspace') {
       try {
         const response = await fetch('/api/backup/import', {
