@@ -34,6 +34,16 @@ class StudioServerTests(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode("utf-8"), e.headers.get("Content-Type", "")
 
+    def test_provider_registry_has_no_secrets(self):
+        from unittest.mock import patch
+        with patch("server.providers.fal_key", return_value=""):
+            status, body, _ = self.request("/api/providers")
+        self.assertEqual(status, 200)
+        payload = json.loads(body)
+        self.assertGreaterEqual(len(payload["providers"]), 6)
+        self.assertFalse(payload["secretsExposed"])
+        self.assertNotIn("fal_sk_", body)
+
     def test_ai_editor_integration_status(self):
         from unittest.mock import patch
         with patch("studio.adapters.ai_editor_client.AIEditorClient.__init__", return_value=None), \

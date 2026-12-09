@@ -1628,16 +1628,18 @@ async function openTaskCenter() {
   let tasks = [];
   let errors = [];
   let usage = null;
+  let providers = [];
   let connected = false;
   try {
-    const [response, errorResponse, usageResponse] = await Promise.all([
-      fetch('/api/tasks'), fetch('/api/client-errors'), fetch('/api/usage/summary'),
+    const [response, errorResponse, usageResponse, providerResponse] = await Promise.all([
+      fetch('/api/tasks'), fetch('/api/client-errors'), fetch('/api/usage/summary'), fetch('/api/providers'),
     ]);
     if (response.ok) {
       connected = true;
       tasks = (await response.json()).tasks || [];
       if (errorResponse.ok) errors = (await errorResponse.json()).errors || [];
       if (usageResponse.ok) usage = await usageResponse.json();
+      if (providerResponse.ok) providers = (await providerResponse.json()).providers || [];
     }
   } catch {}
   if (!connected) {
@@ -1656,6 +1658,7 @@ async function openTaskCenter() {
     </article>`;
   }).join('') : '<div class="academy-empty">暂无任务。可在下方创建一条泰语 TTS 测试任务。</div>';
 
+  const providerStrip = connected && providers.length ? `<div class="provider-status">${providers.map((provider) => `<span class="${provider.configured ? 'configured' : ''}" title="${escapeHTML(provider.note || provider.mode || '')}">${escapeHTML(provider.label)} · ${provider.configured ? '已配置' : '待开通'}</span>`).join('')}</div>` : '';
   const usageCards = usage ? `<div class="usage-summary">
     <span>总任务 <b>${usage.total}</b></span><span>完成 <b>${usage.completed}</b></span>
     <span>失败 <b>${usage.failed}</b></span><span>成功率 <b>${Math.round((usage.completionRate || 0) * 100)}%</b></span>
@@ -1666,6 +1669,7 @@ async function openTaskCenter() {
   showDialog('任务中心', `
     <div class="task-center">
       <div class="panel-intro"><p>本地队列状态：<b>${connected ? 'SQLite 已连接' : '浏览器本地模式'}</b>。${connected ? '执行 <code>python -m server.worker --loop</code> 处理 queued 任务。' : '任务只保存在当前浏览器；运行 <code>python -m server.app</code> 与 worker 后可执行真实 TTS / Seed-VC。'}</p><button class="secondary-action" id="task-refresh">刷新</button></div>
+      ${providerStrip}
       ${usageCards}
       <form id="task-create-form" class="task-create">
         <input name="text" required placeholder="泰语旁白文本，例如：ประตูข้างหลัง แสงในฝ่ามือ" />

@@ -12,6 +12,7 @@
 - 项目面板新增 AI Editor 连接状态：本地接口实测已连接并识别 653 个工具；重型项目概览读取超时，因此当前只使用轻量 health，不宣称已同步 AI Editor 工程内容。后端测试增至 18 项。
 - 导演台新增 CSV 分镜导出（含转义与 BOM）；统一 `project.json` 可通过项目备份入口导回并重建分镜，E2E 验证往返与 CSV 转义。
 - 分镜可批量提交图像/视频任务，逐镜携带提示词、画幅和参考资产；无 API 时写入浏览器队列。任务新增 `pending_provider` 状态，worker 只领取 `queued`，后端测试增至 19 项。
+- 新增 `/api/providers` 能力注册表与任务中心 Provider 状态条：FAL、ARK、Gemini、OpenAI、ComfyUI、VoiceStudio、Seed-VC 的配置状态可见，不返回密钥；FAL 仅表示 key 存在，余额/权限仍需执行验证。测试增至 20 项。
 
 ## 2026-12-06 回归状态
 

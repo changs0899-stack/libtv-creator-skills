@@ -87,6 +87,8 @@ try {
   check('error log', errorLog);
   const usage = await value(`Boolean(document.querySelector('.usage-summary'))`);
   check('usage summary', usage);
+  const providers = await value(`document.querySelectorAll('.provider-status span').length`);
+  check('provider registry', providers >= 6, `providers=${providers}`);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
   await value(`document.querySelector('[data-action="skills"]').click()`);
