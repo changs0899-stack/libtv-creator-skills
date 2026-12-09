@@ -112,9 +112,15 @@ try {
   check('provider registry', providers >= 6, `providers=${providers}`);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
-  await value(`document.querySelector('[data-action="skills"]').click()`);
-  await sleep(500);
-  const skillCards = await value(`document.querySelectorAll('.skill-card').length`);
+  let skillCards = 0;
+  for (let attempt = 0; attempt < 3 && skillCards < 16; attempt += 1) {
+    await value(`document.querySelector('[data-action="skills"]').click()`);
+    for (let i = 0; i < 10; i += 1) {
+      await sleep(250);
+      skillCards = await value(`document.querySelectorAll('.skill-card').length`);
+      if (skillCards >= 16) break;
+    }
+  }
   check('skill catalog', skillCards >= 16, `cards=${skillCards}`);
   await value(`document.querySelector('[data-close-dialog]')?.click()`);
 
