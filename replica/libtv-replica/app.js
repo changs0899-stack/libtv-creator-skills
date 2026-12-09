@@ -634,8 +634,11 @@ function downloadTextFile(filename, text, type = 'text/plain;charset=utf-8') {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function generationTaskDrafts(project, kind, onlyWithImage = false) {
-  return (project.storyboard || []).map((shot, index) => ({ shot, index })).filter(({ shot }) => !onlyWithImage || shot.generatedImage || shot.imageUrl).map(({ shot, index }) => ({
+function generationTaskDrafts(project, kind, onlyWithImage = false, onlyApproved = false) {
+  return (project.storyboard || []).map((shot, index) => ({ shot, index })).filter(({ shot }) => {
+    const hasImage = shot.generatedImage || shot.imageUrl;
+    return (!onlyWithImage || hasImage) && (!onlyApproved || shot.reviewStatus === 'approved');
+  }).map(({ shot, index }) => ({
     kind,
     status: 'pending_provider',
     payload: {
@@ -650,9 +653,9 @@ function generationTaskDrafts(project, kind, onlyWithImage = false) {
   }));
 }
 
-async function submitGenerationBatch(project, kind, button, onlyWithImage = false) {
-  const drafts = generationTaskDrafts(project, kind, onlyWithImage);
-  if (!drafts.length) { showToast(onlyWithImage ? '还没有已生成首帧的镜头，请先批量出图。' : '先添加镜头或生成分镜草案。'); return; }
+async function submitGenerationBatch(project, kind, button, onlyWithImage = false, onlyApproved = false) {
+  const drafts = generationTaskDrafts(project, kind, onlyWithImage, onlyApproved);
+  if (!drafts.length) { showToast(onlyApproved ? '还没有“已生成首帧且审阅通过”的镜头。' : onlyWithImage ? '还没有已生成首帧的镜头，请先批量出图。' : '先添加镜头或生成分镜草案。'); return; }
   if (!window.confirm(`将为 ${drafts.length} 个镜头创建${kind === 'image.generate' ? '图像' : '视频'}任务，Provider 未开通前保持 pending_provider。继续吗？`)) return;
   if (button) button.disabled = true;
   let failedAt = -1;
@@ -703,7 +706,7 @@ function openDirectorBoard(id) {
     </article>`).join('');
   const timeline = project.storyboard.map((shot, index) => `<div class="timeline-segment" data-timeline-segment="${index}" title="镜头 ${index + 1} · ${Math.max(1, Number(shot.seconds) || 1)} 秒"><span>${index + 1}</span></div>`).join('');
   showDialog(`${project.title} · 导演台`, `
-    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span><span class="board-review-summary" id="board-review-summary"></span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><button class="secondary-action" type="button" data-export-csv>导出 CSV</button><button class="secondary-action" type="button" data-batch-image>批量出图</button><button class="secondary-action" type="button" data-batch-video>批量视频</button><button class="secondary-action" type="button" data-image-to-video>图生视频</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
+    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span><span class="board-review-summary" id="board-review-summary"></span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><label class="board-review-filter">审阅筛选<select id="board-review-filter"><option value="all">全部镜头</option><option value="draft">待审阅</option><option value="needs_refilm">需重拍</option><option value="approved">已通过</option></select></label><button class="secondary-action" type="button" data-approve-filter>当前筛选全部通过</button><button class="secondary-action" type="button" data-export-csv>导出 CSV</button><button class="secondary-action" type="button" data-batch-image>批量出图</button><button class="secondary-action" type="button" data-batch-video>批量视频</button><button class="secondary-action" type="button" data-image-to-video>已通过图生视频</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
     <div class="board-config"><label class="field-label">画幅比例<select id="board-aspect"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 竖屏</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 横屏</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 方形</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 竖版</option></select></label><div class="board-total"><span>镜头数</span><strong id="board-shot-count">${project.storyboard.length}</strong></div><div class="board-total"><span>预估时长</span><strong id="board-total-seconds">${totalSeconds}s</strong></div><span class="template-disclaimer">模板草案，不是 AI 生成</span></div>
     <div class="timeline-track" id="timeline-track">${timeline || '<span class="timeline-empty">添加镜头后显示时间线</span>'}</div>
     <div class="shot-list" id="shot-list">${cards || '<div class="empty-state"><span class="empty-icon">▤</span><strong>还没有分镜</strong><p>可从项目描述生成模板草案，也可以直接添加镜头。</p></div>'}</div>`, () => {
@@ -736,6 +739,31 @@ function openDirectorBoard(id) {
       openDirectorBoard(project.id);
       showToast('已切换镜头当前图片版本。');
     }));
+    const reviewFilter = dialogContent.querySelector('#board-review-filter');
+    const applyReviewFilter = () => {
+      const mode = reviewFilter?.value || 'all';
+      dialogContent.querySelectorAll('[data-shot-card]').forEach((card) => {
+        const shot = project.storyboard[Number(card.dataset.shotCard)];
+        const status = shot?.reviewStatus || 'draft';
+        card.hidden = mode !== 'all' && status !== mode;
+      });
+    };
+    reviewFilter?.addEventListener('change', applyReviewFilter);
+    applyReviewFilter();
+    dialogContent.querySelector('[data-approve-filter]')?.addEventListener('click', () => {
+      const mode = reviewFilter?.value || 'all';
+      let count = 0;
+      project.storyboard.forEach((shot) => {
+        const status = shot.reviewStatus || 'draft';
+        if ((mode === 'all' || status === mode) && shot.reviewStatus !== 'approved') {
+          shot.reviewStatus = 'approved';
+          count += 1;
+        }
+      });
+      persist();
+      openDirectorBoard(project.id);
+      showToast(`已将 ${count} 个镜头标记为通过。`);
+    });
     dialogContent.querySelector('#board-aspect').addEventListener('change', (event) => { project.aspectRatio = event.target.value; persist(); });
     dialogContent.querySelector('[data-add-shot]').addEventListener('click', () => {
       project.storyboard.push(createShot(project.storyboard.length));
@@ -757,7 +785,7 @@ function openDirectorBoard(id) {
     });
     dialogContent.querySelector('[data-batch-image]').addEventListener('click', (event) => submitGenerationBatch(project, 'image.generate', event.currentTarget));
     dialogContent.querySelector('[data-batch-video]').addEventListener('click', (event) => submitGenerationBatch(project, 'video.generate', event.currentTarget));
-    dialogContent.querySelector('[data-image-to-video]').addEventListener('click', (event) => submitGenerationBatch(project, 'video.generate', event.currentTarget, true));
+    dialogContent.querySelector('[data-image-to-video]').addEventListener('click', (event) => submitGenerationBatch(project, 'video.generate', event.currentTarget, true, true));
     dialogContent.querySelector('[data-board-back]').addEventListener('click', () => openProject(project.id));
     dialogContent.querySelectorAll('[data-delete-shot]').forEach((button) => button.addEventListener('click', () => {
       project.storyboard.splice(Number(button.dataset.deleteShot), 1);

@@ -71,6 +71,8 @@ try {
   check('batch generation drafts', drafts.length === 1 && drafts[0].status === 'pending_provider' && drafts[0].payload.shotIndex === 1);
   const imageToVideo = await value(`generationTaskDrafts({ id:'p1', aspectRatio:'9:16', storyboard:[{ id:'s1', visual:'one' },{ id:'s2', visual:'two', generatedImage:'/api/artifacts/s2.png' }] }, 'video.generate', true)`);
   check('image to video drafts', imageToVideo.length === 1 && imageToVideo[0].payload.shotIndex === 2 && imageToVideo[0].payload.firstFrameUrl.includes('s2.png'));
+  const approvedVideo = await value(`generationTaskDrafts({ id:'p1', storyboard:[{ id:'s2', generatedImage:'a.png', reviewStatus:'approved' },{ id:'s3', generatedImage:'b.png', reviewStatus:'needs_refilm' }] }, 'video.generate', true, true)`);
+  check('approved video only', approvedVideo.length === 1 && approvedVideo[0].payload.shotIndex === 1);
   const review = await value(`reviewSummary({ storyboard:[{reviewStatus:'approved'},{reviewStatus:'needs_refilm'},{}] })`);
   check('review summary', review.total === 3 && review.approved === 1 && review.needsRefilm === 1 && review.draft === 1);
   const reviewed = await value(`toUnifiedProject({ id:'p2', title:'Review', storyboard:[{ reviewStatus:'approved', reviewNote:'ok' }] })`);
