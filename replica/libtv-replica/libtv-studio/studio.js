@@ -115,8 +115,17 @@ function bind(){
  document.addEventListener('input',e=>{if(e.target.id==='tutorial-search'){const pos=e.target.selectionStart;render();const el=$('#tutorial-search');el?.focus();el?.setSelectionRange(pos,pos);return}if(e.target.matches('[data-stage-note]')){const p=currentProject();if(p){p.notes=p.notes||{};p.notes[e.target.dataset.stageNote]=e.target.value;saveProjects(projects().map(x=>x.id===p.id?p:x))}}});
  document.addEventListener('change',e=>{if(e.target.id==='project-import'){if(e.target.files?.[0])importProjects(e.target.files[0]);e.target.value=''}});
  $('#new-project').addEventListener('click',()=>$('#project-dialog').showModal());$('#mobile-menu').addEventListener('click',()=>$('.rail').classList.toggle('open'));
- $('#project-form').addEventListener('submit',e=>{if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('#project-name').value.trim();if(!name)return;const p={id:crypto.randomUUID(),name,type:$('#project-type').value,spec:$('#project-spec').value.trim(),done:[],notes:{},stageReviews:[],workflowStates:{},history:[],revision:0,created:new Date().toISOString()};recordProject(p,lang==='zh'?'创建项目':lang==='th'?'สร้างโปรเจกต์':'Project created',p.type);const all=projects();all.unshift(p);saveProjects(all);localStorage.setItem('fc-active',p.id);workflowType=p.type;$('#project-dialog').close();$('#project-form').reset();applyLocale();page='workflow';render()});
+ $('#project-form').addEventListener('submit',e=>{if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('#project-name').value.trim();if(!name)return;let importedBrief=null;try{importedBrief=JSON.parse(sessionStorage.getItem('fc-import-brief')||'null')}catch{}const p={id:crypto.randomUUID(),name,type:$('#project-type').value,spec:$('#project-spec').value.trim(),done:[],notes:{},stageReviews:[],workflowStates:{},history:[],revision:0,created:new Date().toISOString(),importedBrief:importedBrief&&importedBrief.title===name?importedBrief:null};sessionStorage.removeItem('fc-import-brief');recordProject(p,lang==='zh'?'创建项目':lang==='th'?'สร้างโปรเจกต์':'Project created',p.type);const all=projects();all.unshift(p);saveProjects(all);localStorage.setItem('fc-active',p.id);workflowType=p.type;$('#project-dialog').close();$('#project-form').reset();applyLocale();page='workflow';render()});
  $('#project-form').addEventListener('click',e=>{if(e.target.value==='cancel')$('#project-dialog').close()})
 }
 function noteHintText(){return lang==='zh'?'请先填写本阶段复核记录。':lang==='th'?'โปรดกรอกบันทึกการตรวจของขั้นตอนนี้ก่อน':'Add a review note before approving this stage.'}
-document.addEventListener('DOMContentLoaded',()=>{applyLocale();$('#language').value=lang;bind();$('#tutorial-count').textContent=(window.LIBTV_ACADEMY_ARTICLES||[]).length||'15';document.querySelectorAll('.nav-item,.mobile-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()});
+document.addEventListener('DOMContentLoaded',()=>{applyLocale();$('#language').value=lang;bind();$('#tutorial-count').textContent=(window.LIBTV_ACADEMY_ARTICLES||[]).length||'15';document.querySelectorAll('.nav-item,.mobile-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render();
+  const params=new URLSearchParams(location.search), importedTitle=params.get('title');
+  if(importedTitle){
+    const brief={title:importedTitle,prompt:params.get('prompt')||'',aspect:params.get('aspect')||'9:16',source:'libtv-replica'};
+    sessionStorage.setItem('fc-import-brief',JSON.stringify(brief));
+    $('#project-name').value=importedTitle.slice(0,60);
+    $('#project-spec').value=`LibTV · ${brief.aspect}`;
+    $('#project-dialog').showModal();
+  }
+});

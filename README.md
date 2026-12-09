@@ -10,19 +10,19 @@ GitHub Pages 提供静态浏览、学院进度、浏览器项目/资产和技能
 
 可复用的 AI 视频 / AI 歌曲技能集合，以及一个离线运行的技能路由器和项目脚手架。
 
-## 技能
-
-| 技能 | 用途 |
-|---|---|
-| `ai-video` | 剧本、角色/场景/道具、分镜表、批量分镜图、视频生成、声音、剪辑导出 |
-| `ai-song` | 作词、曲风提示词、Suno/LibTV 生成、短片裁切与混音 |
-| `character-design-sheet` | 角色三视图、锁脸、服装一致性 |
-| `storyboard-prompt-builder` | 剧本/分镜表 → 分镜图提示词 + 视频运动提示词 |
-| `skill-creator` | 创建、自测、改写和同步自己的 SKILL |
-| `libtv-recon` | 从公开页面或授权 MCP 中提炼可复用技能 |
-| `studio-orchestrator` | 统一 OpenMontage、AI Video Production Editor、ChatCut、JJYB 的项目与导出流程 |
+## 技能（16）
 
 每个技能都在 `skills/<name>/SKILL.md`，可直接放入 DSH / 通用 Agent 的技能目录。
+
+| 类别 | 技能 |
+|---|---|
+| 视频生产 | `libtv-ai-video`、`storyboard-prompt-builder`、`batch-storyboard-video`、`canvas-node-workflow` |
+| 角色与镜头 | `character-design-sheet`、`character-styling`、`continuity-refilm`、`previs-3d-camera` |
+| 后期与音频 | `video-enhance`、`audio-voice-clone`、`smart-editing-subtitles`、`libtv-ai-song` |
+| 本地化与编排 | `thai-music-localization`、`studio-orchestrator` |
+| 研究与元技能 | `libtv-recon`、`skill-creator` |
+
+运行 `python scripts/build_skill_catalog.py` 可重新生成前端技能目录。
 
 ## Agent：统一调度这些技能
 

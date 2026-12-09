@@ -104,6 +104,14 @@ try {
   check('thai switch', thLabel.includes('โปรเจกต์'), thLabel);
   await value(`(() => { const s=document.querySelector('#lang-select'); s.value='zh'; s.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
 
+  const studioHref = await value(`document.querySelector('.studio-link')?.getAttribute('href') || ''`);
+  check('studio entry', studioHref.includes('libtv-studio/index.html'), studioHref);
+  const studioUrl = await value(`new URL('libtv-studio/index.html?title=E2E%20Film&prompt=brief&aspect=9:16', document.baseURI).href`);
+  await value(`location.href=${JSON.stringify(studioUrl)}`);
+  await sleep(2200);
+  const imported = await value(`({ open: document.querySelector('#project-dialog')?.open, name: document.querySelector('#project-name')?.value })`);
+  check('studio brief import', imported.open && imported.name === 'E2E Film', JSON.stringify(imported));
+
   console.log(JSON.stringify({ ok: true, checks }, null, 2));
 } catch (error) {
   console.log(JSON.stringify({ ok: false, checks, error: String(error) }, null, 2));
