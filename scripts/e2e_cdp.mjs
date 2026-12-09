@@ -83,6 +83,8 @@ try {
   check('publish kit', publish.platforms.length === 3 && publish.hashtags.includes('#เยาวราช'));
   const metrics = await value(`summarizePublishMetrics([{platform:'tiktok',views:1000,likes:100,comments:20,shares:30}])`);
   check('publish metrics', metrics.interactions === 150 && Math.abs(metrics.engagementRate - 0.15) < 0.001 && metrics.byPlatform.tiktok.posts === 1);
+  const importedMetrics = await value(`parsePublishMetricsCSV('\\uFEFFplatform,views,likes,comments,shares,recordedAt\\ntiktok,1200,80,10,5,2026-12-10\\n')`);
+  check('metrics csv import', importedMetrics.length === 1 && importedMetrics[0].views === 1200 && importedMetrics[0].platform === 'tiktok');
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 

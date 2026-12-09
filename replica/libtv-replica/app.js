@@ -1118,6 +1118,43 @@ function buildPublishKit(project) {
   };
 }
 
+function parseCSVRows(text) {
+  const rows = [];
+  let row = [], value = '', quoted = false;
+  const source = String(text || '').replace(/^﻿/, '');
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    if (quoted) {
+      if (char === '"' && source[i + 1] === '"') { value += '"'; i += 1; }
+      else if (char === '"') quoted = false;
+      else value += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ',') { row.push(value); value = ''; }
+    else if (char === '\n') { row.push(value); rows.push(row); row = []; value = ''; }
+    else if (char !== '\r') value += char;
+  }
+  if (value || row.length) { row.push(value); rows.push(row); }
+  return rows.filter((cells) => cells.some((cell) => String(cell).trim()));
+}
+
+function parsePublishMetricsCSV(text) {
+  const rows = parseCSVRows(text);
+  if (rows.length < 2) return [];
+  const header = rows[0].map((cell) => String(cell).trim().toLowerCase());
+  const index = (name) => header.indexOf(name);
+  return rows.slice(1).map((cells) => {
+    const platform = String(cells[index('platform')] || 'other').trim().toLowerCase();
+    return {
+      platform: ['youtube', 'tiktok', 'reels'].includes(platform) ? platform : 'other',
+      views: Number(cells[index('views')]) || 0,
+      likes: Number(cells[index('likes')]) || 0,
+      comments: Number(cells[index('comments')]) || 0,
+      shares: Number(cells[index('shares')]) || 0,
+      recordedAt: cells[index('recordedat')] || new Date().toISOString(),
+    };
+  });
+}
+
 function summarizePublishMetrics(records) {
   const totals = { views: 0, likes: 0, comments: 0, shares: 0 };
   const byPlatform = {};
@@ -1153,7 +1190,7 @@ function openPublishKit(id) {
       <button type="submit" class="secondary-action">添加数据</button>
     </form>
     ${metricRows ? `<table><thead><tr><th>平台</th><th>播放</th><th>点赞</th><th>评论</th><th>分享</th></tr></thead><tbody>${metricRows}</tbody></table>` : '<p class="academy-muted">暂无数据记录。</p>'}
-    <button class="secondary-action" data-export-metrics>导出数据 CSV</button>
+    <div class="metric-file-actions"><button class="secondary-action" data-import-metrics>导入数据 CSV</button><button class="secondary-action" data-export-metrics>导出数据 CSV</button><input type="file" id="metric-csv-file" accept=".csv,text/csv" hidden /></div>
   </section>`;
   showDialog('泰国平台发布包', `
     <div class="publish-kit">
@@ -1206,6 +1243,19 @@ function openPublishKit(id) {
       project.updatedAt = new Date().toISOString();
       saveProjects();
       showToast('发布数据已记录。');
+      openPublishKit(id);
+    });
+    const metricFile = dialogContent.querySelector('#metric-csv-file');
+    dialogContent.querySelector('[data-import-metrics]')?.addEventListener('click', () => metricFile?.click());
+    metricFile?.addEventListener('change', async () => {
+      const file = metricFile.files?.[0];
+      if (!file) return;
+      const imported = parsePublishMetricsCSV(await file.text());
+      if (!imported.length) { showToast('CSV 中没有可导入的数据行。'); return; }
+      project.publishKit = readKit();
+      project.publishMetrics = [...(project.publishMetrics || []), ...imported];
+      saveProjects();
+      showToast(`已导入 ${imported.length} 条平台数据。`);
       openPublishKit(id);
     });
     dialogContent.querySelector('[data-export-metrics]')?.addEventListener('click', () => {
