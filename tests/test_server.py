@@ -34,6 +34,16 @@ class StudioServerTests(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode("utf-8"), e.headers.get("Content-Type", "")
 
+    def test_ai_editor_integration_status(self):
+        from unittest.mock import patch
+        with patch("studio.adapters.ai_editor_client.AIEditorClient.health",
+                   return_value={"ok": True, "app": "ai-video-production-editor", "tools": 653}):
+            status, body, _ = self.request("/api/integrations/ai-editor")
+        self.assertEqual(status, 200)
+        payload = json.loads(body)
+        self.assertTrue(payload["connected"])
+        self.assertEqual(payload["tools"], 653)
+
     def test_health_and_spa(self):
         status, body, _ = self.request("/api/health")
         self.assertEqual(status, 200)

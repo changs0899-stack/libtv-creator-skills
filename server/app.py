@@ -354,6 +354,13 @@ class StudioHandler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/health":
             return self._json(200, {"ok": True, "service": "libtv-local-studio", "database": "sqlite"})
+        if path == "/api/integrations/ai-editor":
+            try:
+                from studio.adapters.ai_editor_client import AIEditorClient
+                health = AIEditorClient().health()
+                return self._json(200, {"connected": True, "app": health.get("app"), "tools": health.get("tools")})
+            except Exception:
+                return self._json(200, {"connected": False, "status": "unavailable"})
         if path == "/api/academy/progress":
             return self._json(200, {"progress": get_progress(self.db_path)})
         if path == "/api/commerce/catalog":

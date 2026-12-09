@@ -368,6 +368,20 @@ function createProject({ prompt = '', mode = selectedMode, model = selectedModel
   return project;
 }
 
+async function refreshAIEditorStatus() {
+  const badge = dialogContent.querySelector('#ai-editor-status');
+  if (!badge) return;
+  try {
+    const response = await fetch('/api/integrations/ai-editor');
+    if (!response.ok) throw new Error('unavailable');
+    const status = await response.json();
+    badge.textContent = status.connected ? `AI Editor：已连接 · ${status.tools} tools` : 'AI Editor：未连接';
+    badge.classList.toggle('connected', Boolean(status.connected));
+  } catch {
+    badge.textContent = 'AI Editor：需本地服务';
+  }
+}
+
 function renderProjectList() {
   const body = projects.length ? projects.map((project) => `
     <article class="project-row">
@@ -376,9 +390,10 @@ function renderProjectList() {
       <button class="panel-button" data-open-project="${escapeHTML(project.id)}">打开</button>
     </article>`).join('') : '<div class="empty-state"><span class="empty-icon">▱</span><strong>还没有项目</strong><p>输入创作想法后保存为项目，草稿会保存在这台设备。</p></div>';
   showDialog('我的项目', `
-    <div class="panel-intro"><p>本地项目保存在当前浏览器中，不会上传到云端。</p><div class="panel-actions"><button class="secondary-action" data-export-backup>导出备份</button><button class="secondary-action" data-import-backup>导入备份</button><button class="primary-action" data-new-project>＋ 新建项目</button></div></div>
+    <div class="panel-intro"><p>本地项目保存在当前浏览器中，不会上传到云端。</p><div class="panel-actions"><span id="ai-editor-status" class="local-badge">AI Editor：检测中</span><button class="secondary-action" data-export-backup>导出备份</button><button class="secondary-action" data-import-backup>导入备份</button><button class="primary-action" data-new-project>＋ 新建项目</button></div></div>
     <div class="project-list">${body}</div>
     <div class="panel-footnote">本地体验模式 · ${projects.length} 个项目</div>`, () => {
+    refreshAIEditorStatus();
     dialogContent.querySelector('[data-new-project]').addEventListener('click', () => {
       const project = createProject({ prompt: promptField.value, attachments: pendingUploads.map((item) => item.id) });
       openProject(project.id);
