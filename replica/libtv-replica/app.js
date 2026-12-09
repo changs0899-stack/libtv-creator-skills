@@ -420,7 +420,7 @@ function openProject(id) {
       <label class="field-label">画幅比例<select name="aspectRatio"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 · 竖屏短视频</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 · 横屏视频</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 · 方形画面</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 · 竖版海报</option></select></label>
       <div class="project-facts"><span>模式：${project.mode === 'chat' ? '对话创作' : '画布创作'}</span><span>模型：${escapeHTML(project.model)}</span><span>镜头：${project.storyboard?.length || 0}</span><span>状态：${escapeHTML(project.status)}</span></div>
       <div class="project-next-step"><div><strong>导演台 / 分镜</strong><span>${project.storyboard?.length ? `${project.storyboard.length} 个镜头 · 可继续编辑` : '把创作描述整理成镜头草案'}</span></div><div><button class="secondary-action" type="button" data-generate-board="${escapeHTML(project.id)}">${project.storyboard?.length ? '重新生成草案' : '生成分镜草案'}</button><button class="primary-action" type="button" data-open-director="${escapeHTML(project.id)}">打开导演台</button><a class="secondary-action framecraft-link" target="_blank" rel="noopener" href="${escapeHTML('libtv-studio/index.html?title=' + encodeURIComponent(project.title) + '&prompt=' + encodeURIComponent(project.prompt || '') + '&aspect=' + encodeURIComponent(project.aspectRatio || '9:16'))}">Framecraft 制作台 ↗</a></div></div>
-      <div class="dialog-actions spread"><button class="danger-action" type="button" data-delete-project="${escapeHTML(project.id)}">删除项目</button><div><button class="secondary-action" type="button" data-publish-kit="${escapeHTML(project.id)}">发布包</button><button class="secondary-action" type="button" data-export-unified>导出 project.json</button><button class="secondary-action" type="button" data-load-project="${escapeHTML(project.id)}">载入创作区</button><button class="primary-action" type="submit">保存</button></div></div>
+      <div class="dialog-actions spread"><button class="danger-action" type="button" data-delete-project="${escapeHTML(project.id)}">删除项目</button><div><button class="secondary-action" type="button" data-delivery="${escapeHTML(project.id)}">交付检查</button><button class="secondary-action" type="button" data-publish-kit="${escapeHTML(project.id)}">发布包</button><button class="secondary-action" type="button" data-export-unified>导出 project.json</button><button class="secondary-action" type="button" data-load-project="${escapeHTML(project.id)}">载入创作区</button><button class="primary-action" type="submit">保存</button></div></div>
     </form>`, () => {
     const form = dialogContent.querySelector('[data-project-form]');
     form.addEventListener('submit', (event) => {
@@ -469,6 +469,7 @@ function openProject(id) {
       saveProjects();
       openDirectorBoard(project.id);
     });
+    dialogContent.querySelector('[data-delivery]').addEventListener('click', () => openDelivery(project.id));
     dialogContent.querySelector('[data-publish-kit]').addEventListener('click', () => openPublishKit(project.id));
     dialogContent.querySelector('[data-export-unified]').addEventListener('click', () => {
       project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
@@ -1101,6 +1102,47 @@ async function importBackup(file) {
   } catch (error) {
     showToast(`无法导入备份：${error.message}`);
   }
+}
+
+function assessDelivery(project) {
+  const shots = project.storyboard || [];
+  const total = shots.length;
+  const approved = shots.filter((shot) => shot.reviewStatus === 'approved').length;
+  const visuals = shots.filter((shot) => shot.generatedImage || shot.imageUrl || shot.generatedVideo).length;
+  const subtitles = shots.filter((shot) => String(shot.note || '').trim()).length;
+  const checks = [
+    { id: 'storyboard', label: '分镜已建立', ok: total > 0 },
+    { id: 'review', label: '全部镜头审阅通过', ok: total > 0 && approved === total, detail: `${approved}/${total}` },
+    { id: 'visuals', label: '每镜都有图片或视频', ok: total > 0 && visuals === total, detail: `${visuals}/${total}` },
+    { id: 'subtitles', label: '至少一镜有台词/字幕', ok: subtitles > 0, detail: `${subtitles} 镜` },
+    { id: 'audio', label: '旁白或 BGM 已配置', ok: Boolean(project.audioUrl) },
+    { id: 'publish', label: '泰国发布包已保存', ok: Boolean(project.publishKit) },
+    { id: 'rights', label: '权利与肖像确认', ok: Boolean(project.publishKit?.checks?.rights) },
+  ];
+  const passed = checks.filter((check) => check.ok).length;
+  return { score: Math.round((passed / checks.length) * 100), checks, blockers: checks.filter((check) => !check.ok).map((check) => check.label) };
+}
+
+function openDelivery(id) {
+  const project = projects.find((item) => item.id === id);
+  if (!project) return;
+  const assessment = assessDelivery(project);
+  showDialog('交付检查', `
+    <div class="delivery-report">
+      <div class="delivery-score"><strong>${assessment.score}</strong><span>% 准备完成</span></div>
+      <div class="delivery-checks">${assessment.checks.map((check) => `<p class="${check.ok ? 'ok' : 'pending'}"><span>${check.ok ? '✓' : '○'}</span>${check.label}${check.detail ? `<small>${check.detail}</small>` : ''}</p>`).join('')}</div>
+      ${assessment.blockers.length ? `<div class="delivery-blockers"><h3>待补齐</h3><ul>${assessment.blockers.map((label) => `<li>${label}</li>`).join('')}</ul></div>` : '<div class="delivery-ready">可以进入最终渲染与发布。</div>'}
+      <div class="dialog-actions"><button class="secondary-action" data-export-delivery>导出检查报告</button><button class="primary-action" data-close-dialog>关闭</button></div>
+    </div>`, () => {
+    dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
+    dialogContent.querySelector('[data-export-delivery]')?.addEventListener('click', () => {
+      const text = [`# ${project.title} · 交付检查`, '', `准备度：${assessment.score}%`, '',
+        ...assessment.checks.map((check) => `- [${check.ok ? 'x' : ' '}] ${check.label}${check.detail ? `（${check.detail}）` : ''}`),
+        '', '## 阻断项', ...(assessment.blockers.length ? assessment.blockers.map((label) => `- ${label}`) : ['- 无'])].join('\n');
+      downloadTextFile(`delivery-${project.id}.md`, text, 'text/markdown;charset=utf-8');
+      showToast('交付检查报告已导出。');
+    });
+  });
 }
 
 function buildPublishKit(project) {
