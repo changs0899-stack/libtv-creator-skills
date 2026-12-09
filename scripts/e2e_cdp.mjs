@@ -49,6 +49,9 @@ try {
   }
   const unified = await value(`toUnifiedProject({ id:'p-e2e', title:'Unified', prompt:'brief', aspectRatio:'9:16', storyboard:[{ id:'s1', scene:'S1', visual:'Door', seconds:4, shotSize:'近景', movement:'推进' }] })`);
   check('unified project export', unified.schemaVersion === '1.0' && unified.shots.length === 1 && unified.shots[0].durationSec === 4, JSON.stringify(unified).slice(0, 180));
+  const handoff = await value(`(() => { const p={title:'Cut',storyboard:[{seconds:2,note:'Hello'},{seconds:3,note:''},{seconds:4,note:'World'}]}; return { srt:projectToSRT(p), edl:projectToEDL(p) }; })()`);
+  check('srt export', handoff.srt.includes('00:00:00,000 --> 00:00:02,000') && handoff.srt.includes('00:00:05,000 --> 00:00:09,000') && handoff.srt.includes('World'));
+  check('edl export', handoff.edl.includes('001  AX') && handoff.edl.includes('00:00:09:00') && handoff.edl.includes('SHOT_03'));
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 

@@ -522,6 +522,63 @@ function exportStoryboard(project) {
   showToast('分镜稿已导出为 Markdown。');
 }
 
+function srtTimestamp(seconds) {
+  const totalMs = Math.max(0, Math.round(seconds * 1000));
+  const h = Math.floor(totalMs / 3600000);
+  const m = Math.floor((totalMs % 3600000) / 60000);
+  const s = Math.floor((totalMs % 60000) / 1000);
+  const ms = totalMs % 1000;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms).padStart(3, '0')}`;
+}
+
+function edlTimecode(seconds, fps = 30) {
+  const totalFrames = Math.max(0, Math.round(seconds * fps));
+  const f = totalFrames % fps;
+  const totalSeconds = Math.floor(totalFrames / fps);
+  const s = totalSeconds % 60;
+  const m = Math.floor(totalSeconds / 60) % 60;
+  const h = Math.floor(totalSeconds / 3600);
+  return [h, m, s, f].map((value) => String(value).padStart(2, '0')).join(':');
+}
+
+function projectToSRT(project) {
+  let cursor = 0;
+  let subtitleIndex = 1;
+  const blocks = [];
+  (project.storyboard || []).forEach((shot) => {
+    const start = cursor;
+    const duration = Math.min(30, Math.max(0.5, Number(shot.seconds) || 3));
+    cursor += duration;
+    const text = String(shot.note || '').trim();
+    if (!text) return;
+    blocks.push(`${subtitleIndex++}\n${srtTimestamp(start)} --> ${srtTimestamp(cursor)}\n${text}\n`);
+  });
+  return blocks.join('\n');
+}
+
+function projectToEDL(project, fps = 30) {
+  let cursor = 0;
+  const lines = [`TITLE: ${project.title || 'LibTV Project'}`, 'FCM: NON-DROP FRAME', ''];
+  (project.storyboard || []).forEach((shot, index) => {
+    const start = cursor;
+    const duration = Math.min(30, Math.max(0.5, Number(shot.seconds) || 3));
+    cursor += duration;
+    const input = edlTimecode(start, fps);
+    const output = edlTimecode(cursor, fps);
+    lines.push(`${String(index + 1).padStart(3, '0')}  AX       V     C        ${input} ${output} ${input} ${output}`);
+    lines.push(`* FROM CLIP NAME: SHOT_${String(index + 1).padStart(2, '0')}${shot.scene ? `_${String(shot.scene).replace(/\s+/g, '_')}` : ''}`);
+  });
+  return lines.join('\n') + '\n';
+}
+
+function downloadTextFile(filename, text, type = 'text/plain;charset=utf-8') {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url; link.download = filename; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function openDirectorBoard(id) {
   const project = projects.find((item) => item.id === id);
   if (!project) return renderProjectList();
@@ -538,12 +595,12 @@ function openDirectorBoard(id) {
         <div class="shot-specs"><label class="field-label">景别<select data-shot-index="${index}" data-shot-field="shotSize">${['大远景', '远景', '全景', '中景', '近景', '特写'].map((option) => `<option ${shot.shotSize === option ? 'selected' : ''}>${option}</option>`).join('')}</select></label><label class="field-label">时长（秒）<input data-shot-index="${index}" data-shot-field="seconds" type="number" min="1" max="30" value="${Math.min(30, Math.max(1, Number(shot.seconds) || 1))}" /></label></div>
         <label class="field-label">运镜<input data-shot-index="${index}" data-shot-field="movement" maxlength="80" value="${escapeHTML(shot.movement || '')}" placeholder="固定、推近、跟拍…" /></label>
         <label class="field-label">参考素材<select data-shot-index="${index}" data-shot-field="assetId"><option value="">不关联素材</option>${shot.assetId && !attachedAssets.some((asset) => asset.id === shot.assetId) ? '<option value="" disabled>原素材不在此浏览器</option>' : ''}${assetOptions.replace(`value="${escapeHTML(shot.assetId || '')}"`, `value="${escapeHTML(shot.assetId || '')}" selected`)}</select></label>
-        <label class="field-label">备注 / 字幕<input data-shot-index="${index}" data-shot-field="note" maxlength="160" value="${escapeHTML(shot.note || '')}" placeholder="可选" /></label>
+        <label class="field-label">台词 / 旁白 / 字幕<input data-shot-index="${index}" data-shot-field="note" maxlength="160" value="${escapeHTML(shot.note || '')}" placeholder="填写后可导出 SRT；也可写制作备注" /></label>
       </div>
     </article>`).join('');
   const timeline = project.storyboard.map((shot, index) => `<div class="timeline-segment" data-timeline-segment="${index}" title="镜头 ${index + 1} · ${Math.max(1, Number(shot.seconds) || 1)} 秒"><span>${index + 1}</span></div>`).join('');
   showDialog(`${project.title} · 导演台`, `
-    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
+    <div class="director-toolbar"><div><span class="dialog-lead">本地分镜草案 · 手动编辑后自动保存</span><span class="board-save-state" id="board-save-state">已保存</span></div><div class="director-actions"><button class="secondary-action" type="button" data-board-back>项目详情</button><button class="secondary-action" type="button" data-export-storyboard>导出分镜</button><button class="secondary-action" type="button" data-export-srt>导出 SRT</button><button class="secondary-action" type="button" data-export-edl>导出 EDL</button><button class="primary-action" type="button" data-add-shot>＋ 添加镜头</button></div></div>
     <div class="board-config"><label class="field-label">画幅比例<select id="board-aspect"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 竖屏</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 横屏</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 方形</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 竖版</option></select></label><div class="board-total"><span>镜头数</span><strong id="board-shot-count">${project.storyboard.length}</strong></div><div class="board-total"><span>预估时长</span><strong id="board-total-seconds">${totalSeconds}s</strong></div><span class="template-disclaimer">模板草案，不是 AI 生成</span></div>
     <div class="timeline-track" id="timeline-track">${timeline || '<span class="timeline-empty">添加镜头后显示时间线</span>'}</div>
     <div class="shot-list" id="shot-list">${cards || '<div class="empty-state"><span class="empty-icon">▤</span><strong>还没有分镜</strong><p>可从项目描述生成模板草案，也可以直接添加镜头。</p></div>'}</div>`, () => {
@@ -574,6 +631,14 @@ function openDirectorBoard(id) {
       openDirectorBoard(project.id);
     });
     dialogContent.querySelector('[data-export-storyboard]').addEventListener('click', () => exportStoryboard(project));
+    dialogContent.querySelector('[data-export-srt]').addEventListener('click', () => {
+      downloadTextFile(`subtitles-${project.id}.srt`, projectToSRT(project), 'application/x-subrip;charset=utf-8');
+      showToast('SRT 字幕已按分镜时间轴导出。');
+    });
+    dialogContent.querySelector('[data-export-edl]').addEventListener('click', () => {
+      downloadTextFile(`timeline-${project.id}.edl`, projectToEDL(project), 'text/plain;charset=utf-8');
+      showToast('EDL 时间线已导出，可进入支持 CMX3600 的剪辑软件。');
+    });
     dialogContent.querySelector('[data-board-back]').addEventListener('click', () => openProject(project.id));
     dialogContent.querySelectorAll('[data-delete-shot]').forEach((button) => button.addEventListener('click', () => {
       project.storyboard.splice(Number(button.dataset.deleteShot), 1);
