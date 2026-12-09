@@ -1,5 +1,13 @@
 # Creator Skills Agent
 
+## 公开演示
+
+- LibTV 复刻与公开内容：<https://changs0899-stack.github.io/libtv-creator-skills/>
+- 一体化制作台 Framecraft Studio：<https://changs0899-stack.github.io/libtv-creator-skills/libtv-studio/index.html>
+- 复刻源码目录：[`replica/libtv-replica`](replica/libtv-replica/)
+
+GitHub Pages 提供静态浏览、学院进度、浏览器项目/资产和技能导入。SQLite、任务队列、TTS、Seed-VC、订单和完整备份需运行 `python -m server.app` 与 `python -m server.worker --loop`，或使用 Docker。
+
 可复用的 AI 视频 / AI 歌曲技能集合，以及一个离线运行的技能路由器和项目脚手架。
 
 ## 技能
