@@ -1,3 +1,14 @@
+const APP_BASE = window.LIBTV_BASE || '/';
+function appUrl(path) {
+  return APP_BASE.replace(/\/?$/, '/') + String(path).replace(/^\//, '');
+}
+function currentAppPath() {
+  if (APP_BASE !== '/' && location.pathname.startsWith(APP_BASE)) {
+    return '/' + location.pathname.slice(APP_BASE.length).replace(/^\//, '');
+  }
+  return location.pathname;
+}
+
 let works = [
   { title: '毛茸环球宇宙', author: '油条', image: 'assets/cover-01.webp', likes: 40, category: 'short' },
   { title: '山海经', author: '郭同学AIGC', image: 'assets/cover-02.webp', likes: 58, category: 'video' },
@@ -658,11 +669,13 @@ async function importBackup(file) {
     if (file.size > 20 * 1024 * 1024) throw new Error('备份文件不能超过 20 MB');
     let backup = JSON.parse(await file.text());
     if (backup.format === 'libtv-full-workspace') {
-      const response = await fetch('/api/backup/import', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ backup }),
-      });
-      if (!response.ok) throw new Error('服务端恢复失败');
+      try {
+        const response = await fetch('/api/backup/import', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ backup }),
+        });
+        if (!response.ok) throw new Error('server restore unavailable');
+      } catch { /* Static GitHub Pages mode: continue with browser-local restore. */ }
       const state = backup.state || {};
       backup = { format: 'libtv-replica-backup', version: 1,
         projects: Array.isArray(state.projects) ? state.projects : [],
@@ -1082,8 +1095,9 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   const routes = { home: '/', activity: '/activity', academy: '/academy', challenge: '/activity', plugin: '/plugin', plugins: '/plugin', desktop: '/desktop', mobile: '/mobile', updates: '/feature-updates', 'feature-updates': '/feature-updates', '3d': '/3d-box', '3d-box': '/3d-box' };
   const canonical = page === 'challenge' ? 'activity' : page === 'plugins' ? 'plugin' : page === 'updates' ? 'feature-updates' : page === '3d' ? '3d-box' : page;
   const path = page === 'activity-detail' ? '/activity/' + activityId : page === 'academy-article' ? '/academy/article/' + academyArticleId : routes[page] || '/';
-  if (push && location.pathname !== path) history.pushState({ page: canonical }, '', path);
-  else if (replace && location.pathname !== path) history.replaceState({ page: canonical }, '', path);
+  const currentPath = currentAppPath();
+  if (push && currentPath !== path) history.pushState({ page: canonical }, '', appUrl(path));
+  else if (replace && currentPath !== path) history.replaceState({ page: canonical }, '', appUrl(path));
   const main = document.querySelector('main');
   let outlet = document.querySelector('#public-page');
   if (!outlet) { outlet = document.createElement('main'); outlet.id = 'public-page'; outlet.className = 'public-page'; document.body.insertBefore(outlet, document.querySelector('.red-packet')); }
@@ -1544,22 +1558,24 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('popstate', () => {
+  const routePath = currentAppPath();
   const reverse = { '/':'home','/activity':'activity','/academy':'academy','/plugin':'plugin','/desktop':'desktop','/mobile':'mobile','/feature-updates':'feature-updates','/3d-box':'3d-box' };
-  const eventRoute = location.pathname.match(/^\/activity\/(\d+)$/);
-  const academyArticleRoute = location.pathname.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
+  const eventRoute = routePath.match(/^\/activity\/(\d+)$/);
+  const academyArticleRoute = routePath.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
   if (eventRoute) navigatePublicPage('activity-detail', false, Number(eventRoute[1]));
   else if (academyArticleRoute) navigatePublicPage('academy-article', false, null, academyArticleRoute[1]);
-  else navigatePublicPage(reverse[location.pathname] || 'home', false);
+  else navigatePublicPage(reverse[routePath] || 'home', false);
 });
 
 if (readStore(storageKeys.promo, false)) document.querySelector('.promo').remove();
 setMode(selectedMode);
 setModel(selectedModel, false);
 syncProfileButton();
-if (location.pathname !== '/') {
-  const initialRoute = { '/activity':'activity','/academy':'academy','/plugin':'plugin','/desktop':'desktop','/mobile':'mobile','/feature-updates':'feature-updates','/3d-box':'3d-box' }[location.pathname];
-  const eventRoute = location.pathname.match(/^\/activity\/(\d+)$/);
-  const academyArticleRoute = location.pathname.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
+const initialAppPath = currentAppPath();
+if (initialAppPath !== '/') {
+  const initialRoute = { '/activity':'activity','/academy':'academy','/plugin':'plugin','/desktop':'desktop','/mobile':'mobile','/feature-updates':'feature-updates','/3d-box':'3d-box' }[initialAppPath];
+  const eventRoute = initialAppPath.match(/^\/activity\/(\d+)$/);
+  const academyArticleRoute = initialAppPath.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
   if (eventRoute) navigatePublicPage('activity-detail', false, Number(eventRoute[1]));
   else if (academyArticleRoute) navigatePublicPage('academy-article', false, null, academyArticleRoute[1]);
   else if (initialRoute) navigatePublicPage(initialRoute, false);
