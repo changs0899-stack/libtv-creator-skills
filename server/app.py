@@ -189,17 +189,42 @@ def create_task(db_path: Path, kind: str, payload: dict, status: str = "queued")
     return next(t for t in list_tasks(db_path) if t["id"] == task_id)
 
 
-def update_task(db_path: Path, task_id: str, status: str, result=None, cost: float | None = None) -> dict:
+def update_task(db_path: Path, task_id: str, status: str | None, result=None, cost: float | None = None) -> dict:
     with closing(db_connect(db_path)) as conn:
         row = conn.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
         if not row:
             raise KeyError("task not found")
+        next_status = status or row["status"]
         next_result = json.dumps(result if result is not None else json.loads(row["result"] or "{}"), ensure_ascii=False)
         next_cost = float(cost) if cost is not None else float(row["cost"])
         conn.execute(
             "UPDATE tasks SET status=?, result=?, cost=?, updated_at=? WHERE id=?",
-            (status, next_result, next_cost, now_iso(), task_id),
+            (next_status, next_result, next_cost, now_iso(), task_id),
         )
+        conn.commit()
+    return next(t for t in list_tasks(db_path) if t["id"] == task_id)
+
+
+def transition_task(db_path: Path, task_id: str, action: str) -> dict:
+    allowed = {
+        "retry": ({"failed"}, "queued"),
+        "cancel": ({"queued", "pending_provider"}, "cancelled"),
+    }
+    if action not in allowed:
+        raise ValueError("unsupported task action")
+    source_status, target_status = allowed[action]
+    with closing(db_connect(db_path)) as conn:
+        row = conn.execute("SELECT status FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if not row:
+            raise KeyError("task not found")
+        if row["status"] not in source_status:
+            raise ValueError(f"cannot {action} from {row['status']}")
+        if action == "retry":
+            conn.execute("UPDATE tasks SET status=?, result='{}', updated_at=? WHERE id=?",
+                         (target_status, now_iso(), task_id))
+        else:
+            conn.execute("UPDATE tasks SET status=?, updated_at=? WHERE id=?",
+                         (target_status, now_iso(), task_id))
         conn.commit()
     return next(t for t in list_tasks(db_path) if t["id"] == task_id)
 
@@ -269,7 +294,8 @@ def usage_summary(db_path: Path) -> dict:
     by_kind: dict[str, dict] = {}
     total_cost = 0.0
     audio_seconds = 0.0
-    statuses = {"queued": 0, "running": 0, "completed": 0, "failed": 0, "pending_provider": 0}
+    statuses = {"queued": 0, "running": 0, "completed": 0, "failed": 0,
+                "pending_provider": 0, "cancelled": 0}
     for row in rows:
         kind = row["kind"]
         bucket = by_kind.setdefault(kind, {"total": 0, "completed": 0, "failed": 0, "cost": 0.0})
@@ -435,6 +461,11 @@ class StudioHandler(BaseHTTPRequestHandler):
             if path == "/api/backup/import":
                 counts = import_workspace(self.db_path, body.get("backup") or {})
                 return self._json(200, {"ok": True, "counts": counts})
+            if path.startswith("/api/tasks/") and (path.endswith("/retry") or path.endswith("/cancel")):
+                parts = path.strip("/").split("/")
+                task_id, action = parts[-2], parts[-1]
+                task = transition_task(self.db_path, task_id, action)
+                return self._json(200, {"ok": True, "task": task})
             if path.startswith("/api/tasks/") and path.endswith("/dispatch"):
                 task_id = path.split("/")[-2]
                 tasks = list_tasks(self.db_path)
@@ -488,7 +519,7 @@ class StudioHandler(BaseHTTPRequestHandler):
             body = self._body()
             if path.startswith("/api/tasks/"):
                 task_id = path.rsplit("/", 1)[-1]
-                task = update_task(self.db_path, task_id, str(body.get("status") or "updated"),
+                task = update_task(self.db_path, task_id, body.get("status"),
                                     body.get("result"), body.get("cost"))
                 return self._json(200, {"ok": True, "task": task})
             return self._json(404, {"ok": False, "error": "not_found"})

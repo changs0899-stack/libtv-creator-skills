@@ -122,6 +122,23 @@ class StudioServerTests(unittest.TestCase):
         status, body, _ = self.request("/api/usage/summary")
         self.assertEqual(json.loads(body)["pending_provider"], 1)
 
+    def test_task_retry_cancel_and_cost(self):
+        from server.app import update_task
+        db = Path(self.tmp.name) / "studio.db"
+        status, body, _ = self.request("/api/tasks", "POST", {"kind": "tts.speak", "payload": {"text": "x"}})
+        task_id = json.loads(body)["task"]["id"]
+        update_task(db, task_id, "failed", {"error": "boom"})
+        status, body, _ = self.request(f"/api/tasks/{task_id}/retry", "POST", {})
+        self.assertEqual(json.loads(body)["task"]["status"], "queued")
+        status, body, _ = self.request(f"/api/tasks/{task_id}/cancel", "POST", {})
+        self.assertEqual(json.loads(body)["task"]["status"], "cancelled")
+        status, body, _ = self.request(f"/api/tasks/{task_id}", "PATCH", {"cost": 1.25})
+        updated = json.loads(body)["task"]
+        self.assertEqual(updated["status"], "cancelled")
+        self.assertEqual(updated["cost"], 1.25)
+        status, _, _ = self.request(f"/api/tasks/{task_id}/retry", "POST", {})
+        self.assertEqual(status, 400)
+
     def test_dispatch_pending_task(self):
         from unittest.mock import patch
         status, body, _ = self.request("/api/tasks", "POST", {
