@@ -5,6 +5,11 @@
 - 新增 `GET /api/render-plan/{projectId}` 与导演台“渲染计划”导出：解析每镜本地图片/视频、时长、分辨率、审核状态、统一 FFmpeg 缩放/补边/帧率参数，并列出缺失素材。测试增至 26 项。
 - 已接入真实 FFmpeg 执行：`POST /api/render` 创建 `render.timeline` 任务，worker 逐镜归一化并拼接为 MP4；本机两镜测试输出 2 秒、1080×1920。支持按镜头 note 生成并烧录 SRT、混入项目旁白/BGM；真实 AV 测试返回 `subtitleBurned=True, audio=True`。项目编辑器可填写音频地址，统一 JSON 保留该字段。测试增至 31 项。
 
+## 2026-12-10 泰国发布包
+
+- 项目详情新增“发布包”：YouTube Shorts / TikTok / Reels 规格、泰文标题文案、话题标签、权利/字幕/安全区/CTA 检查，支持保存、复制和导出 TXT；不调用平台上传 API。
+- E2E 验证 3 个平台和泰语标签。
+
 ## 2026-12-09 最终验收
 
 - 25 项测试通过；完整 E2E 通过，技能弹窗增加渲染等待与重试，避免偶发 0 卡。

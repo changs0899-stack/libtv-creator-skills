@@ -79,6 +79,8 @@ try {
   check('review export', reviewed.shots[0].status === 'approved' && reviewed.shots[0].reviewNote === 'ok');
   const report = await value(`reviewReportMarkdown({ title:'Review', storyboard:[{ scene:'S1', seconds:3, reviewStatus:'needs_refilm', reviewNote:'Continuity', generatedImage:'a.png' }] })`);
   check('review report', report.includes('需重拍') && report.includes('Continuity') && report.includes('总镜头：1'));
+  const publish = await value(`buildPublishKit({ title:'Bangkok' })`);
+  check('publish kit', publish.platforms.length === 3 && publish.hashtags.includes('#เยาวราช'));
   const total = await value(`typeof works === 'undefined' ? null : works.length`);
   if (typeof total === 'number') check('showcase merged', total >= 300, `works=${total}`);
 

@@ -420,7 +420,7 @@ function openProject(id) {
       <label class="field-label">画幅比例<select name="aspectRatio"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 · 竖屏短视频</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 · 横屏视频</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 · 方形画面</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 · 竖版海报</option></select></label>
       <div class="project-facts"><span>模式：${project.mode === 'chat' ? '对话创作' : '画布创作'}</span><span>模型：${escapeHTML(project.model)}</span><span>镜头：${project.storyboard?.length || 0}</span><span>状态：${escapeHTML(project.status)}</span></div>
       <div class="project-next-step"><div><strong>导演台 / 分镜</strong><span>${project.storyboard?.length ? `${project.storyboard.length} 个镜头 · 可继续编辑` : '把创作描述整理成镜头草案'}</span></div><div><button class="secondary-action" type="button" data-generate-board="${escapeHTML(project.id)}">${project.storyboard?.length ? '重新生成草案' : '生成分镜草案'}</button><button class="primary-action" type="button" data-open-director="${escapeHTML(project.id)}">打开导演台</button><a class="secondary-action framecraft-link" target="_blank" rel="noopener" href="${escapeHTML('libtv-studio/index.html?title=' + encodeURIComponent(project.title) + '&prompt=' + encodeURIComponent(project.prompt || '') + '&aspect=' + encodeURIComponent(project.aspectRatio || '9:16'))}">Framecraft 制作台 ↗</a></div></div>
-      <div class="dialog-actions spread"><button class="danger-action" type="button" data-delete-project="${escapeHTML(project.id)}">删除项目</button><div><button class="secondary-action" type="button" data-export-unified>导出 project.json</button><button class="secondary-action" type="button" data-load-project="${escapeHTML(project.id)}">载入创作区</button><button class="primary-action" type="submit">保存</button></div></div>
+      <div class="dialog-actions spread"><button class="danger-action" type="button" data-delete-project="${escapeHTML(project.id)}">删除项目</button><div><button class="secondary-action" type="button" data-publish-kit="${escapeHTML(project.id)}">发布包</button><button class="secondary-action" type="button" data-export-unified>导出 project.json</button><button class="secondary-action" type="button" data-load-project="${escapeHTML(project.id)}">载入创作区</button><button class="primary-action" type="submit">保存</button></div></div>
     </form>`, () => {
     const form = dialogContent.querySelector('[data-project-form]');
     form.addEventListener('submit', (event) => {
@@ -469,6 +469,7 @@ function openProject(id) {
       saveProjects();
       openDirectorBoard(project.id);
     });
+    dialogContent.querySelector('[data-publish-kit]').addEventListener('click', () => openPublishKit(project.id));
     dialogContent.querySelector('[data-export-unified]').addEventListener('click', () => {
       project.title = String(new FormData(form).get('title')).trim() || '未命名创作';
       project.prompt = String(new FormData(form).get('prompt')).trim();
@@ -1100,6 +1101,64 @@ async function importBackup(file) {
   } catch (error) {
     showToast(`无法导入备份：${error.message}`);
   }
+}
+
+function buildPublishKit(project) {
+  const saved = project.publishKit || {};
+  return {
+    title: saved.title || `${project.title} | AI Short Film`,
+    caption: saved.caption || 'สร้างด้วย LibTV · เรื่องสั้น AI บรรยายไทย',
+    hashtags: saved.hashtags || '#LibTV #AIภาพยนตร์ #หนังสั้น #เที่ยวไทย #เยาวราช #Shorts',
+    platforms: [
+      { id: 'youtube', name: 'YouTube Shorts', spec: '1080×1920 · 9:16 · #Shorts' },
+      { id: 'tiktok', name: 'TikTok', spec: '1080×1920 · 9:16 · 安全区/字幕检查' },
+      { id: 'reels', name: 'Instagram Reels', spec: '1080×1920 · 9:16 · 封面与 CTA' },
+    ],
+    checks: saved.checks || { rights: false, subtitles: true, safeZone: false, cta: false },
+  };
+}
+
+function openPublishKit(id) {
+  const project = projects.find((item) => item.id === id);
+  if (!project) return;
+  const kit = buildPublishKit(project);
+  showDialog('泰国平台发布包', `
+    <div class="publish-kit">
+      <p class="dialog-lead">用于 YouTube Shorts、TikTok 和 Instagram Reels 的发布前准备；不会自动上传或调用平台账号。</p>
+      <label class="field-label">标题<input name="title" value="${escapeHTML(kit.title)}" maxlength="100" /></label>
+      <label class="field-label">泰文文案<textarea name="caption" rows="3">${escapeHTML(kit.caption)}</textarea></label>
+      <label class="field-label">话题标签<input name="hashtags" value="${escapeHTML(kit.hashtags)}" /></label>
+      <div class="publish-platforms">${kit.platforms.map((platform) => `<article><strong>${platform.name}</strong><span>${platform.spec}</span></article>`).join('')}</div>
+      <div class="publish-checks">
+        ${[['rights', '素材、音乐、声音与肖像权已确认'], ['subtitles', '泰文字幕已校对'], ['safeZone', '标题/字幕避开平台 UI 安全区'], ['cta', '结尾 CTA 与封面已检查']].map(([key, label]) => `<label><input type="checkbox" data-publish-check="${key}" ${kit.checks[key] ? 'checked' : ''} /> ${label}</label>`).join('')}
+      </div>
+      <div class="dialog-actions spread"><button class="secondary-action" data-export-publish>导出发布文本</button><div><button class="secondary-action" data-copy-publish>复制文案</button><button class="primary-action" data-save-publish>保存发布包</button></div></div>
+    </div>`, () => {
+    const readKit = () => ({
+      title: dialogContent.querySelector('[name="title"]').value.trim(),
+      caption: dialogContent.querySelector('[name="caption"]').value.trim(),
+      hashtags: dialogContent.querySelector('[name="hashtags"]').value.trim(),
+      checks: Object.fromEntries([...dialogContent.querySelectorAll('[data-publish-check]')].map((box) => [box.dataset.publishCheck, box.checked])),
+    });
+    dialogContent.querySelector('[data-save-publish]').addEventListener('click', () => {
+      project.publishKit = readKit();
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      showToast('发布包已保存在项目中。');
+    });
+    const text = () => {
+      const value = readKit();
+      return `${value.title}\n\n${value.caption}\n\n${value.hashtags}`;
+    };
+    dialogContent.querySelector('[data-copy-publish]').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); showToast('标题、文案和标签已复制。'); }
+      catch { showToast('浏览器未允许剪贴板，请使用导出发布文本。'); }
+    });
+    dialogContent.querySelector('[data-export-publish]').addEventListener('click', () => {
+      downloadTextFile(`publish-${project.id}.txt`, text(), 'text/plain;charset=utf-8');
+      showToast('发布文本已导出。');
+    });
+  });
 }
 
 function openLogin() {
