@@ -58,6 +58,8 @@ class WorkerTests(unittest.TestCase):
         shot = projects[0]["storyboard"][0]
         self.assertEqual(shot["generationStatus"], "image_ready")
         self.assertEqual(shot["generatedImage"], artifact["artifactUrl"])
+        self.assertEqual(len(shot["imageVersions"]), 1)
+        self.assertEqual(shot["imageVersions"][0]["taskId"], task["id"])
         self.assertIn(task["id"], shot["assetIds"])
 
     def test_unknown_kind_fails(self):

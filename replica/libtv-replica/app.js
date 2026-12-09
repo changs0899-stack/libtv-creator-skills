@@ -165,6 +165,8 @@ function toUnifiedProject(project) {
     referenceIds: Array.isArray(shot.referenceIds) ? shot.referenceIds : [],
     imagePrompt: shot.imagePrompt || shot.visual || '',
     videoPrompt: shot.videoPrompt || [shot.movement, shot.visual].filter(Boolean).join('；'),
+    generatedImage: shot.generatedImage || '',
+    imageVersions: shot.imageVersions || [],
     status: 'draft',
     assetIds: Array.isArray(shot.assetIds) ? shot.assetIds : [],
   }));
@@ -615,6 +617,8 @@ function unifiedToLocalProject(data) {
       visual: shot.visual || shot.imagePrompt || '', shotSize: shot.shotSize || '',
       movement: shot.cameraMove || '', seconds: Number(shot.durationSec) || 3,
       note: shot.sfx || '', imagePrompt: shot.imagePrompt || '', videoPrompt: shot.videoPrompt || '',
+      generatedImage: shot.generatedImage || '', imageUrl: shot.imageUrl || shot.generatedImage || '',
+      imageVersions: shot.imageVersions || [], generationStatus: shot.generationStatus || '',
     })),
   };
 }
@@ -682,7 +686,8 @@ function openDirectorBoard(id) {
   const cards = project.storyboard.map((shot, index) => `
     <article class="shot-card" data-shot-card="${index}">
       <header class="shot-card-header"><div class="shot-number">${String(index + 1).padStart(2, '0')}</div><div class="shot-card-title"><strong>镜头 ${index + 1}</strong><span>${Math.max(1, Number(shot.seconds) || 1)} 秒</span></div><div class="shot-order"><button type="button" aria-label="上移镜头" data-move-shot="${index}" data-direction="-1" ${index === 0 ? 'disabled' : ''}>↑</button><button type="button" aria-label="下移镜头" data-move-shot="${index}" data-direction="1" ${index === project.storyboard.length - 1 ? 'disabled' : ''}>↓</button><button type="button" class="shot-delete" aria-label="删除镜头" data-delete-shot="${index}">×</button></div></header>
-      ${shot.generatedImage ? `<a class="shot-generated-preview" href="${escapeHTML(shot.generatedImage)}" target="_blank" rel="noopener"><img src="${escapeHTML(shot.generatedImage)}" alt="镜头 ${index + 1} 生成图" loading="lazy"><span>已生成 · 点击查看原图</span></a>` : ''}
+      ${shot.generatedImage ? `<a class="shot-generated-preview" href="${escapeHTML(shot.generatedImage)}" target="_blank" rel="noopener"><img src="${escapeHTML(shot.generatedImage)}" alt="镜头 ${index + 1} 生成图" loading="lazy"><span>当前版本 · 点击查看原图</span></a>` : ''}
+      ${(shot.imageVersions || []).length > 1 ? `<label class="field-label shot-version-label">历史版本<select data-shot-image-version="${index}">${shot.imageVersions.slice().reverse().map((version, reverseIndex) => `<option value="${escapeHTML(version.url)}" ${version.url === shot.generatedImage ? 'selected' : ''}>v${shot.imageVersions.length - reverseIndex} · ${escapeHTML(String(version.createdAt || '').slice(0, 16).replace('T', ' '))}</option>`).join('')}</select></label>` : ''}
       <div class="shot-fields">
         <label class="field-label">段落 / 情绪<input data-shot-index="${index}" data-shot-field="scene" maxlength="80" value="${escapeHTML(shot.scene || '')}" /></label>
         <label class="field-label">画面描述<textarea data-shot-index="${index}" data-shot-field="visual" rows="3" placeholder="主体、动作、环境、光线">${escapeHTML(shot.visual || '')}</textarea></label>
@@ -718,6 +723,15 @@ function openDirectorBoard(id) {
         persist();
       });
     });
+    dialogContent.querySelectorAll('[data-shot-image-version]').forEach((select) => select.addEventListener('change', () => {
+      const shot = project.storyboard[Number(select.dataset.shotImageVersion)];
+      shot.generatedImage = select.value;
+      shot.imageUrl = select.value;
+      shot.generationStatus = 'image_ready';
+      persist();
+      openDirectorBoard(project.id);
+      showToast('已切换镜头当前图片版本。');
+    }));
     dialogContent.querySelector('#board-aspect').addEventListener('change', (event) => { project.aspectRatio = event.target.value; persist(); });
     dialogContent.querySelector('[data-add-shot]').addEventListener('click', () => {
       project.storyboard.push(createShot(project.storyboard.length));

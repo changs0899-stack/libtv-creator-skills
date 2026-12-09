@@ -208,6 +208,9 @@ def link_image_to_project(db_path: Path, task: dict, result: dict) -> None:
             asset_ids = shot.setdefault("assetIds", [])
             if task["id"] not in asset_ids:
                 asset_ids.append(task["id"])
+            versions = shot.setdefault("imageVersions", [])
+            versions.append({"url": image_url, "taskId": task["id"], "createdAt": now_iso()})
+            shot["imageVersions"] = versions[-12:]
             shot["generatedImage"] = image_url
             shot["imageUrl"] = image_url
             shot["generationStatus"] = "image_ready"

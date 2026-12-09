@@ -18,6 +18,7 @@
 - FAL 图片完成后自动下载归档，按文件头识别 JPG/PNG/WebP/GIF，并通过 `/api/artifacts/` 提供；任务中心优先显示本地图片，可一键存入 IndexedDB 素材库并同步元数据。归档失败保留远程 URL，不影响任务完成状态。
 - 图像任务完成后按 `projectId/shotId` 回写 `app_state.projects`：镜头保存 generatedImage、任务资产 ID 和 `image_ready` 状态；导演台显示生成图缩略图。测试覆盖回写与项目更新时间。
 - 新增“图生视频”批量入口，只挑选已有首帧的镜头，携带 firstFrameUrl/imageUrl 并保留原始镜号；视频执行器未注册时分发 API 返回明确错误，任务保持 `pending_provider`。后端测试增至 24 项。
+- 镜头图片新增最多 12 个历史版本，记录 URL、任务 ID 和时间；导演台可切换当前版本，统一 project.json 与导回流程保留 generatedImage/imageVersions。
 
 ## 2026-12-06 回归状态
 
