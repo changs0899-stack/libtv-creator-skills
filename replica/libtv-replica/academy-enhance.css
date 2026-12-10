@@ -36,6 +36,19 @@
   body.public-route:has(.plugin-steps) .topbar{left:240px;width:calc(100% - 240px)}
   body.public-route:has(.academy-course) #public-page,
   body.public-route:has(.plugin-steps) #public-page{margin-left:240px}
+  body.public-route:has(.activity-grid) #public-page{padding:0 20px 60px}
+  body.public-route:has(.activity-grid) .public-back,
+  body.public-route:has(.activity-grid) .public-hero .public-eyebrow{display:none}
+  body.public-route:has(.activity-grid) .public-hero{padding:0;margin:0 0 16px;background:none;border:0;min-height:0}
+  body.public-route:has(.activity-grid) .public-hero h1{margin:0;font-size:24px;line-height:32px}
+  body.public-route:has(.activity-grid) .public-hero p{display:none}
+  body.public-route:has(.activity-grid) .activity-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  body.public-route:has(.activity-grid) .activity-card{gap:12px;border-radius:12px}
+  body.public-route:has(.activity-grid) .activity-art{height:auto;aspect-ratio:16/9}
+  body.public-route:has(.activity-grid) .activity-copy{padding:0 8px 8px;min-height:33px}
+  body.public-route:has(.activity-grid) .activity-copy h2{margin:0;font-size:14px;line-height:21px}
+  body.public-route:has(.activity-grid) .activity-copy button{display:none}
+  body.public-route:has(.activity-grid) .activity-copy p{display:none}
   body.public-route:has(.desktop-hero) .sidebar{display:none}
   body.public-route:has(.desktop-hero) .topbar{left:0;width:100%}
   body.public-route:has(.desktop-hero) #public-page{margin-left:0;width:100%}

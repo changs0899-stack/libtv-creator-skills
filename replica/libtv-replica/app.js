@@ -1926,7 +1926,11 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   window.scrollTo({ top: 0, behavior: 'smooth' });
   outlet.querySelectorAll('[data-public-action="login-required"]').forEach((button) => button.addEventListener('click', openLogin));
   outlet.querySelectorAll('[data-public-action="download-not-installed"]').forEach((button) => button.addEventListener('click', () => showToast('本地复刻不提供原站安装包下载。')));
-  outlet.querySelectorAll('[data-activity-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('activity-detail', true, Number(button.dataset.activityId))));
+  outlet.querySelectorAll('[data-activity-id]').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); navigatePublicPage('activity-detail', true, Number(button.dataset.activityId)); }));
+  outlet.querySelectorAll('.activity-card').forEach((card) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => card.querySelector('[data-activity-id]')?.click());
+  });
   outlet.querySelectorAll('[data-tutorial-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy-article', true, null, button.dataset.tutorialId)));
   outlet.querySelectorAll('[data-award-video]').forEach((button) => button.addEventListener('click', () => openVideoDialog(button.dataset.awardTitle, button.dataset.awardVideo, button.dataset.awardCover)));
   outlet.querySelector('[data-event-back]')?.addEventListener('click', () => navigatePublicPage('challenge'));
