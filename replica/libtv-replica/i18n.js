@@ -69,45 +69,109 @@
       '搜索创作精选': 'ค้นหาผลงาน',
     },
   };
+  const EXTRA = window.LIBTV_I18N_EXTRA || {};
+  Object.entries(EXTRA).forEach(([code, pack]) => {
+    DICT[code] = Object.assign(DICT[code] || {}, pack.exact || {}, pack.messages || {});
+    PLACEHOLDERS[code] = Object.assign(PLACEHOLDERS[code] || {}, pack.exact || {});
+  });
+  const PATTERNS = Object.fromEntries(Object.entries(EXTRA).map(([code, pack]) => [code, pack.patterns || []]));
+  const CJK = /[㐀-鿿]/;
+  const EDGE = /^([^\p{L}\p{N}「《“"(（]*)([\s\S]*?)([\s↗›»→…]*)$/u;
+  const SEPARATORS = [' · ', '｜', ' | ', '丨'];
   const originals = new WeakMap();
+  const attrOriginals = new WeakMap();
   let lang = localStorage.getItem('libtv-replica:lang') || 'zh';
 
-  function translateTextNode(node) {
-    if (!originals.has(node)) originals.set(node, node.nodeValue);
-    const source = originals.get(node);
-    const key = source.trim();
-    if (!key) return;
-    const table = DICT[lang] || {};
-    if (table[key]) {
-      const lead = source.match(/^\s*/)[0];
-      const tail = source.match(/\s*$/)[0];
-      node.nodeValue = lead + table[key] + tail;
-    } else if (lang === 'zh') {
-      node.nodeValue = source;
+  function lookup(key, depth = 0) {
+    if (!key) return null;
+    const table = { ...(PLACEHOLDERS[lang] || {}), ...(DICT[lang] || {}) };
+    if (table[key]) return table[key];
+    for (const [re, rep] of PATTERNS[lang] || []) {
+      if (re.test(key)) {
+        const out = key.replace(re, rep);
+        return (CJK.test(out) && depth < 2 && out !== key && lookup(out, depth + 1)) || out;
+      }
     }
+    if (key.endsWith('…') && key.length > 12) {
+      const stem = key.slice(0, -1);
+      const full = Object.keys(table).find((k) => k.startsWith(stem));
+      if (full) { const th = table[full]; return th.length > stem.length + 8 ? th.slice(0, stem.length + 8) + '…' : th; }
+    }
+    if (depth > 2) return null;
+    const edge = key.match(EDGE);
+    if (edge && (edge[1] || edge[3]) && edge[2] && edge[2] !== key) {
+      const core = lookup(edge[2].trim(), depth + 1);
+      if (core) return edge[1] + core + edge[3];
+    }
+    for (const sep of SEPARATORS) {
+      if (!key.includes(sep)) continue;
+      const parts = key.split(sep);
+      const done = parts.map((part) => (CJK.test(part) ? lookup(part.trim(), depth + 1) : part));
+      if (done.every((part) => part !== null)) return done.join(sep);
+    }
+    return null;
+  }
+
+  function translate(text) {
+    if (lang === 'zh' || !text || !CJK.test(text)) return text;
+    const key = text.trim();
+    const hit = lookup(key);
+    if (!hit) return text;
+    return text.match(/^\s*/)[0] + hit + text.match(/\s*$/)[0];
+  }
+  window.libtvT = translate;
+
+  let writing = false;
+  function translateTextNode(node) {
+    const current = node.nodeValue;
+    const known = originals.get(node);
+    if (!known || (current !== known.source && current !== known.shown)) {
+      originals.set(node, { source: current, shown: current });
+    }
+    const entry = originals.get(node);
+    const next = lang === 'zh' ? entry.source : translate(entry.source);
+    entry.shown = next;
+    if (next !== current) { writing = true; node.nodeValue = next; writing = false; }
+  }
+
+  const ATTRS = ['placeholder', 'title', 'aria-label'];
+  function translateAttrs(el) {
+    let store = attrOriginals.get(el);
+    if (!store) { store = {}; attrOriginals.set(el, store); }
+    ATTRS.forEach((name) => {
+      if (!el.hasAttribute(name)) return;
+      const current = el.getAttribute(name);
+      const known = store[name];
+      if (!known || (current !== known.source && current !== known.shown)) store[name] = { source: current, shown: current };
+      const next = lang === 'zh' ? store[name].source : translate(store[name].source);
+      store[name].shown = next;
+      if (next !== current) { writing = true; el.setAttribute(name, next); writing = false; }
+    });
   }
 
   function apply(root = document.body) {
-    if (lang !== 'zh') {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(translateTextNode);
-    }
-    if (lang === 'zh') {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        if (originals.has(node)) node.nodeValue = originals.get(node);
-      }
-    }
-    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
-      if (!el.dataset.zhPlaceholder) el.dataset.zhPlaceholder = el.placeholder;
-      const source = el.dataset.zhPlaceholder;
-      el.placeholder = (PLACEHOLDERS[lang] || {})[source] || source;
+    if (!root) return;
+    if (root.nodeType === Node.TEXT_NODE) { translateTextNode(root); return; }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => (node.parentElement?.closest('script,style,#lang-select,[translate=no]')
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(translateTextNode);
+    if (root.nodeType === Node.ELEMENT_NODE) {
+      [root, ...root.querySelectorAll('[placeholder],[title],[aria-label]')].forEach((el) => {
+        if (el.matches?.('[placeholder],[title],[aria-label]')) translateAttrs(el);
+      });
+    }
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
   }
+
+  // Native dialogs (confirm / prompt / alert) are not part of the DOM.
+  ['confirm', 'prompt', 'alert'].forEach((name) => {
+    const native = window[name].bind(window);
+    window[name] = (message, ...rest) => native(translate(String(message ?? '')), ...rest);
+  });
 
   function injectSelector() {
     const actions = document.querySelector('.top-actions');
@@ -129,13 +193,16 @@
     injectSelector();
     apply();
     const observer = new MutationObserver((mutations) => {
-      if (lang === 'zh') return;
+      if (writing || lang === 'zh') return;
       for (const m of mutations) {
-        m.addedNodes.forEach((node) => {
-          if (node.nodeType === Node.ELEMENT_NODE) apply(node);
+        if (m.type === 'characterData') translateTextNode(m.target);
+        else if (m.type === 'attributes') translateAttrs(m.target);
+        else m.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) apply(node);
         });
       }
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRS });
   });
 })();

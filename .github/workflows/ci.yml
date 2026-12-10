@@ -32,6 +32,8 @@ jobs:
           for f in replica/libtv-replica/*.js replica/libtv-replica/libtv-studio/*.js; do node --check "$f"; done
       - name: Functional audit (server/worker/FFmpeg pipeline + browser E2E)
         run: python scripts/audit_coverage.py
+      - name: Thai UI has no untranslated Chinese
+        run: python scripts/i18n_audit.py --lang th --strict
 
   docker:
     runs-on: ubuntu-latest
