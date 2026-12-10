@@ -222,6 +222,7 @@ function toUnifiedProject(project) {
     index: index + 1,
     sceneId: shot.scene || '',
     durationSec: Math.min(30, Math.max(0.5, Number(shot.seconds) || 3)),
+    trimStart: Math.max(0, Number(shot.trimStart) || 0),
     shotSize: shot.shotSize || '',
     cameraMove: shot.movement || '',
     visual: shot.visual || '',
@@ -808,6 +809,7 @@ function unifiedToLocalProject(data) {
       id: shot.id || newId(), scene: shot.sceneId || `段落 ${index + 1}`,
       visual: shot.visual || shot.imagePrompt || '', shotSize: shot.shotSize || '',
       movement: shot.cameraMove || '', seconds: Number(shot.durationSec) || 3,
+      trimStart: Number(shot.trimStart) || 0,
       cameraPreset: shot.cameraPreset || null,
       note: shot.sfx || '', imagePrompt: shot.imagePrompt || '', videoPrompt: shot.videoPrompt || '',
       generatedImage: shot.generatedImage || '', imageUrl: shot.imageUrl || shot.generatedImage || '',
@@ -941,7 +943,7 @@ function openDirectorBoard(id) {
       <div class="shot-fields">
         <label class="field-label">段落 / 情绪<input data-shot-index="${index}" data-shot-field="scene" maxlength="80" value="${escapeHTML(shot.scene || '')}" /></label>
         <label class="field-label">画面描述<textarea data-shot-index="${index}" data-shot-field="visual" rows="3" placeholder="主体、动作、环境、光线">${escapeHTML(shot.visual || '')}</textarea></label>
-        <div class="shot-specs"><label class="field-label">景别<select data-shot-index="${index}" data-shot-field="shotSize">${['大远景', '远景', '全景', '中景', '近景', '特写'].map((option) => `<option ${shot.shotSize === option ? 'selected' : ''}>${option}</option>`).join('')}</select></label><label class="field-label">时长（秒）<input data-shot-index="${index}" data-shot-field="seconds" type="number" min="1" max="30" value="${Math.min(30, Math.max(1, Number(shot.seconds) || 1))}" /></label></div>
+        <div class="shot-specs"><label class="field-label">素材入点（秒）<input data-shot-index="${index}" data-shot-field="trimStart" type="number" min="0" step="0.1" value="${Number(shot.trimStart) || 0}" /></label><label class="field-label">景别<select data-shot-index="${index}" data-shot-field="shotSize">${['大远景', '远景', '全景', '中景', '近景', '特写'].map((option) => `<option ${shot.shotSize === option ? 'selected' : ''}>${option}</option>`).join('')}</select></label><label class="field-label">时长（秒）<input data-shot-index="${index}" data-shot-field="seconds" type="number" min="1" max="30" value="${Math.min(30, Math.max(1, Number(shot.seconds) || 1))}" /></label></div>
         <label class="field-label">运镜<input data-shot-index="${index}" data-shot-field="movement" maxlength="80" value="${escapeHTML(shot.movement || '')}" placeholder="固定、推近、跟拍…" /></label>
         <button class="secondary-action shot-camera-apply" type="button" data-apply-camera="${index}">${shot.cameraPreset ? `3D 已关联 · ${escapeHTML(shot.cameraPreset.lens)} · 点击更换` : '应用 3D 机位'}</button>
         <label class="field-label">参考素材<select data-shot-index="${index}" data-shot-field="assetId"><option value="">不关联素材</option>${shot.assetId && !attachedAssets.some((asset) => asset.id === shot.assetId) ? '<option value="" disabled>原素材不在此浏览器</option>' : ''}${assetOptions.replace(`value="${escapeHTML(shot.assetId || '')}"`, `value="${escapeHTML(shot.assetId || '')}" selected`)}</select></label>
@@ -966,7 +968,7 @@ function openDirectorBoard(id) {
       field.addEventListener('input', () => {
         const index = Number(field.dataset.shotIndex);
         const name = field.dataset.shotField;
-        project.storyboard[index][name] = name === 'seconds' ? Math.min(30, Math.max(1, Number(field.value) || 1)) : field.value;
+        project.storyboard[index][name] = name === 'seconds' ? Math.min(30, Math.max(1, Number(field.value) || 1)) : name === 'trimStart' ? Math.max(0, Number(field.value) || 0) : field.value;
         if (name === 'seconds') {
           field.value = String(project.storyboard[index].seconds);
           field.closest('.shot-card').querySelector('.shot-card-title span').textContent = `${project.storyboard[index].seconds} 秒`;

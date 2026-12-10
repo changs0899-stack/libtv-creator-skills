@@ -19,6 +19,13 @@ class FFmpegCommandTests(unittest.TestCase):
         self.assertIn("yuv420p", cmd)
         self.assertEqual(cmd[-1], "out.mp4")
 
+    def test_video_trim_start(self):
+        shot = {"kind": "video", "localPath": "in.mp4", "durationSec": 3, "trimStart": 2.5,
+                "videoFilter": "scale=1080:1920,fps=30,format=yuv420p"}
+        cmd = segment_command("ffmpeg", shot, Path("out.mp4"), 30)
+        self.assertIn("-ss", cmd)
+        self.assertEqual(cmd[cmd.index("-ss") + 1], "2.5")
+
     def test_missing_media_blocks_render(self):
         with tempfile.TemporaryDirectory() as tmp:
             plan = build_render_plan({"id": "p", "aspectRatio": "9:16", "storyboard": [{"seconds": 2}]}, Path(tmp))

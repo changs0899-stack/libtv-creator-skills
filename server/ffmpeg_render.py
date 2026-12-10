@@ -28,6 +28,9 @@ def segment_command(ffmpeg: str, shot: dict, output: Path, fps: int) -> list[str
     ]
     if shot["kind"] == "image":
         return [ffmpeg, "-y", "-loop", "1", "-i", source, "-t", str(shot["durationSec"])] + common[4:]
+    trim_start = float(shot.get("trimStart") or 0)
+    if trim_start > 0:
+        return [ffmpeg, "-y", "-ss", str(trim_start), "-i", source] + common[4:]
     return common
 
 
