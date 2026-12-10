@@ -1132,8 +1132,21 @@ function updateBoardTotals(project) {
 
 function renderHistory() {
   const list = historyEntries.length ? historyEntries.map((entry, index) => `
-    <button class="history-row" data-history-index="${index}"><span class="history-mode">${entry.mode === 'chat' ? '✧' : '▦'}</span><span class="history-copy"><strong>${escapeHTML(entry.prompt || '空白创作')}</strong><small>${escapeHTML(entry.model)} · ${dateLabel(entry.createdAt)}</small></span><span class="history-arrow">↗</span></button>`).join('') : '<div class="empty-state"><span class="empty-icon">◷</span><strong>暂无创作记录</strong><p>提交创作描述后，这里会保留本地记录。</p></div>';
-  showDialog('创作记录', `<div class="history-list">${list}</div><div class="panel-footnote">最多保留最近 30 条 · 仅保存在本机</div>`, () => {
+    <button class="history-row" data-history-index="${index}" data-history-mode="${escapeHTML(entry.mode || 'canvas')}" data-history-search="${escapeHTML(`${entry.prompt || ''} ${entry.model || ''} ${(entry.attachmentNames || []).join(' ')}`.toLowerCase())}"><span class="history-mode">${entry.mode === 'chat' ? '✧' : '▦'}</span><span class="history-copy"><strong>${escapeHTML(entry.prompt || '空白创作')}</strong><small>${escapeHTML(entry.model)} · ${dateLabel(entry.createdAt)}${entry.attachmentNames?.length ? ` · ${entry.attachmentNames.length} 个附件` : ''}</small></span><span class="history-arrow">↗</span></button>`).join('') : '<div class="empty-state"><span class="empty-icon">◷</span><strong>暂无创作记录</strong><p>提交创作描述后，这里会保留本地记录。</p></div>';
+  showDialog('创作记录', `<div class="asset-tools"><input id="history-search" type="search" placeholder="搜索提示词、模型或附件" aria-label="搜索创作记录" /><select id="history-mode" aria-label="创作模式"><option value="all">全部模式</option><option value="canvas">画布创作</option><option value="chat">对话创作</option></select></div><div class="history-list">${list}</div><div class="academy-empty history-filter-empty" hidden>没有匹配的创作记录。</div><div class="panel-footnote">最多保留最近 30 条 · 仅保存在本机</div>`, () => {
+    const applyHistoryFilter = () => {
+      const query = dialogContent.querySelector('#history-search').value.trim().toLowerCase();
+      const mode = dialogContent.querySelector('#history-mode').value;
+      let visible = 0;
+      dialogContent.querySelectorAll('[data-history-index]').forEach((row) => {
+        const show = (!query || row.dataset.historySearch.includes(query)) && (mode === 'all' || row.dataset.historyMode === mode);
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+      dialogContent.querySelector('.history-filter-empty').hidden = visible > 0 || !historyEntries.length;
+    };
+    dialogContent.querySelector('#history-search').addEventListener('input', applyHistoryFilter);
+    dialogContent.querySelector('#history-mode').addEventListener('change', applyHistoryFilter);
     dialogContent.querySelectorAll('[data-history-index]').forEach((button) => button.addEventListener('click', () => {
       const entry = historyEntries[Number(button.dataset.historyIndex)];
       promptField.value = entry.prompt;
