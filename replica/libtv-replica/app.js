@@ -2289,6 +2289,14 @@ function setupAcademyTools(root) {
       badge.textContent = '已完成 ✓';
       card.prepend(badge);
     }
+    const practice = readPracticeState(article.articleId);
+    const practiceCount = practice.filter(Boolean).length;
+    if (practiceCount) {
+      const practiceBadge = document.createElement('span');
+      practiceBadge.className = 'academy-practice-badge';
+      practiceBadge.textContent = `跟练 ${practiceCount}/6`;
+      card.prepend(practiceBadge);
+    }
   });
 
   const empty = document.createElement('div');
@@ -2344,8 +2352,12 @@ function setupAcademyTools(root) {
   });
 
   const doneCount = articles.filter((article) => readAcademyProgress()[article.articleId]?.done).length;
+  const practiceDoneCount = articles.filter((article) => {
+    const state = readPracticeState(article.articleId);
+    return state.length === 6 && state.every(Boolean);
+  }).length;
   const progressSummary = tools.querySelector('.academy-progress-summary');
-  if (progressSummary) progressSummary.textContent = `已完成 ${doneCount} / ${articles.length}`;
+  if (progressSummary) progressSummary.textContent = `已读 ${doneCount} / ${articles.length} · 跟练 ${practiceDoneCount} / ${articles.length}`;
 
   root.querySelectorAll('[data-course-tab]').forEach((button) => {
     button.addEventListener('click', () => {

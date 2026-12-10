@@ -95,7 +95,7 @@
 .secondary-practice-link{background:#ffffff0c!important;color:#ddd!important;border:1px solid #ffffff18;margin-left:6px}.practice-checklist{display:grid;gap:11px}.practice-progress{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}.practice-progress b{font-size:28px;color:#08c5e8}.practice-progress span{color:#888;font-size:11px}.practice-checklist label{display:flex;gap:9px;align-items:center;padding:10px 12px;border-radius:9px;background:#1d1d1d;color:#bbb;font-size:12px}.practice-checklist input{width:15px;height:15px}.practice-checklist .dialog-actions{margin-top:8px}
 .academy-progress-summary{color:#8fddea;font-size:11px;white-space:nowrap}
 .tutorial-card.completed{outline:1px solid #08c5e855}
-.academy-done-badge{position:absolute;z-index:2;top:10px;right:10px;padding:4px 8px;border-radius:12px;background:#08c5e8;color:#071317;font-size:10px;font-weight:700}
+.academy-practice-badge{position:absolute;z-index:2;top:38px;right:10px;padding:3px 7px;border-radius:11px;background:#17364a;color:#74d7ff;font-size:9px}.academy-done-badge{position:absolute;z-index:2;top:10px;right:10px;padding:4px 8px;border-radius:12px;background:#08c5e8;color:#071317;font-size:10px;font-weight:700}
 .academy-practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 34px 28px;border-top:1px solid #ffffff12;background:#171717}
 .academy-practice-card{padding:17px;border:1px solid #ffffff12;border-radius:14px;background:#1d1d1d}
 .academy-practice-card h3{margin:9px 0 7px;font-size:16px}.academy-practice-card p{margin:0 0 13px;color:#999;font-size:12px;line-height:1.7}

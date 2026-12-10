@@ -123,8 +123,16 @@
   const EDGE = /^([^\p{L}\p{N}「《“"(（]*)([\s\S]*?)([\s↗›»→…]*)$/u;
   const SEPARATORS = [' · ', '｜', ' | ', '丨'];
   const REGEX = {
-    en: [[/^AI Editor：已连接 · (\d+) tools$/, 'AI Editor connected · $1 tools']],
-    th: [[/^AI Editor：已连接 · (\d+) tools$/, 'AI Editor เชื่อมต่อแล้ว · $1 เครื่องมือ']],
+    en: [
+      [/^AI Editor：已连接 · (\d+) tools$/, 'AI Editor connected · $1 tools'],
+      [/^已读 (\d+) \/ (\d+) · 跟练 (\d+) \/ (\d+)$/, 'Read $1/$2 · Practice $3/$4'],
+      [/^跟练 (\d+)\/6$/, 'Practice $1/6'],
+    ],
+    th: [
+      [/^AI Editor：已连接 · (\d+) tools$/, 'AI Editor เชื่อมต่อแล้ว · $1 เครื่องมือ'],
+      [/^已读 (\d+) \/ (\d+) · 跟练 (\d+) \/ (\d+)$/, 'อ่าน $1/$2 · ฝึก $3/$4'],
+      [/^跟练 (\d+)\/6$/, 'ฝึก $1/6'],
+    ],
   };
   Object.entries(REGEX).forEach(([code, rules]) => {
     PATTERNS[code] = [...(PATTERNS[code] || []), ...rules];
