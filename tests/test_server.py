@@ -110,12 +110,67 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertGreaterEqual(json.loads(body)["counts"]["state"], 1)
 
+    def _render_project(self, review="approved"):
+        from unittest.mock import patch
+        art = Path(self.tmp.name) / "artifacts"
+        art.mkdir(exist_ok=True)
+        (art / "a.png").write_bytes(b"png")
+        project = {"id": "p1", "storyboard": [{"id": "s1", "seconds": 2, "generatedImage": "/api/artifacts/a.png",
+                                                "reviewStatus": review}]}
+        self.request("/api/state/projects", "PUT", {"value": [project]})
+        return patch("server.app.ARTIFACT_DIR", art)
+
     def test_render_endpoint_creates_queue_task(self):
-        status, body, _ = self.request("/api/render", "POST", {"projectId": "p1"})
+        with self._render_project():
+            status, body, _ = self.request("/api/render", "POST", {"projectId": "p1"})
         self.assertEqual(status, 201)
         task = json.loads(body)["task"]
         self.assertEqual(task["kind"], "render.timeline")
         self.assertEqual(task["status"], "queued")
+
+    def test_render_blocked_until_review_approved(self):
+        with self._render_project(review="rejected"):
+            status, body, _ = self.request("/api/render", "POST", {"projectId": "p1"})
+            self.assertEqual(status, 409)
+            self.assertEqual(json.loads(body)["unapprovedShots"], [1])
+            status, body, _ = self.request("/api/render", "POST", {"projectId": "p1", "allowUnapproved": True})
+        self.assertEqual(status, 201)
+        self.assertTrue(json.loads(body)["draft"])
+
+    def test_render_missing_project_and_media(self):
+        status, _, _ = self.request("/api/render", "POST", {"projectId": "nope"})
+        self.assertEqual(status, 404)
+        self.request("/api/state/projects", "PUT", {"value": [{"id": "p2", "storyboard": [{"seconds": 2}]}]})
+        status, body, _ = self.request("/api/render", "POST", {"projectId": "p2"})
+        self.assertEqual(status, 409)
+        self.assertEqual(json.loads(body)["missingShots"], [1])
+
+    def test_unknown_task_actions_return_404(self):
+        for action in ("retry", "cancel"):
+            status, _, _ = self.request(f"/api/tasks/missing/{action}", "POST", {})
+            self.assertEqual(status, 404)
+        status, _, _ = self.request("/api/tasks/missing/dispatch", "POST", {})
+        self.assertEqual(status, 404)
+
+    def test_artifact_upload_roundtrip(self):
+        from unittest.mock import patch
+        art = Path(self.tmp.name) / "artifacts"
+        with patch("server.app.ARTIFACT_DIR", art):
+            req = urllib.request.Request(self.base + "/api/artifacts/upload?name=../../evil%20name.wav",
+                                         data=b"RIFFdata", method="POST",
+                                         headers={"Content-Type": "audio/wav"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                body = json.loads(r.read())
+            url = body["artifactUrl"]
+            self.assertTrue(url.startswith("/api/artifacts/up_") and url.endswith(".wav"))
+            self.assertNotIn("..", url)
+            status, data, ctype = self.request(url)
+        self.assertEqual(status, 200)
+        self.assertEqual(ctype, "audio/wav")
+        req = urllib.request.Request(self.base + "/api/artifacts/upload?name=x.exe", data=b"MZ", method="POST")
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req, timeout=10)
+        self.assertEqual(ctx.exception.code, 400)
 
     def test_pending_provider_task_not_claimed(self):
         from server.worker import run_once
@@ -146,16 +201,17 @@ class StudioServerTests(unittest.TestCase):
         status, _, _ = self.request(f"/api/tasks/{task_id}/retry", "POST", {})
         self.assertEqual(status, 400)
 
-    def test_video_dispatch_waits_for_executor(self):
+    def test_video_dispatch_queues_for_executor(self):
         status, body, _ = self.request("/api/tasks", "POST", {
             "kind": "video.generate", "status": "pending_provider", "payload": {"prompt": "x"},
         })
         task_id = json.loads(body)["task"]["id"]
-        status, body, _ = self.request(f"/api/tasks/{task_id}/dispatch", "POST", {"provider": "fal"})
-        self.assertEqual(status, 400)
-        status, body, _ = self.request("/api/tasks")
-        task = next(t for t in json.loads(body)["tasks"] if t["id"] == task_id)
-        self.assertEqual(task["status"], "pending_provider")
+        status, body, _ = self.request(f"/api/tasks/{task_id}/dispatch", "POST", {"provider": "comfyui"})
+        self.assertEqual(status, 200)
+        task = json.loads(body)["task"]
+        self.assertEqual(task["status"], "queued")
+        self.assertEqual(task["payload"]["provider"], "comfyui")
+
 
     def test_dispatch_pending_task(self):
         from unittest.mock import patch
@@ -203,6 +259,53 @@ class StudioServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         status, body, _ = self.request("/api/assets")
         self.assertEqual(json.loads(body)["assets"], [])
+
+
+class StudioAuthTests(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env = patch.dict("os.environ", {"STUDIO_TOKEN": "secret-token"})
+        self.env.start()
+        self.server = create_server("127.0.0.1", 0, db_path=Path(self.tmp.name) / "studio.db")
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.base = f"http://127.0.0.1:{self.server.server_port}"
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.env.stop()
+        self.tmp.cleanup()
+
+    def status(self, path, headers=None):
+        req = urllib.request.Request(self.base + path, headers=headers or {})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            return e.code
+
+    def test_token_required_for_api(self):
+        self.assertEqual(self.status("/api/health"), 200)
+        self.assertEqual(self.status("/"), 200)
+        self.assertEqual(self.status("/api/backup/export"), 401)
+        self.assertEqual(self.status("/api/tasks", {"X-Studio-Token": "wrong"}), 401)
+        self.assertEqual(self.status("/api/tasks", {"X-Studio-Token": "secret-token"}), 200)
+        self.assertEqual(self.status("/api/tasks", {"Authorization": "Bearer secret-token"}), 200)
+        self.assertEqual(self.status("/api/tasks", {"Cookie": "studio_token=secret-token"}), 200)
+
+    def test_refuses_public_bind_without_token(self):
+        import os
+        import subprocess
+        import sys
+        env = {k: v for k, v in os.environ.items() if k != "STUDIO_TOKEN"}
+        env.update({"HOST": "0.0.0.0", "PORT": "0", "STUDIO_DB": str(Path(self.tmp.name) / "x.db")})
+        root = Path(__file__).resolve().parents[1]
+        done = subprocess.run([sys.executable, "-m", "server.app"], cwd=root, env=env,
+                              capture_output=True, text=True, timeout=20)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("STUDIO_TOKEN", done.stderr)
 
 
 if __name__ == "__main__":

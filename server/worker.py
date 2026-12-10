@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local task worker: executes queued TTS jobs through VoiceStudio.
+"""Local task worker: TTS, Seed-VC, image/video generation (FAL, ComfyUI) and FFmpeg render.
 
 Usage:
     python -m server.worker --once
@@ -161,6 +161,70 @@ def run_fal_image(payload: dict, task_id: str = "") -> dict:
             "request_id": raw.get("request_id"), "remote": True}
 
 
+def run_comfyui(kind: str, payload: dict, task_id: str) -> dict:
+    from studio.adapters import comfyui
+    prompt = str(payload.get("prompt") or "").strip()
+    if not prompt:
+        raise ValueError(f"{kind}.generate requires prompt")
+    workflow = comfyui.load_workflow(kind, str(payload.get("workflow") or ""))
+    values = {"prompt": prompt, "negative": payload.get("negative") or "",
+              "seconds": float(payload.get("seconds") or 5), "width": int(payload.get("width") or 720),
+              "height": int(payload.get("height") or 1280), "image": payload.get("image") or ""}
+    if payload.get("seed"):
+        values["seed"] = int(payload["seed"])
+    outputs = comfyui.run_workflow(workflow, values)
+    artifacts = []
+    for index, item in enumerate(outputs, start=1):
+        suffix = Path(item["filename"]).suffix.lower() or (".mp4" if kind == "video" else ".png")
+        name = f"{task_id}-{index:02d}{suffix}"
+        size = comfyui.download_output(item, ARTIFACT_DIR / name)
+        artifacts.append({"artifactUrl": f"/api/artifacts/{name}", "path": str(ARTIFACT_DIR / name), "bytes": size})
+    result = {"provider": "comfyui", "model": "local-workflow", "artifacts": artifacts}
+    if kind == "video":
+        videos = [a for a in artifacts if Path(a["path"]).suffix in {".mp4", ".webm", ".mov", ".gif"}] or artifacts
+        result["artifactUrl"] = videos[0]["artifactUrl"]
+        result["seconds"] = values["seconds"]
+    else:
+        result["images"] = [a["artifactUrl"] for a in artifacts]
+    return result
+
+
+def collect_video_urls(value) -> list[str]:
+    urls: list[str] = []
+    if isinstance(value, dict):
+        for k, v in value.items():
+            if k in {"url", "video_url"} and isinstance(v, str) and v.startswith("http"):
+                urls.append(v)
+            else:
+                urls.extend(collect_video_urls(v))
+    elif isinstance(value, list):
+        for item in value:
+            urls.extend(collect_video_urls(item))
+    return list(dict.fromkeys(urls))
+
+
+def run_fal_video(payload: dict, task_id: str) -> dict:
+    from studio.adapters.fal_image import download, generate
+    prompt = str(payload.get("prompt") or "").strip()
+    if not prompt:
+        raise ValueError("video.generate requires prompt")
+    endpoint = str(payload.get("model") or os.environ.get("FAL_VIDEO_MODEL") or "fal-ai/kling-video/v2.1/standard/image-to-video")
+    extra = dict(payload.get("input") or {})
+    if payload.get("image"):
+        extra.setdefault("image_url", payload["image"])
+    if payload.get("seconds"):
+        extra.setdefault("duration", str(int(float(payload["seconds"]))))
+    raw = generate(endpoint, prompt, extra, timeout_secs=int(payload.get("timeout") or 1800))
+    urls = collect_video_urls(raw.get("result"))
+    if not urls:
+        raise RuntimeError("FAL completed without a video URL")
+    name = f"{task_id}.mp4"
+    size = download(urls[0], ARTIFACT_DIR / name)
+    return {"provider": "fal", "model": endpoint, "videos": urls, "artifactUrl": f"/api/artifacts/{name}",
+            "path": str(ARTIFACT_DIR / name), "bytes": size, "seconds": float(payload.get("seconds") or 5),
+            "request_id": raw.get("request_id"), "remote": True}
+
+
 def run_task(task: dict, db_path: Path | None = None) -> dict:
     payload = task["payload"]
     if task["kind"] == "render.timeline":
@@ -174,11 +238,21 @@ def run_task(task: dict, db_path: Path | None = None) -> dict:
             raise ValueError(f"project not found: {project_id}")
         output = ARTIFACT_DIR / f"{task['id']}.mp4"
         return render_project(project, ARTIFACT_DIR, ARTIFACT_DIR / f"{task['id']}-render",
-                              output, str(payload.get("ffmpegPath") or ""))
+                              output, str(payload.get("ffmpegPath") or ""),
+                              allow_unapproved=bool(payload.get("allowUnapproved")))
     if task["kind"] == "seedvc.convert":
         return run_seedvc(payload, task["id"])
     if task["kind"] == "image.generate":
+        if payload.get("provider") == "comfyui":
+            return run_comfyui("image", payload, task["id"])
         return run_fal_image(payload, task["id"])
+    if task["kind"] == "video.generate":
+        provider = payload.get("provider") or ""
+        if provider == "comfyui":
+            return run_comfyui("video", payload, task["id"])
+        if provider == "fal":
+            return run_fal_video(payload, task["id"])
+        raise ValueError(f"video.generate needs provider fal or comfyui, got {provider!r}")
     if task["kind"] != "tts.speak":
         raise ValueError(f"unsupported task kind: {task['kind']}")
     text = str(payload.get("text") or "").strip()
@@ -266,21 +340,59 @@ def link_video_to_project(db_path: Path, task: dict, result: dict) -> None:
         put_state(db_path, "projects", projects)
 
 
+def link_render_to_project(db_path: Path, task: dict, result: dict) -> None:
+    project_id = (task.get("payload") or {}).get("projectId")
+    projects = get_state(db_path, "projects")
+    if not project_id or not isinstance(projects, list):
+        return
+    for project in projects:
+        if project.get("id") != project_id:
+            continue
+        version = {"url": result["artifactUrl"], "taskId": task["id"], "createdAt": now_iso(),
+                   "durationSec": result.get("durationSec"), "draft": bool(result.get("draft")),
+                   "audio": result.get("audio"), "subtitleBurned": result.get("subtitleBurned")}
+        renders = project.setdefault("renderVersions", [])
+        renders.append(version)
+        project["renderVersions"] = renders[-12:]
+        if result.get("draft"):
+            project["draftVideo"] = result["artifactUrl"]
+        else:
+            project["finalVideo"] = result["artifactUrl"]
+        project["updatedAt"] = now_iso()
+        put_state(db_path, "projects", projects)
+        return
+
+
 def run_once(db_path: Path = DEFAULT_DB):
     init_db(db_path)
     task = claim_next(db_path)
     if not task:
         return None
     try:
+        from .pricing import estimate_cost
         result = run_task(task, db_path)
-        updated = update_task(db_path, task["id"], "completed", result=result, cost=0)
+        cost = estimate_cost(task["kind"], task.get("payload") or {}, result)
+        updated = update_task(db_path, task["id"], "completed", result=result, cost=cost)
         if task["kind"] == "image.generate":
             link_image_to_project(db_path, task, result)
         elif task["kind"] == "video.generate":
             link_video_to_project(db_path, task, result)
+        elif task["kind"] == "render.timeline":
+            link_render_to_project(db_path, task, result)
         return updated
     except Exception as e:
         return update_task(db_path, task["id"], "failed", result={"error": repr(e)}, cost=0)
+
+
+def recover_interrupted(db_path: Path) -> int:
+    """A worker that died mid-task leaves rows in 'running'. Mark them failed so they can be retried."""
+    init_db(db_path)
+    with closing(db_connect(db_path)) as conn:
+        cur = conn.execute(
+            "UPDATE tasks SET status='failed', result=?, updated_at=? WHERE status='running'",
+            (json.dumps({"error": "worker interrupted; retry to run again"}), now_iso()))
+        conn.commit()
+        return cur.rowcount
 
 
 def main():
@@ -291,6 +403,9 @@ def main():
     ap.add_argument("--interval", type=float, default=3.0)
     args = ap.parse_args()
     db = Path(args.db)
+    recovered = recover_interrupted(db)
+    if recovered:
+        print(json.dumps({"recoveredInterrupted": recovered}), flush=True)
     if args.loop:
         while True:
             task = run_once(db)

@@ -5,25 +5,54 @@ on:
   pull_request:
 
 jobs:
-  python-and-static:
+  pipeline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install FFmpeg and Thai/CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-thai-tlwg fonts-noto-cjk
+      - name: Install Playwright (uses the runner's Google Chrome)
+        run: python -m pip install playwright
       - name: Compile Python
-        run: python -m compileall -q agent studio localization scripts examples
-      - name: Run smoke tests
+        run: python -m compileall -q agent studio server localization scripts examples
+      - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Validate deployment inputs
         run: python scripts/validate_deploy.py
-      - name: Audit local feature coverage
-        run: python scripts/audit_coverage.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Check replica JavaScript
         run: |
-          node --check replica/libtv-replica/app.js
-          node --check replica/libtv-replica/activity-awards.js
+          for f in replica/libtv-replica/*.js replica/libtv-replica/libtv-studio/*.js; do node --check "$f"; done
+      - name: Functional audit (server/worker/FFmpeg pipeline + browser E2E)
+        run: python scripts/audit_coverage.py
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t libtv-studio:ci .
+      - name: Image contains render + generation dependencies
+        run: |
+          docker run --rm libtv-studio:ci sh -c 'ffmpeg -hide_banner -filters | grep -q subtitles && fc-list | grep -qi thai && python -c "import server.worker, server.publish, studio.adapters.fal_image, studio.adapters.comfyui"'
+      - name: Refuses public bind without token
+        run: |
+          if docker run --rm -e STUDIO_TOKEN= libtv-studio:ci; then echo "should have refused"; exit 1; fi
+      - name: Compose up (studio + worker) and smoke test
+        env:
+          STUDIO_TOKEN: ci-token-0123456789
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8787/api/health && break; sleep 2; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/api/tasks)" = "401"
+          curl -fs -H "X-Studio-Token: $STUDIO_TOKEN" http://127.0.0.1:8787/api/providers | grep -q '"ffmpeg"'
+          docker compose ps --status running --services | grep -q worker
+          docker compose logs --tail 50
+          docker compose down -v
