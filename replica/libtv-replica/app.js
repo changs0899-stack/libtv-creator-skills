@@ -2440,6 +2440,8 @@ async function openCommerceView(view) {
   });
 }
 
+let taskFilterState = { query: '', status: 'all' };
+
 async function openTaskCenter() {
   showDialog('任务中心', '<div class="commerce-loading">正在读取本地任务队列…</div>');
   let tasks = [];
@@ -2480,7 +2482,7 @@ async function openTaskCenter() {
     const retry = connected && task.status === 'failed' ? `<button class="secondary-action task-dispatch" data-task-action="retry" data-task-id="${escapeHTML(task.id)}">重试</button>` : '';
     const cancel = connected && ['queued', 'pending_provider'].includes(task.status) ? `<button class="secondary-action task-dispatch" data-task-action="cancel" data-task-id="${escapeHTML(task.id)}">取消</button>` : '';
     const cost = connected && ['completed', 'failed'].includes(task.status) ? `<button class="secondary-action task-dispatch" data-task-action="cost" data-task-id="${escapeHTML(task.id)}">成本 ${Number(task.cost || 0)}</button>` : '';
-    return `<article class="task-row">
+    return `<article class="task-row" data-task-status="${escapeHTML(task.status)}" data-task-search="${escapeHTML(`${task.kind} ${task.id} ${JSON.stringify(task.result || {})}`.toLowerCase())}">
       <div class="task-main"><strong>${escapeHTML(task.kind)}</strong><span class="task-status ${escapeHTML(task.status)}">${escapeHTML(task.status)}</span><small>${escapeHTML(task.id)} · ${escapeHTML(String(task.created_at || '').slice(0, 19).replace('T', ' '))}</small>${provider}${dispatch}${retry}${cancel}${cost}</div>
       ${error}${audio}${video}${images}${saveButtons}
     </article>`;
@@ -2498,6 +2500,7 @@ async function openTaskCenter() {
     <div class="task-center">
       <div class="panel-intro"><p>本地队列状态：<b>${connected ? 'SQLite 已连接' : '浏览器本地模式'}</b>。${connected ? '执行 <code>python -m server.worker --loop</code> 处理 queued 任务。' : '任务只保存在当前浏览器；运行 <code>python -m server.app</code> 与 worker 后可执行真实 TTS / Seed-VC。'}</p><button class="secondary-action" id="task-refresh">刷新</button></div>
       ${providerStrip}
+      <div class="asset-tools task-filter-tools"><input id="task-search" type="search" placeholder="搜索任务 ID、类型或结果" aria-label="搜索任务" /><select id="task-status-filter" aria-label="任务状态"><option value="all">全部状态</option><option value="queued">queued</option><option value="running">running</option><option value="pending_provider">pending_provider</option><option value="completed">completed</option><option value="failed">failed</option><option value="cancelled">cancelled</option></select></div>
       ${usageCards}
       <form id="task-create-form" class="task-create">
         <input name="text" required placeholder="泰语旁白文本，例如：ประตูข้างหลัง แสงในฝ่ามือ" />
@@ -2506,10 +2509,28 @@ async function openTaskCenter() {
         <button type="submit" class="primary-action">创建 TTS 任务</button>
       </form>
       <div class="task-list">${rows}</div>
+      <div class="academy-empty task-filter-empty" hidden>没有匹配的任务。</div>
       ${errorLog}
       <div class="dialog-actions"><button class="secondary-action" data-close-dialog>关闭</button></div>
     </div>`, () => {
     dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
+    const applyTaskFilters = () => {
+      const query = dialogContent.querySelector('#task-search').value.trim().toLowerCase();
+      const status = dialogContent.querySelector('#task-status-filter').value;
+      taskFilterState = { query, status };
+      let visible = 0;
+      dialogContent.querySelectorAll('[data-task-status]').forEach((row) => {
+        const show = (!query || row.dataset.taskSearch.includes(query)) && (status === 'all' || row.dataset.taskStatus === status);
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+      dialogContent.querySelector('.task-filter-empty').hidden = visible > 0 || !tasks.length;
+    };
+    dialogContent.querySelector('#task-search').value = taskFilterState.query;
+    dialogContent.querySelector('#task-status-filter').value = taskFilterState.status;
+    dialogContent.querySelector('#task-search').addEventListener('input', applyTaskFilters);
+    dialogContent.querySelector('#task-status-filter').addEventListener('change', applyTaskFilters);
+    applyTaskFilters();
     dialogContent.querySelector('#task-refresh')?.addEventListener('click', openTaskCenter);
     dialogContent.querySelectorAll('[data-dispatch-task]').forEach((button) => button.addEventListener('click', async () => {
       button.disabled = true;

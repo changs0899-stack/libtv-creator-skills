@@ -30,6 +30,10 @@
 - 本地 artifact 与静态文件支持 HTTP Range（206、Content-Range、Accept-Ranges、416），MP4/WAV 可拖动和分段加载；新增 Range 测试，后端共 **50 项通过**。
 - 已实测 CDN 视频支持 Range；部分长片体积较大，首帧加载可能需要缓冲。
 
+## 2026-12-10 任务筛选
+
+- 任务中心支持按 ID/类型/结果搜索和 queued、running、pending_provider、completed、failed、cancelled 状态筛选；自动刷新保留筛选条件，无结果显示空态。
+
 ## 2026-12-10 任务产物
 
 - TTS、Seed-VC、渲染 MP4 等 artifact 均可从任务中心一键存入 IndexedDB 素材库；MP4 任务增加内嵌视频播放，音频按扩展名显示播放器。实测音频保存后素材数 0→1。
