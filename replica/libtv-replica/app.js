@@ -2954,7 +2954,36 @@ promptField.addEventListener('keydown', (event) => {
     openSkills();
   }
 });
+function openCommandPalette() {
+  const commands = [
+    ['我的项目', () => renderProjectList()], ['素材库', () => openAssetLibrary()], ['任务中心', () => openTaskCenter()],
+    ['技能中心', () => openSkills()], ['通知中心', () => openNotifications()], ['创作记录', () => renderHistory()],
+    ['3D-BOX 机位预演', () => navigatePublicPage('3d-box')], ['插件中心', () => navigatePublicPage('plugin')],
+    ['桌面素材', () => navigatePublicPage('desktop')], ['活动挑战赛', () => navigatePublicPage('activity')],
+    ['LibTV 学院', () => navigatePublicPage('academy')], ['创作精选', () => { closeDialog(); document.querySelector('#community')?.scrollIntoView({ behavior: 'smooth' }); }],
+  ];
+  showDialog('命令面板', `<input class="command-search" type="search" placeholder="搜索命令或页面" aria-label="搜索命令" /><div class="command-list">${commands.map(([label], index) => `<button data-command-index="${index}">${label}<span>↗</span></button>`).join('')}</div>`, () => {
+    const input = dialogContent.querySelector('.command-search');
+    const filter = () => {
+      const query = input.value.trim().toLowerCase();
+      dialogContent.querySelectorAll('[data-command-index]').forEach((button) => { button.hidden = Boolean(query) && !button.textContent.toLowerCase().includes(query); });
+    };
+    input.addEventListener('input', filter);
+    input.focus();
+    dialogContent.querySelectorAll('[data-command-index]').forEach((button) => button.addEventListener('click', () => {
+      const command = commands[Number(button.dataset.commandIndex)];
+      closeDialog();
+      command[1]();
+    }));
+  });
+}
+
 document.addEventListener('keydown', (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    if (!dialog.open) openCommandPalette();
+    return;
+  }
   if (event.key === '/' && !dialog.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
     event.preventDefault();
     openSkills();
