@@ -552,6 +552,8 @@ function openProject(id) {
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
       project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
+      project.narrationUrl = project.audioUrl;
+      project.soundtrackUrl = String(new FormData(form).get('soundtrackUrl') || '').trim();
       project.storyboard = makeStoryboard(project.prompt);
       project.updatedAt = new Date().toISOString();
       saveProjects();
@@ -562,6 +564,8 @@ function openProject(id) {
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
       project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
+      project.narrationUrl = project.audioUrl;
+      project.soundtrackUrl = String(new FormData(form).get('soundtrackUrl') || '').trim();
       project.updatedAt = new Date().toISOString();
       saveProjects();
       try { localStorage.setItem('fc-import-project', JSON.stringify(project)); } catch {}
@@ -571,6 +575,8 @@ function openProject(id) {
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
       project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
+      project.narrationUrl = project.audioUrl;
+      project.soundtrackUrl = String(new FormData(form).get('soundtrackUrl') || '').trim();
       saveProjects();
       openDirectorBoard(project.id);
     });
@@ -587,6 +593,8 @@ function openProject(id) {
       project.prompt = String(new FormData(form).get('prompt')).trim();
       project.aspectRatio = String(new FormData(form).get('aspectRatio'));
       project.audioUrl = String(new FormData(form).get('audioUrl') || '').trim();
+      project.narrationUrl = project.audioUrl;
+      project.soundtrackUrl = String(new FormData(form).get('soundtrackUrl') || '').trim();
       const unified = toUnifiedProject(project);
       downloadJsonFile(unified, `${project.title.replace(/[^\w\u4e00-\u9fff-]+/g, '-').slice(0, 40) || 'libtv-project'}.project.json`);
       showToast(`已导出统一 project.json（${unified.shots.length} 镜），可用 studio.cli 转入 AI Editor。`);
