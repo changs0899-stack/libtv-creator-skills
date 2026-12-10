@@ -1,0 +1,485 @@
+{
+  "generatedAt": "2026-12-10T09:21:43.912969+00:00",
+  "routes": {
+    "home": {
+      "official": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 900,
+          "font": "16px",
+          "bg": "rgb(20, 20, 20)"
+        },
+        ".sidebar": null,
+        ".topbar": null,
+        "main": {
+          "x": 220,
+          "y": 60,
+          "w": 1146,
+          "h": 3024,
+          "font": "16px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": null,
+        ".public-hero": null,
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": null,
+        ".gallery": null
+      },
+      "local": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 2043,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".sidebar": {
+          "x": 0,
+          "y": 60,
+          "w": 240,
+          "h": 840,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".topbar": {
+          "x": 240,
+          "y": 60,
+          "w": 1126,
+          "h": 64,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        "main": {
+          "x": 240,
+          "y": 124,
+          "w": 1126,
+          "h": 1919,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": null,
+        ".public-hero": null,
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": {
+          "x": 280,
+          "y": 194,
+          "w": 1061,
+          "h": 380,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".gallery": {
+          "x": 280,
+          "y": 917,
+          "w": 1061,
+          "h": 1077,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    "activity": {
+      "official": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 900,
+          "font": "16px",
+          "bg": "rgb(20, 20, 20)"
+        },
+        ".sidebar": null,
+        ".topbar": null,
+        "main": {
+          "x": 220,
+          "y": 60,
+          "w": 1146,
+          "h": 1958,
+          "font": "16px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": null,
+        ".public-hero": null,
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": null,
+        ".gallery": null
+      },
+      "local": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 2906,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".sidebar": {
+          "x": 0,
+          "y": 60,
+          "w": 240,
+          "h": 840,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".topbar": {
+          "x": 240,
+          "y": 60,
+          "w": 1126,
+          "h": 64,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        "main": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": {
+          "x": 240,
+          "y": 124,
+          "w": 1126,
+          "h": 2782,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".public-hero": {
+          "x": 280,
+          "y": 204,
+          "w": 1046,
+          "h": 195,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".activity-grid": {
+          "x": 280,
+          "y": 427,
+          "w": 1046,
+          "h": 2399,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".tutorial-grid": null,
+        ".composer": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".gallery": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    "academy": {
+      "official": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 900,
+          "font": "16px",
+          "bg": "rgb(20, 20, 20)"
+        },
+        ".sidebar": null,
+        ".topbar": null,
+        "main": {
+          "x": 240,
+          "y": 60,
+          "w": 1126,
+          "h": 2177,
+          "font": "16px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": null,
+        ".public-hero": null,
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": null,
+        ".gallery": null
+      },
+      "local": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 2836,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".sidebar": {
+          "x": 0,
+          "y": 60,
+          "w": 240,
+          "h": 840,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".topbar": {
+          "x": 240,
+          "y": 60,
+          "w": 1126,
+          "h": 64,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        "main": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": {
+          "x": 240,
+          "y": 124,
+          "w": 1126,
+          "h": 2712,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".public-hero": {
+          "x": 280,
+          "y": 204,
+          "w": 1046,
+          "h": 195,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".activity-grid": null,
+        ".tutorial-grid": {
+          "x": 280,
+          "y": 863,
+          "w": 1046,
+          "h": 1571,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".composer": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".gallery": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    "plugin": {
+      "official": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 900,
+          "font": "16px",
+          "bg": "rgb(20, 20, 20)"
+        },
+        ".sidebar": null,
+        ".topbar": null,
+        "main": {
+          "x": 240,
+          "y": 60,
+          "w": 1126,
+          "h": 3283,
+          "font": "16px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": null,
+        ".public-hero": null,
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": null,
+        ".gallery": null
+      },
+      "local": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 1517,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".sidebar": {
+          "x": 0,
+          "y": 60,
+          "w": 240,
+          "h": 840,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".topbar": {
+          "x": 240,
+          "y": 60,
+          "w": 1126,
+          "h": 64,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        "main": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": {
+          "x": 240,
+          "y": 124,
+          "w": 1126,
+          "h": 1393,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".public-hero": {
+          "x": 280,
+          "y": 204,
+          "w": 1046,
+          "h": 239,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".gallery": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    "desktop": {
+      "official": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 900,
+          "font": "16px",
+          "bg": "rgb(20, 20, 20)"
+        },
+        ".sidebar": null,
+        ".topbar": null,
+        "main": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 5009,
+          "font": "16px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": null,
+        ".public-hero": null,
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": null,
+        ".gallery": null
+      },
+      "local": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "w": 1366,
+          "h": 1350,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".sidebar": {
+          "x": 0,
+          "y": 60,
+          "w": 240,
+          "h": 840,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        ".topbar": {
+          "x": 240,
+          "y": 60,
+          "w": 1126,
+          "h": 64,
+          "font": "14px",
+          "bg": "rgb(18, 18, 18)"
+        },
+        "main": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "#public-page": {
+          "x": 240,
+          "y": 124,
+          "w": 1126,
+          "h": 1226,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".public-hero": {
+          "x": 280,
+          "y": 204,
+          "w": 1046,
+          "h": 377,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".activity-grid": null,
+        ".tutorial-grid": null,
+        ".composer": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        ".gallery": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "14px",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      }
+    }
+  }
+}
