@@ -1425,14 +1425,24 @@ function openDelivery(id) {
   const project = projects.find((item) => item.id === id);
   if (!project) return;
   const assessment = assessDelivery(project);
+  const renderVersions = project.renderVersions || [];
+  const versionPanel = renderVersions.length ? `<section class="render-versions"><h3>渲染版本</h3>${renderVersions.slice().reverse().map((version) => `<article><div><strong>${version.draft ? '草稿预览' : '正式成片'} · ${Number(version.durationSec || 0).toFixed(1)}s</strong><small>${dateLabel(version.createdAt)} · ${escapeHTML(version.taskId || '')}</small></div><a class="secondary-action" href="${escapeHTML(version.url)}" target="_blank" rel="noopener">播放</a><button class="secondary-action" data-select-render="${escapeHTML(version.url)}">设为当前成片</button></article>`).join('')}</section>` : '';
   showDialog('交付检查', `
     <div class="delivery-report">
       <div class="delivery-score"><strong>${assessment.score}</strong><span>% 准备完成</span></div>
       ${project.finalVideo ? `<video class="shot-generated-video" controls preload="metadata" src="${escapeHTML(project.finalVideo)}"></video><p><a class="secondary-action" href="${escapeHTML(project.finalVideo)}" download>下载成片 MP4</a></p>` : project.draftVideo ? `<video class="shot-generated-video" controls preload="metadata" src="${escapeHTML(project.draftVideo)}"></video><p><small>草稿预览（含未审阅镜头）</small></p>` : ''}
+      ${versionPanel}
       <div class="delivery-checks">${assessment.checks.map((check) => `<p class="${check.ok ? 'ok' : 'pending'}"><span>${check.ok ? '✓' : '○'}</span>${check.label}${check.detail ? `<small>${check.detail}</small>` : ''}</p>`).join('')}</div>
       ${assessment.blockers.length ? `<div class="delivery-blockers"><h3>待补齐</h3><ul>${assessment.blockers.map((label) => `<li>${label}</li>`).join('')}</ul></div>` : '<div class="delivery-ready">可以进入最终渲染与发布。</div>'}
       <div class="dialog-actions"><button class="secondary-action" data-export-delivery>导出检查报告</button><button class="primary-action" data-close-dialog>关闭</button></div>
     </div>`, () => {
+    dialogContent.querySelectorAll('[data-select-render]').forEach((button) => button.addEventListener('click', () => {
+      project.finalVideo = button.dataset.selectRender;
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      showToast('已切换当前成片版本。');
+      openDelivery(id);
+    }));
     dialogContent.querySelector('[data-close-dialog]')?.addEventListener('click', closeDialog);
     dialogContent.querySelector('[data-export-delivery]')?.addEventListener('click', () => {
       const text = [`# ${project.title} · 交付检查`, '', `准备度：${assessment.score}%`, '',
