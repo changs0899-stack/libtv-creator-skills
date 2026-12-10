@@ -1601,7 +1601,7 @@ function renderAcademyMarkdown(markdown) {
     let safeUrl = '';
     try {
       const parsed = new URL(url);
-      if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.liblib.cloud')) safeUrl = parsed.href;
+      if (parsed.protocol === 'https:' && (parsed.hostname.endsWith('.liblib.cloud') || parsed.hostname.endsWith('.liblib.art'))) safeUrl = parsed.href;
     } catch {}
     if (!safeUrl) return '';
     const token = `ACADEMYMEDIA${media.length}TOKEN`;
