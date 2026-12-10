@@ -2001,7 +2001,8 @@ function setup3DPrevis(root) {
       <label>俯仰 Pitch <input id="previs-pitch" type="range" min="-45" max="45" value="8" /></label>
       <label>镜头 <select id="previs-lens"><option>24mm</option><option selected>35mm</option><option>50mm</option><option>85mm</option></select></label>
     </div>
-    <div class="previs-actions"><button class="primary-action" data-previs-save>保存机位</button><button class="secondary-action" data-previs-export>导出机位 JSON</button></div>`;
+    <div class="previs-actions"><button class="primary-action" data-previs-save>保存机位</button><button class="secondary-action" data-previs-capture>拍摄当前机位</button><button class="secondary-action" data-previs-export>导出机位 JSON</button></div>
+    <div class="previs-captures"><h3>机位快照</h3><div class="previs-capture-list"></div></div>`;
   root.appendChild(panel);
   const actor = panel.querySelector('#previs-actor');
   const camera = panel.querySelector('#previs-camera');
@@ -2019,12 +2020,31 @@ function setup3DPrevis(root) {
     panel.querySelector('.previs-stage').style.setProperty('--pitch', `${value.pitch}deg`);
   };
   panel.querySelectorAll('input,select').forEach((input) => input.addEventListener('input', update));
+  const captureKey = 'libtv-replica:previs-captures';
+  const readCaptures = () => { try { return JSON.parse(localStorage.getItem(captureKey) || '[]'); } catch { return []; } };
+  let captures = readCaptures();
+  const renderCaptures = () => {
+    const list = panel.querySelector('.previs-capture-list');
+    list.innerHTML = captures.length ? captures.map((shot, index) => `<article><b>CAM ${String(index + 1).padStart(2, '0')}</b><span>${escapeHTML(shot.lens)} · Yaw ${shot.yaw}° · Pitch ${shot.pitch}°</span><button data-capture-delete="${escapeHTML(shot.id)}">删除</button></article>`).join('') : '<p class="academy-muted">暂无快照。</p>';
+    list.querySelectorAll('[data-capture-delete]').forEach((button) => button.addEventListener('click', () => {
+      captures = captures.filter((shot) => shot.id !== button.dataset.captureDelete);
+      localStorage.setItem(captureKey, JSON.stringify(captures));
+      renderCaptures();
+    }));
+  };
   panel.querySelector('[data-previs-save]').addEventListener('click', () => {
     localStorage.setItem('libtv-replica:previs', JSON.stringify({ ...state(), savedAt: new Date().toISOString() }));
     showToast('机位已保存到本机。');
   });
-  panel.querySelector('[data-previs-export]').addEventListener('click', () => downloadJsonFile({ schema: 'libtv-previs/v1', ...state() }, 'camera-previs.json'));
+  panel.querySelector('[data-previs-capture]').addEventListener('click', () => {
+    captures = [...captures, { ...state(), id: newId(), capturedAt: new Date().toISOString() }].slice(-12);
+    localStorage.setItem(captureKey, JSON.stringify(captures));
+    renderCaptures();
+    showToast('已拍摄机位快照。');
+  });
+  panel.querySelector('[data-previs-export]').addEventListener('click', () => downloadJsonFile({ schema: 'libtv-previs/v1', current: state(), captures }, 'camera-previs.json'));
   update();
+  renderCaptures();
 }
 
 function setupPluginCenter(root) {
