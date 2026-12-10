@@ -496,13 +496,14 @@ async function refreshAIEditorStatus() {
 
 function renderProjectList() {
   const body = projects.length ? projects.map((project) => `
-    <article class="project-row">
+    <article class="project-row" data-project-search="${escapeHTML(`${project.title} ${project.status} ${project.model}`.toLowerCase())}">
       <div class="project-thumb"><span>${project.mode === 'chat' ? '✧' : '▦'}</span></div>
       <div class="project-info"><strong>${escapeHTML(project.title)}</strong><span>${escapeHTML(project.status)} · ${project.storyboard?.length || 0} 镜头 · ${escapeHTML(project.model)} · ${dateLabel(project.updatedAt)}</span></div>
-      <button class="panel-button" data-open-project="${escapeHTML(project.id)}">打开</button>
+      <button class="secondary-action" data-duplicate-project="${escapeHTML(project.id)}">复制</button><button class="panel-button" data-open-project="${escapeHTML(project.id)}">打开</button>
     </article>`).join('') : '<div class="empty-state"><span class="empty-icon">▱</span><strong>还没有项目</strong><p>输入创作想法后保存为项目，草稿会保存在这台设备。</p></div>';
   showDialog('我的项目', `
     <div class="panel-intro"><p>本地项目保存在当前浏览器中，不会上传到云端。</p><div class="panel-actions"><span id="ai-editor-status" class="local-badge">AI Editor：检测中</span><button class="secondary-action" data-ai-import>AI Editor 导入</button><button class="secondary-action" data-export-backup>导出备份</button><button class="secondary-action" data-import-backup>导入备份</button><button class="primary-action" data-new-project>＋ 新建项目</button></div></div>
+    <input class="academy-search project-search" type="search" placeholder="搜索项目" aria-label="搜索项目" />
     <div class="project-list">${body}</div>
     <div class="panel-footnote">本地体验模式 · ${projects.length} 个项目</div>`, () => {
     refreshAIEditorStatus();
@@ -513,6 +514,25 @@ function renderProjectList() {
     });
     dialogContent.querySelector('[data-export-backup]').addEventListener('click', exportBackup);
     dialogContent.querySelector('[data-import-backup]').addEventListener('click', () => backupPicker.click());
+    const projectSearch = dialogContent.querySelector('.project-search');
+    projectSearch?.addEventListener('input', () => {
+      const query = projectSearch.value.trim().toLowerCase();
+      dialogContent.querySelectorAll('[data-project-search]').forEach((row) => { row.hidden = Boolean(query) && !row.dataset.projectSearch.includes(query); });
+    });
+    dialogContent.querySelectorAll('[data-duplicate-project]').forEach((button) => button.addEventListener('click', () => {
+      const source = projects.find((item) => item.id === button.dataset.duplicateProject);
+      if (!source) return;
+      const now = new Date().toISOString();
+      const copy = JSON.parse(JSON.stringify(source));
+      copy.id = newId();
+      copy.title = `${source.title} 副本`.slice(0, 60);
+      copy.createdAt = now;
+      copy.updatedAt = now;
+      projects.unshift(copy);
+      saveProjects();
+      showToast('项目副本已创建。');
+      renderProjectList();
+    }));
     dialogContent.querySelectorAll('[data-open-project]').forEach((button) => button.addEventListener('click', () => openProject(button.dataset.openProject)));
   });
 }
