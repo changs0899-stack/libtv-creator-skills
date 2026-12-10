@@ -231,6 +231,7 @@ function toUnifiedProject(project) {
     referenceIds: Array.isArray(shot.referenceIds) ? shot.referenceIds : [],
     imagePrompt: shot.imagePrompt || shot.visual || '',
     videoPrompt: shot.videoPrompt || [shot.movement, shot.visual].filter(Boolean).join('；'),
+    cameraPreset: shot.cameraPreset || null,
     generatedImage: shot.generatedImage || '',
     imageVersions: shot.imageVersions || [],
     generatedVideo: shot.generatedVideo || '',
@@ -756,6 +757,7 @@ function unifiedToLocalProject(data) {
       id: shot.id || newId(), scene: shot.sceneId || `段落 ${index + 1}`,
       visual: shot.visual || shot.imagePrompt || '', shotSize: shot.shotSize || '',
       movement: shot.cameraMove || '', seconds: Number(shot.durationSec) || 3,
+      cameraPreset: shot.cameraPreset || null,
       note: shot.sfx || '', imagePrompt: shot.imagePrompt || '', videoPrompt: shot.videoPrompt || '',
       generatedImage: shot.generatedImage || '', imageUrl: shot.imageUrl || shot.generatedImage || '',
       imageVersions: shot.imageVersions || [], generationStatus: shot.generationStatus || '',
@@ -786,6 +788,7 @@ function generationTaskDrafts(project, kind, onlyWithImage = false, onlyApproved
       projectId: project.id, shotId: shot.id || `shot-${index + 1}`, shotIndex: index + 1,
       prompt: shot.imagePrompt || shot.visual || '',
       videoPrompt: shot.videoPrompt || [shot.movement, shot.visual].filter(Boolean).join('；'),
+    cameraPreset: shot.cameraPreset || null,
       aspectRatio: project.aspectRatio || '9:16',
       referenceIds: shot.referenceIds || [], provider: null,
       imageUrl: shot.generatedImage || shot.imageUrl || '',
@@ -889,6 +892,7 @@ function openDirectorBoard(id) {
         <label class="field-label">画面描述<textarea data-shot-index="${index}" data-shot-field="visual" rows="3" placeholder="主体、动作、环境、光线">${escapeHTML(shot.visual || '')}</textarea></label>
         <div class="shot-specs"><label class="field-label">景别<select data-shot-index="${index}" data-shot-field="shotSize">${['大远景', '远景', '全景', '中景', '近景', '特写'].map((option) => `<option ${shot.shotSize === option ? 'selected' : ''}>${option}</option>`).join('')}</select></label><label class="field-label">时长（秒）<input data-shot-index="${index}" data-shot-field="seconds" type="number" min="1" max="30" value="${Math.min(30, Math.max(1, Number(shot.seconds) || 1))}" /></label></div>
         <label class="field-label">运镜<input data-shot-index="${index}" data-shot-field="movement" maxlength="80" value="${escapeHTML(shot.movement || '')}" placeholder="固定、推近、跟拍…" /></label>
+        <button class="secondary-action shot-camera-apply" type="button" data-apply-camera="${index}">${shot.cameraPreset ? `3D 已关联 · ${escapeHTML(shot.cameraPreset.lens)} · 点击更换` : '应用 3D 机位'}</button>
         <label class="field-label">参考素材<select data-shot-index="${index}" data-shot-field="assetId"><option value="">不关联素材</option>${shot.assetId && !attachedAssets.some((asset) => asset.id === shot.assetId) ? '<option value="" disabled>原素材不在此浏览器</option>' : ''}${assetOptions.replace(`value="${escapeHTML(shot.assetId || '')}"`, `value="${escapeHTML(shot.assetId || '')}" selected`)}</select></label>
         <label class="field-label">台词 / 旁白 / 字幕<input data-shot-index="${index}" data-shot-field="note" maxlength="160" value="${escapeHTML(shot.note || '')}" placeholder="填写后可导出 SRT；也可写制作备注" /></label>
         <div class="shot-review-row"><label class="field-label">审阅状态<select data-shot-index="${index}" data-shot-field="reviewStatus"><option value="draft" ${(!shot.reviewStatus || shot.reviewStatus === 'draft') ? 'selected' : ''}>待审阅</option><option value="approved" ${shot.reviewStatus === 'approved' ? 'selected' : ''}>通过</option><option value="needs_refilm" ${shot.reviewStatus === 'needs_refilm' ? 'selected' : ''}>需重拍</option></select></label><label class="field-label">审阅意见<input data-shot-index="${index}" data-shot-field="reviewNote" maxlength="200" value="${escapeHTML(shot.reviewNote || '')}" placeholder="穿帮、表演、连续性、修改建议" /></label></div>
@@ -954,6 +958,17 @@ function openDirectorBoard(id) {
       openDirectorBoard(project.id);
       showToast(`已将 ${count} 个镜头标记为通过。`);
     });
+    dialogContent.querySelectorAll('[data-apply-camera]').forEach((button) => button.addEventListener('click', () => {
+      let preset = null;
+      try { preset = JSON.parse(localStorage.getItem('libtv-replica:previs-assign') || 'null'); } catch {}
+      if (!preset) { showToast('请先在 3D-BOX 预演页点击“发送到分镜”。'); return; }
+      const shot = project.storyboard[Number(button.dataset.applyCamera)];
+      shot.cameraPreset = preset;
+      shot.movement = `Yaw ${preset.yaw}° / Pitch ${preset.pitch}° / ${preset.lens}`;
+      persist();
+      openDirectorBoard(project.id);
+      showToast(`镜头 ${Number(button.dataset.applyCamera) + 1} 已关联 3D 机位。`);
+    }));
     dialogContent.querySelector('#board-aspect').addEventListener('change', (event) => { project.aspectRatio = event.target.value; persist(); });
     dialogContent.querySelector('[data-add-shot]').addEventListener('click', () => {
       project.storyboard.push(createShot(project.storyboard.length));
@@ -2001,7 +2016,7 @@ function setup3DPrevis(root) {
       <label>俯仰 Pitch <input id="previs-pitch" type="range" min="-45" max="45" value="8" /></label>
       <label>镜头 <select id="previs-lens"><option>24mm</option><option selected>35mm</option><option>50mm</option><option>85mm</option></select></label>
     </div>
-    <div class="previs-actions"><button class="primary-action" data-previs-save>保存机位</button><button class="secondary-action" data-previs-capture>拍摄当前机位</button><button class="secondary-action" data-previs-export>导出机位 JSON</button></div>
+    <div class="previs-actions"><button class="primary-action" data-previs-save>保存机位</button><button class="secondary-action" data-previs-capture>拍摄当前机位</button><button class="secondary-action" data-previs-export>导出机位 JSON</button><button class="primary-action" data-previs-send>发送到分镜</button></div>
     <div class="previs-captures"><h3>机位快照</h3><div class="previs-capture-list"></div></div>`;
   root.appendChild(panel);
   const actor = panel.querySelector('#previs-actor');
@@ -2043,6 +2058,10 @@ function setup3DPrevis(root) {
     showToast('已拍摄机位快照。');
   });
   panel.querySelector('[data-previs-export]').addEventListener('click', () => downloadJsonFile({ schema: 'libtv-previs/v1', current: state(), captures }, 'camera-previs.json'));
+  panel.querySelector('[data-previs-send]').addEventListener('click', () => {
+    localStorage.setItem('libtv-replica:previs-assign', JSON.stringify({ ...state(), sentAt: new Date().toISOString() }));
+    showToast('机位已发送，可在导演台对应镜头点击“应用 3D 机位”。');
+  });
   update();
   renderCaptures();
 }
