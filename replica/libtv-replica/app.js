@@ -2000,7 +2000,7 @@ function renderAcademyArticle(articleId) {
       <section class="academy-practice">
         <div class="academy-practice-card"><span class="public-eyebrow">PROGRESS</span><h3>学习进度</h3><p>完成阅读后保存到本机，下次继续学习。</p><button data-complete-article="${escapeHTML(articleId)}" ${done ? 'disabled' : ''}>${done ? '已完成 ✓' : '标记为已读完'}</button></div>
         <div class="academy-practice-card"><span class="public-eyebrow">MATERIALS</span><h3>素材包 · ${mediaUrls.length}</h3><p>打开教程中的公开配图与视频，按课程步骤练习。</p><div class="academy-material-links">${materials}</div></div>
-        <div class="academy-practice-card"><span class="public-eyebrow">AI PRACTICE</span><h3>AI 跟练</h3><p>把课程提示词带入本地制作台，按“剧本 → 资产 → 分镜 → 生成 → 剪辑”逐步验收。</p><a class="academy-practice-link" href="libtv-studio/index.html?course=${encodeURIComponent(article.title)}">打开本地跟练画布 ↗</a></div>
+        <div class="academy-practice-card"><span class="public-eyebrow">AI PRACTICE</span><h3>AI 跟练</h3><p>把课程提示词带入本地制作台，按“剧本 → 资产 → 分镜 → 生成 → 剪辑”逐步验收。</p><button class="academy-practice-link" data-start-practice="${escapeHTML(articleId)}">开始跟练</button><a class="academy-practice-link secondary-practice-link" href="libtv-studio/index.html?course=${encodeURIComponent(article.title)}">打开画布 ↗</a></div>
       </section>
       <footer class="academy-article-footer"><button class="secondary-action" data-article-back>返回学院教程</button></footer>
     </article>`;
@@ -2060,6 +2060,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
     outlet.querySelectorAll('[data-course-tab]').forEach((tab) => tab.classList.toggle('selected', tab === button));
     showToast(button.dataset.courseTab === 'mine' ? '我的课程需要登录授权后查看。' : button.dataset.courseTab === 'highlights' ? '显示 LibTV 亮点功能。' : '当前显示公开课程广场。');
   }));
+  outlet.querySelectorAll('[data-start-practice]').forEach((button) => button.addEventListener('click', () => openPracticeChecklist(button.dataset.startPractice, button.closest('.academy-article')?.querySelector('h1')?.textContent || '课程')));
   if (canonical === 'academy') setupAcademyTools(outlet);
   if (canonical === 'activity') setupActivityTools(outlet);
   if (canonical === '3d-box') setup3DPrevis(outlet);
@@ -2217,6 +2218,45 @@ function setupActivityTools(root) {
   };
   search.addEventListener('input', apply);
   status.addEventListener('change', apply);
+}
+
+function readPracticeState(articleId) {
+  try {
+    const all = JSON.parse(localStorage.getItem('libtv-replica:practice-v1') || '{}');
+    return Array.isArray(all[articleId]) ? all[articleId] : [];
+  } catch { return []; }
+}
+
+function openPracticeChecklist(articleId, title) {
+  const steps = ['阅读课程并记录关键功能', '新建或打开一个创作项目', '整理剧本、角色与参考素材', '完成至少一个分镜或节点练习', '保存结果并检查镜头/素材', '写下复盘与下一次修改目标'];
+  const saved = readPracticeState(articleId);
+  const render = () => {
+    const state = readPracticeState(articleId);
+    const done = state.filter(Boolean).length;
+    showDialog(`跟练 · ${title}`, `
+      <div class="practice-checklist">
+        <div class="practice-progress"><b>${done}/${steps.length}</b><span>已完成步骤</span></div>
+        ${steps.map((label, index) => `<label><input type="checkbox" data-practice-step="${index}" ${state[index] ? 'checked' : ''} /> ${label}</label>`).join('')}
+        <div class="dialog-actions"><button class="secondary-action" data-close-practice>关闭</button><button class="primary-action" data-open-practice-canvas>打开本地画布</button></div>
+      </div>`, () => {
+      const save = () => {
+        const all = JSON.parse(localStorage.getItem('libtv-replica:practice-v1') || '{}');
+        all[articleId] = steps.map((_, index) => dialogContent.querySelector(`[data-practice-step="${index}"]`).checked);
+        localStorage.setItem('libtv-replica:practice-v1', JSON.stringify(all));
+      };
+      dialogContent.querySelectorAll('[data-practice-step]').forEach((box) => box.addEventListener('change', () => {
+        save();
+        const allDone = [...dialogContent.querySelectorAll('[data-practice-step]')].every((item) => item.checked);
+        if (allDone) showToast('跟练步骤已全部完成。');
+        else openPracticeChecklist(articleId, title);
+      }));
+      dialogContent.querySelector('[data-close-practice]').addEventListener('click', closeDialog);
+      dialogContent.querySelector('[data-open-practice-canvas]').addEventListener('click', () => {
+        location.href = `libtv-studio/index.html?course=${encodeURIComponent(title)}`;
+      });
+    });
+  };
+  render();
 }
 
 function setupAcademyTools(root) {
