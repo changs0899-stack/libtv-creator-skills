@@ -2468,11 +2468,13 @@ async function openTaskCenter() {
   const rows = tasks.length ? tasks.slice(0, 30).map((task) => {
     const result = task.result || {};
     const error = result.error ? `<p class="task-error">${escapeHTML(result.error)}</p>` : '';
-    const audio = result.artifactUrl ? `<audio controls preload="none" src="${escapeHTML(result.artifactUrl)}"></audio>` : '';
+    const audio = result.artifactUrl && /\.(wav|mp3|m4a)(\?|$)/i.test(result.artifactUrl) ? `<audio controls preload="none" src="${escapeHTML(result.artifactUrl)}"></audio>` : '';
+    const video = result.artifactUrl && /\.mp4(\?|$)/i.test(result.artifactUrl) ? `<video controls preload="metadata" src="${escapeHTML(result.artifactUrl)}"></video>` : '';
     const archived = (result.artifacts || []).filter((item) => item.artifactUrl);
     const imageSources = archived.length ? archived.map((item) => item.artifactUrl) : (result.images || []);
     const images = Array.isArray(imageSources) && imageSources.length ? `<div class="task-images">${imageSources.slice(0, 4).map((url) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener"><img src="${escapeHTML(url)}" alt="生成结果" loading="lazy"></a>`).join('')}</div>` : '';
-    const saveButtons = archived.length ? `<div class="task-save-assets">${archived.map((item, index) => `<button class="secondary-action" data-save-generated="${escapeHTML(item.artifactUrl)}" data-name="${escapeHTML(`${task.id}-${index + 1}${item.artifactUrl.match(/\.[a-z0-9]+$/i)?.[0] || '.png'}`)}">存入素材库 ${index + 1}</button>`).join('')}</div>` : '';
+    const savable = archived.length ? archived : (result.artifactUrl ? [{ artifactUrl: result.artifactUrl }] : []);
+    const saveButtons = savable.length ? `<div class="task-save-assets">${savable.map((item, index) => `<button class="secondary-action" data-save-generated="${escapeHTML(item.artifactUrl)}" data-name="${escapeHTML(`${task.id}-${index + 1}${item.artifactUrl.match(/\.[a-z0-9]+$/i)?.[0] || '.bin'}`)}">存入素材库 ${index + 1}</button>`).join('')}</div>` : '';
     const provider = task.payload?.provider ? `<small>${escapeHTML(task.payload.provider)}${task.payload.model ? ` · ${escapeHTML(task.payload.model)}` : ''}</small>` : '';
     const dispatch = connected && task.status === 'pending_provider' ? `<button class="secondary-action task-dispatch" data-dispatch-task="${escapeHTML(task.id)}">配置并分发</button>` : '';
     const retry = connected && task.status === 'failed' ? `<button class="secondary-action task-dispatch" data-task-action="retry" data-task-id="${escapeHTML(task.id)}">重试</button>` : '';
@@ -2480,7 +2482,7 @@ async function openTaskCenter() {
     const cost = connected && ['completed', 'failed'].includes(task.status) ? `<button class="secondary-action task-dispatch" data-task-action="cost" data-task-id="${escapeHTML(task.id)}">成本 ${Number(task.cost || 0)}</button>` : '';
     return `<article class="task-row">
       <div class="task-main"><strong>${escapeHTML(task.kind)}</strong><span class="task-status ${escapeHTML(task.status)}">${escapeHTML(task.status)}</span><small>${escapeHTML(task.id)} · ${escapeHTML(String(task.created_at || '').slice(0, 19).replace('T', ' '))}</small>${provider}${dispatch}${retry}${cancel}${cost}</div>
-      ${error}${audio}${images}${saveButtons}
+      ${error}${audio}${video}${images}${saveButtons}
     </article>`;
   }).join('') : '<div class="academy-empty">暂无任务。可在下方创建一条泰语 TTS 测试任务。</div>';
 
