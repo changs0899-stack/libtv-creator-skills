@@ -116,6 +116,7 @@ function communityEntryToWork(item) {
     summary: (item.description || item.summary || '').slice(0, 300),
     publishedAt: item.publishAt || item.createAt || item.publishedAt || '',
     tags, tagCodes,
+    templateUuid: item.templateUuid || '', ownerUuid: item.ownerUuid || '',
     category: tagCodes.includes('short_series') ? 'short' : 'video',
     communityFeed: true,
   };
@@ -1572,8 +1573,12 @@ function openWorkDetails(title) {
   const media = work.videoUrl
     ? `<video controls preload="metadata" poster="${escapeHTML(work.image)}" src="${escapeHTML(work.videoUrl)}"></video>`
     : `<img src="${escapeHTML(work.image)}" alt="${escapeHTML(work.title)}" />`;
+  const related = works.filter((item) => item.title !== work.title && (item.author === work.author || (item.tags || []).some((tag) => (work.tags || []).includes(tag)))).slice(0, 4);
+  const relatedHtml = related.length ? `<section class="related-works"><h3>相关作品</h3><div>${related.map((item) => `<button data-related-work="${escapeHTML(item.title)}"><img src="${escapeHTML(item.image)}" alt="" loading="lazy" /><span>${escapeHTML(item.title)}</span></button>`).join('')}</div></section>` : '';
   showDialog('作品详情', `
-    <div class="work-detail">${media}<div class="work-detail-copy"><span class="section-kicker">${work.officialAward ? 'LIBTV AWARD WORK' : 'LIBTV COMMUNITY'}</span><h3>${escapeHTML(work.title)}</h3><p>创作者：${escapeHTML(work.author)}</p>${work.summary ? `<p>${escapeHTML(work.summary)}</p>` : ''}<p>${work.officialAward ? `来自活动 ${escapeHTML(work.sourceEvent)} 的公开获奖作品；封面、作者与点赞数来自公开活动记录，分镜和生成记录尚未取得。` : work.communityFeed ? '来自公开社区 Feed 的作品快照，可播放公开视频；创作过程和工程节点尚未取得。' : '这是一条来自首页公开精选区的参考作品。本地版本尚未取得该作品的分镜或生成记录。'}</p>${(work.tags || []).length ? `<div class="work-detail-tags">${work.tags.slice(0, 6).map((tag) => `<span>${escapeHTML(tag)}</span>`).join('')}</div>` : ''}${work.officialAward ? `<a class="secondary-action" href="https://www.liblib.tv/activity/${encodeURIComponent(work.sourceEvent)}" target="_blank" rel="noopener noreferrer">查看官方活动 ↗</a>` : ''}<button class="primary-action" data-remix="${escapeHTML(work.title)}">在本地项目中参考</button></div></div>`, () => {
+    <div class="work-detail">${media}<div class="work-detail-copy"><span class="section-kicker">${work.officialAward ? 'LIBTV AWARD WORK' : 'LIBTV COMMUNITY'}</span><h3>${escapeHTML(work.title)}</h3><p>创作者：<button class="inline-author" data-detail-author="${escapeHTML(work.author)}">${escapeHTML(work.author)}</button></p>${work.publishedAt ? `<p>发布时间：${escapeHTML(String(work.publishedAt).slice(0, 16))}</p>` : ''}${work.summary ? `<p>${escapeHTML(work.summary)}</p>` : ''}<p>${work.officialAward ? `来自活动 ${escapeHTML(work.sourceEvent)} 的公开获奖作品；封面、作者与点赞数来自公开活动记录，分镜和生成记录尚未取得。` : work.communityFeed ? '来自公开社区 Feed 的作品快照，可播放公开视频；创作过程和工程节点尚未取得。' : '这是一条来自首页公开精选区的参考作品。本地版本尚未取得该作品的分镜或生成记录。'}</p>${(work.tags || []).length ? `<div class="work-detail-tags">${work.tags.slice(0, 6).map((tag) => `<span>${escapeHTML(tag)}</span>`).join('')}</div>` : ''}${work.officialAward ? `<a class="secondary-action" href="https://www.liblib.tv/activity/${encodeURIComponent(work.sourceEvent)}" target="_blank" rel="noopener noreferrer">查看官方活动 ↗</a>` : ''}<button class="primary-action" data-remix="${escapeHTML(work.title)}">在本地项目中参考</button></div></div>${relatedHtml}`, () => {
+    dialogContent.querySelector('[data-detail-author]')?.addEventListener('click', () => openAuthorWorks(work.author));
+    dialogContent.querySelectorAll('[data-related-work]').forEach((button) => button.addEventListener('click', () => openWorkDetails(button.dataset.relatedWork)));
     dialogContent.querySelector('[data-remix]').addEventListener('click', () => {
       const project = createProject({ prompt: `参考作品《${work.title}》的视觉方向，创作一个原创短片。`, mode: 'canvas', model: selectedModel });
       project.referenceTitle = work.title;
