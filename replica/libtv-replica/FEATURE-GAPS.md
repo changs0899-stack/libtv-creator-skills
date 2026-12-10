@@ -30,6 +30,10 @@
 - 本地 artifact 与静态文件支持 HTTP Range（206、Content-Range、Accept-Ranges、416），MP4/WAV 可拖动和分段加载；新增 Range 测试，后端共 **50 项通过**。
 - 已实测 CDN 视频支持 Range；部分长片体积较大，首帧加载可能需要缓冲。
 
+## 2026-12-11 通知中心
+
+- 顶栏新增通知铃铛与未读计数；后台每 20 秒检查任务状态，完成/失败写入本地通知，可打开任务中心、全部标为已读并保留最近 30 条。实测通知列表和已读后角标隐藏。
+
 ## 2026-12-10 任务筛选
 
 - 任务中心支持按 ID/类型/结果搜索和 queued、running、pending_provider、completed、failed、cancelled 状态筛选；自动刷新保留筛选条件，无结果显示空态。

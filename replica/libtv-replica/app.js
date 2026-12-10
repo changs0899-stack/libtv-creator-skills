@@ -2440,6 +2440,63 @@ async function openCommerceView(view) {
   });
 }
 
+const notificationKey = 'libtv-replica:notifications-v1';
+const taskStatusKey = 'libtv-replica:task-status-cache';
+
+function readNotifications() {
+  try { return JSON.parse(localStorage.getItem(notificationKey) || '[]'); } catch { return []; }
+}
+
+function updateNotificationBadge() {
+  const unread = readNotifications().filter((item) => !item.read).length;
+  const badge = document.querySelector('#notification-count');
+  if (!badge) return;
+  badge.textContent = String(unread);
+  badge.hidden = unread === 0;
+}
+
+function pushNotification(title, body, taskId = '') {
+  const items = [{ id: newId(), title, body, taskId, read: false, createdAt: new Date().toISOString() }, ...readNotifications()].slice(0, 30);
+  localStorage.setItem(notificationKey, JSON.stringify(items));
+  updateNotificationBadge();
+}
+
+function openNotifications() {
+  const items = readNotifications();
+  const rows = items.length ? items.map((item) => `<article class="notification-row ${item.read ? 'read' : 'unread'}" data-notification-task="${escapeHTML(item.taskId)}"><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML(item.body)}</p><small>${dateLabel(item.createdAt)}</small></article>`).join('') : '<div class="academy-empty">暂无通知。</div>';
+  showDialog('通知中心', `<div class="notification-list">${rows}</div><div class="dialog-actions spread"><button class="secondary-action" data-read-notifications>全部标为已读</button><button class="primary-action" data-close-notifications>关闭</button></div>`, () => {
+    dialogContent.querySelector('[data-close-notifications]').addEventListener('click', closeDialog);
+    dialogContent.querySelector('[data-read-notifications]').addEventListener('click', () => {
+      localStorage.setItem(notificationKey, JSON.stringify(readNotifications().map((item) => ({ ...item, read: true }))));
+      updateNotificationBadge();
+      openNotifications();
+    });
+    dialogContent.querySelectorAll('[data-notification-task]').forEach((row) => row.addEventListener('click', () => {
+      if (row.dataset.notificationTask) { closeDialog(); openTaskCenter(); }
+    }));
+  });
+}
+
+async function pollTaskNotifications() {
+  if (location.protocol === 'file:') return;
+  try {
+    const response = await fetch('/api/tasks');
+    if (!response.ok) return;
+    const tasks = (await response.json()).tasks || [];
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem(taskStatusKey) || '{}'); } catch {}
+    const next = {};
+    tasks.forEach((task) => {
+      next[task.id] = task.status;
+      const previous = cache[task.id];
+      if (previous && previous !== task.status && ['completed', 'failed'].includes(task.status)) {
+        pushNotification(task.status === 'completed' ? '任务完成' : '任务失败', `${task.kind} · ${task.id}`, task.id);
+      }
+    });
+    localStorage.setItem(taskStatusKey, JSON.stringify(next));
+  } catch {}
+}
+
 let taskFilterState = { query: '', status: 'all' };
 
 async function openTaskCenter() {
@@ -2807,3 +2864,7 @@ if (initialAppPath !== '/') {
 renderWorks();
 loadStoredAssets();
 hydrateAppState().then(() => watchServerTasks());
+updateNotificationBadge();
+document.querySelector('#notification-button')?.addEventListener('click', openNotifications);
+setInterval(pollTaskNotifications, 20000);
+setTimeout(pollTaskNotifications, 3000);
