@@ -2581,10 +2581,16 @@ launchOverlay?.addEventListener('click', (event) => { if (event.target === launc
 if (readStore(storageKeys.launchDismissed, false)) launchOverlay?.classList.add('dismissed');
 dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDialog(); });
 dialog.addEventListener('close', () => { if (!dialog.open) dialogContent.innerHTML = ''; });
-document.addEventListener('keydown', (event) => {
-  if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+promptField.addEventListener('keydown', (event) => {
+  if (event.key === '/' && !promptField.value && !dialog.open) {
     event.preventDefault();
-    search.focus();
+    openSkills();
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === '/' && !dialog.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    event.preventDefault();
+    openSkills();
   }
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') submitCreation();
 });
