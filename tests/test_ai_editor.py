@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from studio.adapters.ai_editor import export_project
+from studio.adapters.ai_editor import export_project, from_editor_project
 
 
 class AIEditorExportTests(unittest.TestCase):
@@ -34,6 +34,10 @@ class AIEditorExportTests(unittest.TestCase):
             self.assertEqual(prompt["characters"], ["Ming"])
             self.assertEqual(prompt["motionPrompt"], "slow push")
             self.assertIn("Hello", prompt["voiceoverText"])
+            roundtrip = from_editor_project(converted)
+            self.assertEqual(roundtrip["title"], "Test Film")
+            self.assertEqual(len(roundtrip["shots"]), 1)
+            self.assertIn("door scene", roundtrip["shots"][0]["imagePrompt"])
 
 
 if __name__ == "__main__":

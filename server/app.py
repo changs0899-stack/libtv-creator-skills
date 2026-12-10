@@ -540,6 +540,26 @@ class StudioHandler(BaseHTTPRequestHandler):
                     return self._json(400, {"ok": False, "error": "no configured provider"})
                 task = dispatch_task(self.db_path, task_id, requested, str(body.get("model") or ""))
                 return self._json(200, {"ok": True, "task": task})
+            if path == "/api/integrations/ai-editor/import":
+                from studio.adapters.ai_editor import from_editor_project
+                source = Path(str(body.get("path") or "")).expanduser()
+                if source.is_dir():
+                    source = source / "project.json"
+                if not source.is_file():
+                    return self._json(404, {"ok": False, "error": "project.json not found"})
+                data = json.loads(source.read_text(encoding="utf-8"))
+                return self._json(200, {"ok": True, "project": from_editor_project(data)})
+            if path == "/api/integrations/ai-editor/export":
+                from studio.adapters.ai_editor import export_project
+                import tempfile
+                folder = Path(str(body.get("folderPath") or "")).expanduser()
+                if not str(folder):
+                    return self._json(400, {"ok": False, "error": "folderPath required"})
+                with tempfile.TemporaryDirectory(prefix="unified-project-") as tmp:
+                    source = Path(tmp) / "project.json"
+                    source.write_text(json.dumps(body.get("project") or {}, ensure_ascii=False), encoding="utf-8")
+                    result = export_project(source, folder)
+                return self._json(200, {"ok": True, "result": result})
             if path == "/api/render":
                 project_id = str(body.get("projectId") or "")
                 if not project_id:

@@ -1,5 +1,10 @@
 # 功能覆盖与待补清单
 
+## 2026-12-10 AI Editor 双向工程同步
+
+- 新增 AI Editor v2 `project.json` 反向转换：读取 `storyBible + projectHub.shotPrompts`，恢复镜头、提示词、台词和角色；真实《门在身后》工程成功导入 4 镜。
+- 项目列表支持按本机路径导入，项目详情支持导出到指定 AI Editor 文件夹；后端提供 import/export API。MCP 概览/镜头调用在当前实例超时，因此采用稳定的文件级双向同步，不宣称实时双向。
+
 ## 2026-12-10 视频播放修复
 
 - 从缓存 `initialAwards.finalOutput` 恢复 **295 条获奖作品视频地址**；活动卡片新增播放按钮，精选作品详情支持视频、摘要和标签。

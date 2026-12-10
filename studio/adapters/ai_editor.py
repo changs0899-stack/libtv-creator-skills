@@ -11,6 +11,44 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
+def from_editor_project(data: dict) -> dict:
+    """Convert AI Editor v2 project.json back to the unified contract."""
+    bible = data.get("storyBible") or {}
+    shots = []
+    for record in (data.get("projectHub") or {}).get("shotPrompts") or []:
+        index = int(record.get("shot") or len(shots) + 1)
+        dialogue = record.get("voiceoverText") or ""
+        shots.append({
+            "id": f"ai-editor-{index}", "index": index,
+            "durationSec": float(record.get("durationSec") or 3),
+            "shotSize": record.get("cameraAngle") or "",
+            "cameraMove": record.get("cameraMovement") or record.get("motionPrompt") or "",
+            "visual": record.get("description") or "",
+            "imagePrompt": record.get("prompt") or "",
+            "videoPrompt": record.get("motionPrompt") or "",
+            "dialogue": [{"text": dialogue}] if dialogue else [],
+            "sfx": dialogue, "status": "draft",
+            "referenceIds": record.get("characters") or [],
+            "assetIds": [],
+        })
+    shots.sort(key=lambda shot: shot["index"])
+    return {
+        "schemaVersion": "1.0", "id": str(data.get("projectUuid") or data.get("name") or "ai-editor-import"),
+        "title": data.get("name") or bible.get("title") or "AI Editor Project",
+        "format": "short_drama", "aspectRatio": data.get("aspectRatio") or "9:16",
+        "targetDurationSec": sum(shot["durationSec"] for shot in shots) or 30,
+        "language": "zh-CN", "style": "cinematic",
+        "logline": bible.get("logline") or "",
+        "script": {"sourceText": bible.get("script") or "", "scenes": []},
+        "characters": [{"id": c.get("name"), "name": c.get("name")} for c in bible.get("characters") or []
+                        if (isinstance(c, dict) and c.get("name")) or isinstance(c, str)],
+        "locations": [], "props": [], "shots": shots,
+        "assets": [], "generationJobs": [], "timeline": {"tracks": [], "fps": 30},
+        "export": {"recipe": "ai_editor", "fps": 30},
+        "metadata": {"source": "ai-editor-v2", "savedAt": data.get("savedAt")},
+    }
+
+
 def export_project(unified_path: str | Path, out_dir: str | Path) -> dict:
     src = Path(unified_path)
     project = json.loads(src.read_text(encoding="utf-8"))
