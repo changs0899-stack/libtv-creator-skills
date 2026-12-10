@@ -11,6 +11,7 @@ quick offline check (reported as not verified).
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -66,7 +67,7 @@ def run_suite(name: str, script: list[str]) -> dict:
         report = Path(tmp) / f"{name}.json"
         try:
             done = subprocess.run([sys.executable, *script, "--report", str(report)], cwd=ROOT,
-                                  capture_output=True, text=True, timeout=900)
+                                  capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
         except subprocess.TimeoutExpired:
             return {"ok": False, "error": "timeout"}
         if report.is_file():
@@ -99,7 +100,7 @@ def main() -> int:
     markers_only = "--markers-only" in sys.argv
     functional = {}
     if not markers_only:
-        if not shutil.which("ffmpeg"):
+        if not (os.environ.get("FFMPEG_PATH") or shutil.which("ffmpeg")):
             functional["pipeline"] = {"ok": False, "error": "ffmpeg not installed"}
         else:
             functional["pipeline"] = run_suite("pipeline", SUITES["pipeline"])
