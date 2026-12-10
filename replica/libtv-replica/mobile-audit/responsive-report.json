@@ -19,20 +19,20 @@
       {
         "tag": "SPAN",
         "cls": "update-caption",
-        "right": 480,
+        "right": 476,
         "left": 348
       },
       {
         "tag": "STRONG",
         "cls": "",
-        "right": 424,
+        "right": 423,
         "left": 348
       },
       {
         "tag": "SPAN",
         "cls": "update-tag",
-        "right": 480,
-        "left": 428
+        "right": 476,
+        "left": 427
       },
       {
         "tag": "A",
@@ -123,7 +123,14 @@
     "route": "/3d-box",
     "scrollWidth": 390,
     "innerWidth": 390,
-    "offenders": [],
+    "offenders": [
+      {
+        "tag": "DIV",
+        "cls": "previs-grid",
+        "right": 490,
+        "left": -100
+      }
+    ],
     "redPacket": "none",
     "h1": "LibTV 3D-BOX · 你的专业影视空间"
   },
