@@ -55,6 +55,22 @@ def build_srt(project: dict) -> str:
     return "\n".join(blocks)
 
 
+AUDIO_FIELDS = ("narrationUrl", "audioUrl", "soundtrackUrl")
+
+
+def audio_tracks(project: dict) -> list[dict]:
+    """Narration (narrationUrl, legacy audioUrl) and background music (soundtrackUrl)."""
+    tracks = []
+    narration = project.get("narrationUrl") or project.get("audioUrl") or ""
+    if narration:
+        tracks.append({"role": "narration", "url": narration,
+                       "volume": float(project.get("narrationVolume") or project.get("audioVolume") or 1.0)})
+    if project.get("soundtrackUrl"):
+        tracks.append({"role": "bgm", "url": project["soundtrackUrl"],
+                       "volume": float(project.get("bgmVolume") or 0.35)})
+    return tracks
+
+
 def build_render_plan(project: dict, artifacts_dir: Path, fps: int = 30) -> dict:
     aspect = project.get("aspectRatio") or "9:16"
     width, height = RESOLUTIONS.get(aspect, (1080, 1920))
@@ -86,6 +102,14 @@ def build_render_plan(project: dict, artifacts_dir: Path, fps: int = 30) -> dict
         if kind == "missing" or (source_url and not path):
             missing.append(index)
         shots.append(item)
+    unapproved = [s["index"] for s in shots if not s["approved"]]
+    audio = []
+    missing_audio = []
+    for track in audio_tracks(project):
+        path = artifact_path(track["url"], artifacts_dir)
+        audio.append({**track, "localPath": str(path) if path else None})
+        if not path:
+            missing_audio.append(track["role"])
     return {
         "schema": "libtv-render-plan/v1",
         "projectId": project.get("id"),
@@ -94,7 +118,11 @@ def build_render_plan(project: dict, artifacts_dir: Path, fps: int = 30) -> dict
         "targetDurationSec": round(sum(s["durationSec"] for s in shots), 3),
         "shots": shots,
         "missingShots": missing,
-        "ready": bool(shots) and not missing,
+        "ready": bool(shots) and not missing and not missing_audio,
+        "unapprovedShots": unapproved,
+        "reviewReady": bool(shots) and not unapproved,
+        "audio": audio,
+        "missingAudio": missing_audio,
         "subtitleFile": f"subtitles/{project.get('id', 'project')}.srt",
         "concatFile": "concat.txt",
         "note": "Normalize each segment to the same codec/fps/size, concat, then mix subtitles/audio. Remote URLs must be downloaded before local rendering.",

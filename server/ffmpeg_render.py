@@ -6,7 +6,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .render import artifact_path, build_render_plan, build_srt
+from .render import build_render_plan, build_srt
 
 
 def find_ffmpeg(explicit: str = "") -> str:
@@ -39,11 +39,44 @@ def run_command(command: list[str], timeout: int = 600, cwd: Path | None = None)
         raise RuntimeError(f"ffmpeg failed: {tail}")
 
 
+def audio_mix_command(ffmpeg: str, video: Path, tracks: list[dict], duration: float, output: Path) -> list[str]:
+    """Mix narration + BGM under the silent timeline. Audio is padded/trimmed to the
+    video length so the picture is never truncated. BGM ducks under narration."""
+    command = [ffmpeg, "-y", "-i", str(video)]
+    for track in tracks:
+        command += ["-i", track["localPath"]]
+    parts = []
+    labels = {}
+    for i, track in enumerate(tracks, start=1):
+        label = f"a{i}"
+        parts.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                     f"volume={track['volume']},apad,atrim=0:{duration}[{label}]")
+        labels[track["role"]] = label
+    if "narration" in labels and "bgm" in labels:
+        parts.append(f"[{labels['narration']}]asplit=2[nar][key]")
+        parts.append(f"[{labels['bgm']}][key]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=400[duck]")
+        parts.append("[nar][duck]amix=inputs=2:duration=first:normalize=0[aout]")
+    else:
+        parts.append(f"[{next(iter(labels.values()))}]anull[aout]")
+    command += [
+        "-filter_complex", ";".join(parts), "-map", "0:v:0", "-map", "[aout]",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(duration),
+        "-movflags", "+faststart", str(output),
+    ]
+    return command
+
+
 def render_project(project: dict, artifacts_dir: Path, work_dir: Path, output_path: Path,
-                   ffmpeg_path: str = "") -> dict:
+                   ffmpeg_path: str = "", allow_unapproved: bool = False) -> dict:
     plan = build_render_plan(project, artifacts_dir)
-    if not plan["ready"]:
+    if plan["missingShots"]:
         raise ValueError(f"missing local media for shots: {plan['missingShots']}")
+    if plan["missingAudio"]:
+        raise ValueError(f"audio is not available locally: {plan['missingAudio']}")
+    if not plan["shots"]:
+        raise ValueError("storyboard is empty")
+    if plan["unapprovedShots"] and not allow_unapproved:
+        raise ValueError(f"shots not approved in review: {plan['unapprovedShots']}")
     ffmpeg = find_ffmpeg(ffmpeg_path)
     work_dir.mkdir(parents=True, exist_ok=True)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -72,20 +105,11 @@ def render_project(project: dict, artifacts_dir: Path, work_dir: Path, output_pa
         ], cwd=work_dir)
         current = subtitled
         subtitle_burned = True
-    audio_url = project.get("narrationUrl") or project.get("audioUrl") or project.get("soundtrackUrl") or ""
-    audio_path = artifact_path(audio_url, artifacts_dir) if audio_url else None
     audio_mixed = False
-    if audio_url:
-        if not audio_path:
-            raise ValueError(f"audio is not available locally: {audio_url}")
+    tracks = [t for t in plan["audio"] if t["localPath"]]
+    if tracks:
         muxed = work_dir / "muxed.mp4"
-        volume = float(project.get("audioVolume") or 0.35)
-        run_command([
-            ffmpeg, "-y", "-i", current, "-i", str(audio_path),
-            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "192k", "-af", f"volume={volume}",
-            "-shortest", "-movflags", "+faststart", str(muxed),
-        ])
+        run_command(audio_mix_command(ffmpeg, current, tracks, plan["targetDurationSec"], muxed))
         current = muxed
         audio_mixed = True
     shutil.copy2(current, output_path)
@@ -96,5 +120,6 @@ def render_project(project: dict, artifacts_dir: Path, work_dir: Path, output_pa
         "path": str(output_path), "bytes": output_path.stat().st_size,
         "durationSec": plan["targetDurationSec"], "width": plan["width"],
         "height": plan["height"], "fps": plan["fps"], "shots": len(segments),
-        "audio": audio_mixed, "subtitleBurned": subtitle_burned,
+        "audio": audio_mixed, "audioTracks": [t["role"] for t in tracks],
+        "subtitleBurned": subtitle_burned, "draft": bool(plan["unapprovedShots"]),
     }

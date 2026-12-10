@@ -22,6 +22,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STATIC = ROOT / "replica" / "libtv-replica"
 DEFAULT_DB = Path(os.environ.get("STUDIO_DB", str(ROOT / "server" / "data" / "studio.db")))
 ARTIFACT_DIR = Path(os.environ.get("STUDIO_ARTIFACTS", str(DEFAULT_DB.parent / "artifacts")))
+MAX_UPLOAD = int(os.environ.get("STUDIO_MAX_UPLOAD_MB", "1024")) * 1024 * 1024
+UPLOAD_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".webm",
+                ".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".srt", ".json"}
+PUBLIC_API = {"/api/health"}
+
+
+def studio_token() -> str:
+    return os.environ.get("STUDIO_TOKEN", "").strip()
 
 CATALOG = {
     "currency": "CNY",
@@ -390,6 +398,25 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _authorized(self, path: str) -> bool:
+        token = studio_token()
+        if not token or not path.startswith("/api/") or path in PUBLIC_API:
+            return True
+        import hmac
+        from http.cookies import SimpleCookie
+        supplied = self.headers.get("X-Studio-Token") or ""
+        auth = self.headers.get("Authorization") or ""
+        if auth.startswith("Bearer "):
+            supplied = supplied or auth[7:]
+        if not supplied and self.headers.get("Cookie"):
+            cookie = SimpleCookie(self.headers.get("Cookie"))
+            if "studio_token" in cookie:
+                supplied = cookie["studio_token"].value
+        return bool(supplied) and hmac.compare_digest(supplied.encode(), token.encode())
+
+    def _deny(self) -> None:
+        self._json(401, {"ok": False, "error": "unauthorized", "authRequired": True})
+
     def _body(self) -> dict:
         length = int(self.headers.get("Content-Length") or 0)
         if length > 1_000_000:
@@ -399,8 +426,11 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):  # noqa: N802
         path = urlparse(self.path).path
+        if not self._authorized(path):
+            return self._deny()
         if path == "/api/health":
-            return self._json(200, {"ok": True, "service": "libtv-local-studio", "database": "sqlite"})
+            return self._json(200, {"ok": True, "service": "libtv-local-studio", "database": "sqlite",
+                                    "authRequired": bool(studio_token())})
         if path.startswith("/api/render-plan/"):
             project_id = path.rsplit("/", 1)[-1]
             projects = get_state(self.db_path, "projects") or []
@@ -409,6 +439,24 @@ class StudioHandler(BaseHTTPRequestHandler):
                 return self._json(404, {"ok": False, "error": "project not found"})
             from .render import build_render_plan
             return self._json(200, build_render_plan(project, ARTIFACT_DIR))
+        if path.startswith("/api/publish-package/"):
+            project_id = path.rsplit("/", 1)[-1]
+            projects = get_state(self.db_path, "projects") or []
+            project = next((p for p in projects if p.get("id") == project_id), None)
+            if not project:
+                return self._json(404, {"ok": False, "error": "project not found"})
+            from .publish import build_publish_package, publish_blockers
+            blockers = publish_blockers(project, ARTIFACT_DIR)
+            if blockers:
+                return self._json(409, {"ok": False, "error": "not ready to publish", "blockers": blockers})
+            data = build_publish_package(project, ARTIFACT_DIR)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Disposition", f'attachment; filename="publish-{project_id}.zip"')
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if path == "/api/providers":
             from .providers import provider_status
             return self._json(200, provider_status())
@@ -459,6 +507,10 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):  # noqa: N802
         path = urlparse(self.path).path
+        if not self._authorized(path):
+            return self._deny()
+        if path == "/api/artifacts/upload":
+            return self._upload_artifact()
         try:
             body = self._body()
             if path == "/api/academy/progress":
@@ -483,13 +535,11 @@ class StudioHandler(BaseHTTPRequestHandler):
                 task = next((t for t in tasks if t["id"] == task_id), None)
                 if not task:
                     return self._json(404, {"ok": False, "error": "task not found"})
-                if task["kind"] == "video.generate":
-                    return self._json(400, {"ok": False, "error": "video executor not registered; task remains pending_provider"})
                 requested = str(body.get("provider") or "")
                 if not requested:
                     from .providers import provider_status
                     candidates = [p for p in provider_status()["providers"]
-                                  if p.get("configured") and task["kind"] in p.get("kinds", [])]
+                                  if p.get("configured") and p.get("executable") and task["kind"] in p.get("kinds", [])]
                     requested = candidates[0]["id"] if candidates else ""
                 if not requested:
                     return self._json(400, {"ok": False, "error": "no configured provider"})
@@ -499,8 +549,21 @@ class StudioHandler(BaseHTTPRequestHandler):
                 project_id = str(body.get("projectId") or "")
                 if not project_id:
                     return self._json(400, {"ok": False, "error": "projectId required"})
-                task = create_task(self.db_path, "render.timeline", {"projectId": project_id})
-                return self._json(201, {"ok": True, "task": task})
+                projects = get_state(self.db_path, "projects") or []
+                project = next((p for p in projects if p.get("id") == project_id), None)
+                if not project:
+                    return self._json(404, {"ok": False, "error": "project not found"})
+                from .render import build_render_plan
+                plan = build_render_plan(project, ARTIFACT_DIR)
+                allow = bool(body.get("allowUnapproved"))
+                if plan["missingShots"] or plan["missingAudio"] or not plan["shots"]:
+                    return self._json(409, {"ok": False, "error": "media missing", "missingShots": plan["missingShots"],
+                                            "missingAudio": plan["missingAudio"]})
+                if plan["unapprovedShots"] and not allow:
+                    return self._json(409, {"ok": False, "error": "review not complete",
+                                            "unapprovedShots": plan["unapprovedShots"]})
+                task = create_task(self.db_path, "render.timeline", {"projectId": project_id, "allowUnapproved": allow})
+                return self._json(201, {"ok": True, "task": task, "draft": bool(plan["unapprovedShots"])})
             if path == "/api/tasks":
                 kind = str(body.get("kind") or "").strip()
                 if not kind:
@@ -515,13 +578,47 @@ class StudioHandler(BaseHTTPRequestHandler):
                 record_error(self.db_path, str(body.get("message") or "unknown"), str(body.get("stack") or ""))
                 return self._json(202, {"ok": True})
             return self._json(404, {"ok": False, "error": "not_found"})
+        except KeyError:
+            return self._json(404, {"ok": False, "error": "task not found"})
         except ValueError as e:
             return self._json(400, {"ok": False, "error": str(e)})
         except Exception as e:
             return self._json(500, {"ok": False, "error": type(e).__name__})
 
+    def _upload_artifact(self):
+        from urllib.parse import parse_qs
+        query = parse_qs(urlparse(self.path).query)
+        raw_name = Path((query.get("name") or [""])[0]).name
+        suffix = Path(raw_name).suffix.lower()
+        if suffix not in UPLOAD_TYPES:
+            return self._json(400, {"ok": False, "error": f"unsupported file type: {suffix or 'none'}"})
+        length = int(self.headers.get("Content-Length") or 0)
+        if length <= 0 or length > MAX_UPLOAD:
+            return self._json(413 if length else 400, {"ok": False, "error": "invalid upload size"})
+        stem = "".join(c if c.isalnum() or c in "-_" else "_" for c in Path(raw_name).stem)[:60] or "upload"
+        name = f"up_{uuid.uuid4().hex[:10]}_{stem}{suffix}"
+        ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
+        target = ARTIFACT_DIR / name
+        remaining = length
+        with open(target, "wb") as out:
+            while remaining:
+                chunk = self.rfile.read(min(1 << 20, remaining))
+                if not chunk:
+                    break
+                out.write(chunk)
+                remaining -= len(chunk)
+        if remaining:
+            target.unlink(missing_ok=True)
+            return self._json(400, {"ok": False, "error": "upload truncated"})
+        asset = upsert_asset(self.db_path, {"id": name, "name": raw_name or name, "size": length,
+                                            "type": self.headers.get("Content-Type") or "application/octet-stream",
+                                            "artifactUrl": f"/api/artifacts/{name}", "source": "upload"})
+        return self._json(201, {"ok": True, "artifactUrl": f"/api/artifacts/{name}", "asset": asset})
+
     def do_PUT(self):  # noqa: N802
         path = urlparse(self.path).path
+        if not self._authorized(path):
+            return self._deny()
         try:
             body = self._body()
             if path.startswith("/api/state/"):
@@ -534,6 +631,8 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def do_PATCH(self):  # noqa: N802
         path = urlparse(self.path).path
+        if not self._authorized(path):
+            return self._deny()
         try:
             body = self._body()
             if path.startswith("/api/tasks/"):
@@ -549,6 +648,8 @@ class StudioHandler(BaseHTTPRequestHandler):
 
     def do_DELETE(self):  # noqa: N802
         path = urlparse(self.path).path
+        if not self._authorized(path):
+            return self._deny()
         if path.startswith("/api/assets/"):
             asset_id = path.rsplit("/", 1)[-1]
             delete_asset(self.db_path, asset_id)
@@ -560,7 +661,7 @@ class StudioHandler(BaseHTTPRequestHandler):
         candidate = (root / path.lstrip("/")).resolve()
         if path == "/" or not Path(path).suffix:
             candidate = root / "index.html"
-        if not str(candidate).startswith(str(root)) or not candidate.is_file():
+        if not candidate.is_relative_to(root) or not candidate.is_file():
             self.send_error(404)
             return
         data = candidate.read_bytes()
@@ -585,6 +686,9 @@ def create_server(host: str = "127.0.0.1", port: int = 8787,
 def main():
     port = int(os.environ.get("PORT", "8787"))
     host = os.environ.get("HOST", "127.0.0.1")
+    if host not in {"127.0.0.1", "localhost", "::1"} and not studio_token():
+        raise SystemExit("Refusing to listen on a non-loopback address without STUDIO_TOKEN. "
+                         "Set STUDIO_TOKEN to a long random string.")
     server = create_server(host, port)
     print(f"LibTV local studio: http://{host}:{port}", flush=True)
     server.serve_forever()

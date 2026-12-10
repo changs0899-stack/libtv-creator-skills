@@ -1,20 +1,50 @@
+# Usage:  STUDIO_TOKEN=$(openssl rand -hex 24) docker compose up -d --build
+x-studio-env: &studio-env
+  STUDIO_DB: /data/studio.db
+  STUDIO_ARTIFACTS: /data/artifacts
+  STUDIO_TOKEN: ${STUDIO_TOKEN:?set STUDIO_TOKEN to a long random string}
+  FAL_KEY: ${FAL_KEY:-}
+  FAL_VIDEO_MODEL: ${FAL_VIDEO_MODEL:-}
+  COMFYUI_URL: ${COMFYUI_URL:-}
+  COMFYUI_IMAGE_WORKFLOW: ${COMFYUI_IMAGE_WORKFLOW:-}
+  COMFYUI_VIDEO_WORKFLOW: ${COMFYUI_VIDEO_WORKFLOW:-}
+  VOICESTUDIO_URL: ${VOICESTUDIO_URL:-http://host.docker.internal:3900}
+
 services:
   studio:
     build: .
     ports:
-      - "8787:8787"
+      - "127.0.0.1:8787:8787"
     volumes:
       - studio-data:/data
+      - ./workflows:/workflows:ro
     environment:
-      - STUDIO_DB=/data/studio.db
-      - PORT=8787
-      - HOST=0.0.0.0
+      <<: *studio-env
+      PORT: "8787"
+      HOST: 0.0.0.0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/api/health', timeout=3)"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 8s
+
+  worker:
+    build: .
+    command: ["python", "-m", "server.worker", "--loop"]
+    depends_on:
+      studio:
+        condition: service_healthy
+    volumes:
+      - studio-data:/data
+      - ./workflows:/workflows:ro
+    environment:
+      <<: *studio-env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
 
 volumes:
   studio-data:

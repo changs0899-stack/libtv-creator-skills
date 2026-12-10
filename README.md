@@ -174,15 +174,44 @@ python -m server.app
 # open http://127.0.0.1:8787/academy
 ```
 
-或使用 Docker：
+或使用 Docker（studio + worker 两个服务，内置 FFmpeg 和泰文/中日韩字体）：
 
 ```bash
-docker compose up --build
+export STUDIO_TOKEN=$(openssl rand -hex 24)   # 必填：服务对外监听时必须有访问令牌
+docker compose up -d --build
+# 浏览器打开 http://127.0.0.1:8787 ，首次调用接口时输入 STUDIO_TOKEN
+```
+
+`server.app` 监听非本机地址且没有 `STUDIO_TOKEN` 时会拒绝启动。设置令牌后，除 `/api/health` 外的所有 `/api/*` 都需要 `X-Studio-Token`、`Authorization: Bearer` 或 `studio_token` cookie（前端自动处理）。
+
+### 完整制作闭环
+
+剧本/项目 → 分镜 → 图片/视频任务（FAL 或 ComfyUI）→ 版本回写 → 人工审阅 → SRT/EDL/CSV/审阅报告 →
+FFmpeg 渲染（**未全部审阅通过只能出草稿**）→ 字幕烧录 + 旁白/BGM 混音（BGM 自动压低）→
+成片回写项目 → 泰国发布包 ZIP（成片、SRT、封面、文案、清单）→ 数据 CSV 复盘 → 交付检查 100%。
+
+| 环节 | 接口 / 说明 |
+|---|---|
+| 上传本地素材 | `POST /api/artifacts/upload?name=x.wav`（图片/视频/音频/SRT，默认上限 1GB） |
+| 视频生成 | `video.generate`：`provider=fal`（`FAL_VIDEO_MODEL`）或 `provider=comfyui`（`COMFYUI_URL` + 工作流 JSON，见 `workflows/README.md`） |
+| 成本 | 完成时按 `server/pricing.json` 估算写入 `cost`，可用 `STUDIO_PRICING` 指向自己的价目表 |
+| 渲染 | `POST /api/render`；有未审阅镜头返回 409，带 `allowUnapproved:true` 出草稿 |
+| 成片 | 回写到项目 `finalVideo` / `draftVideo` / `renderVersions` |
+| 发布包 | `GET /api/publish-package/<项目ID>`；需正式成片 + 已勾选权利确认 |
+| 中断恢复 | worker 启动时把遗留的 `running` 任务标为 `failed`，可直接重试 |
+
+验证（CI 每次提交都会跑，另有 Docker 构建 + compose 冒烟测试）：
+
+```bash
+python -m unittest discover -s tests          # 单元测试
+python scripts/e2e_pipeline.py                # 服务端全链路：鉴权→上传→ComfyUI 出图/视频→审阅门禁→渲染→混音→回写→发布包→备份恢复
+python scripts/e2e_ui_pipeline.py             # 浏览器全链路（Playwright + Chrome，390px）
+python scripts/audit_coverage.py              # 运行以上两套 E2E 并生成 coverage-audit.json
 ```
 
 提供 `/api/health`、学院进度读写、会员/积分目录、本地订单占位、项目/历史状态、资产元数据、任务队列和客户端错误收集。订单状态固定为 `pending_payment`，不执行真实支付；数据库保存在 `server/data/studio.db` 或 Docker volume。
 
-执行本地 TTS 队列任务（需 VoiceStudio 运行）：
+执行队列任务（TTS 需 VoiceStudio；图片/视频需 FAL key 或 ComfyUI；渲染需 FFmpeg）：
 
 ```bash
 python -m server.worker --once   # 处理一个 queued 任务
@@ -197,7 +226,7 @@ python -m server.worker --loop   # 持续轮询
 python -m studio.cli export-ai-editor your.project.json --out path/to/ai-editor-project
 ```
 
-MP4 时间线渲染还需要 FFmpeg。未加入 PATH 时设置 `FFMPEG_PATH` 指向 `ffmpeg.exe`，worker 会逐镜归一化、拼接，并可按镜头备注烧录 SRT、混入项目 `audioUrl` 指向的旁白/BGM：
+MP4 时间线渲染还需要 FFmpeg。未加入 PATH 时设置 `FFMPEG_PATH` 指向 `ffmpeg.exe`，worker 会逐镜归一化、拼接，并可按镜头备注烧录 SRT、混入项目 `narrationUrl`（旧字段 `audioUrl`）旁白与 `soundtrackUrl` BGM：
 
 ```powershell
 $env:FFMPEG_PATH="C:\path\to\ffmpeg.exe"

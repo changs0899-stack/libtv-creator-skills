@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-09T18:16:52.426593+00:00",
+  "generatedAt": "2026-12-10T05:57:27.922357+00:00",
   "publicRepository": "changs0899-stack/libtv-creator-skills",
   "pages": "https://changs0899-stack.github.io/libtv-creator-skills/",
   "skills": 16,
-  "localChecks": {
+  "codeMarkers": {
     "academy_search_filter": true,
     "academy_progress": true,
     "academy_practice_materials": true,
@@ -26,19 +26,43 @@
     "full_backup": true,
     "trilingual_ui": true,
     "responsive_audit": true,
-    "ai_editor_health": true
+    "ai_editor_health": true,
+    "video_executor": true,
+    "render_review_gate": true,
+    "render_write_back": true,
+    "publish_package_zip": true,
+    "artifact_upload": true,
+    "api_token_auth": true
   },
-  "implemented": 23,
-  "total": 23,
+  "implemented": 29,
+  "total": 29,
+  "functional": {
+    "pipeline": {
+      "ok": true,
+      "passed": 20,
+      "total": 20,
+      "failed": []
+    },
+    "ui": {
+      "ok": true,
+      "passed": 13,
+      "total": 13,
+      "failed": []
+    }
+  },
+  "functionallyVerified": true,
   "allLocalChecksPass": true,
   "externalDependencies": [
-    "real image/video provider balance and video executor",
+    "real image/video provider balance (FAL) or a local ComfyUI model + workflow",
     "LibTV OAuth, live registration, cloud projects and official skill marketplace",
     "real payment, invoicing and order fulfillment",
     "content moderation provider",
-    "Docker daemon image build",
+    "Docker image build is verified in GitHub Actions (docker-build job), not on the dev machine",
     "Thai native review of long-form articles and campaign rules"
   ],
   "testCommand": "python -m unittest discover -s tests",
-  "e2eCommand": "python scripts/e2e_chrome.py"
+  "e2eCommands": [
+    "python scripts/e2e_pipeline.py",
+    "python scripts/e2e_ui_pipeline.py"
+  ]
 }

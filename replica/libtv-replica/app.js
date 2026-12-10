@@ -1,4 +1,41 @@
 const APP_BASE = window.LIBTV_BASE || '/';
+
+// Local server auth: when STUDIO_TOKEN is set on server.app every /api call needs it.
+(function installStudioAuth() {
+  const nativeFetch = window.fetch.bind(window);
+  const TOKEN_KEY = 'libtv-replica:studio-token';
+  let asking = null;
+  const readToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
+  const storeToken = (token) => {
+    try { localStorage.setItem(TOKEN_KEY, token); } catch {}
+    // cookie lets <video>/<img> load protected /api/artifacts URLs
+    document.cookie = `studio_token=${encodeURIComponent(token)}; path=/; SameSite=Strict`;
+  };
+  const isApi = (input) => {
+    const url = typeof input === 'string' ? input : input?.url || '';
+    try { const parsed = new URL(url, location.href); return parsed.origin === location.origin && parsed.pathname.includes('/api/'); }
+    catch { return false; }
+  };
+  const withToken = (init = {}) => {
+    const token = readToken();
+    if (!token) return init;
+    const headers = new Headers(init.headers || {});
+    headers.set('X-Studio-Token', token);
+    return { ...init, headers };
+  };
+  if (readToken()) storeToken(readToken());
+  window.fetch = async (input, init) => {
+    if (!isApi(input)) return nativeFetch(input, init);
+    let response = await nativeFetch(input, withToken(init));
+    if (response.status === 401) {
+      asking = asking || Promise.resolve(window.prompt('本地制作台已开启访问令牌，请输入 STUDIO_TOKEN：') || '');
+      const token = (await asking).trim();
+      asking = null;
+      if (token) { storeToken(token); response = await nativeFetch(input, withToken(init)); }
+    }
+    return response;
+  };
+}());
 function appUrl(path) {
   return APP_BASE.replace(/\/?$/, '/') + String(path).replace(/^\//, '');
 }
@@ -416,7 +453,8 @@ function openProject(id) {
     <form class="project-editor" data-project-form="${escapeHTML(project.id)}">
       <label class="field-label">项目名称<input name="title" maxlength="60" value="${escapeHTML(project.title)}" /></label>
       <label class="field-label">创作描述<textarea name="prompt" rows="5" placeholder="写下创作想法">${escapeHTML(project.prompt)}</textarea></label>
-      <label class="field-label">旁白 / BGM 地址<input name="audioUrl" value="${escapeHTML(project.audioUrl || '')}" placeholder="/api/artifacts/narration.wav 或 file:///本地音频.wav" /></label>
+      <label class="field-label">旁白地址<span class="inline-upload"><input name="audioUrl" value="${escapeHTML(project.narrationUrl || project.audioUrl || '')}" placeholder="/api/artifacts/narration.wav" /><button class="secondary-action" type="button" data-upload-audio="audioUrl">上传</button></span></label>
+      <label class="field-label">BGM 地址（自动压低于旁白）<span class="inline-upload"><input name="soundtrackUrl" value="${escapeHTML(project.soundtrackUrl || '')}" placeholder="/api/artifacts/bgm.mp3" /><button class="secondary-action" type="button" data-upload-audio="soundtrackUrl">上传</button></span></label>
       <label class="field-label">画幅比例<select name="aspectRatio"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 · 竖屏短视频</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 · 横屏视频</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 · 方形画面</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 · 竖版海报</option></select></label>
       <div class="project-facts"><span>模式：${project.mode === 'chat' ? '对话创作' : '画布创作'}</span><span>模型：${escapeHTML(project.model)}</span><span>镜头：${project.storyboard?.length || 0}</span><span>状态：${escapeHTML(project.status)}</span></div>
       <div class="project-next-step"><div><strong>导演台 / 分镜</strong><span>${project.storyboard?.length ? `${project.storyboard.length} 个镜头 · 可继续编辑` : '把创作描述整理成镜头草案'}</span></div><div><button class="secondary-action" type="button" data-generate-board="${escapeHTML(project.id)}">${project.storyboard?.length ? '重新生成草案' : '生成分镜草案'}</button><button class="primary-action" type="button" data-open-director="${escapeHTML(project.id)}">打开导演台</button><a class="secondary-action framecraft-link" target="_blank" rel="noopener" href="${escapeHTML('libtv-studio/index.html?title=' + encodeURIComponent(project.title) + '&prompt=' + encodeURIComponent(project.prompt || '') + '&aspect=' + encodeURIComponent(project.aspectRatio || '9:16'))}">Framecraft 制作台 ↗</a></div></div>
@@ -430,11 +468,17 @@ function openProject(id) {
       project.prompt = String(data.get('prompt')).trim();
       project.aspectRatio = String(data.get('aspectRatio'));
       project.audioUrl = String(data.get('audioUrl') || '').trim();
+      project.narrationUrl = project.audioUrl;
+      project.soundtrackUrl = String(data.get('soundtrackUrl') || '').trim();
       project.updatedAt = new Date().toISOString();
       saveProjects();
       showToast('项目已保存在本地。');
       renderProjectList();
     });
+    dialogContent.querySelectorAll('[data-upload-audio]').forEach((button) => button.addEventListener('click', async () => {
+      const url = await uploadArtifactFile('audio/*');
+      if (url) { form.elements[button.dataset.uploadAudio].value = url; showToast('音频已上传，点“保存”生效。'); }
+    }));
     dialogContent.querySelector('[data-delete-project]').addEventListener('click', () => {
       projects = projects.filter((item) => item.id !== project.id);
       saveProjects();
@@ -666,6 +710,54 @@ function generationTaskDrafts(project, kind, onlyWithImage = false, onlyApproved
   }));
 }
 
+function uploadArtifactFile(accept) {
+  return new Promise((resolve) => {
+    const picker = document.createElement('input');
+    picker.type = 'file'; picker.accept = accept;
+    picker.addEventListener('change', async () => {
+      const file = picker.files?.[0];
+      if (!file) return resolve('');
+      try {
+        showToast(`正在上传 ${file.name}…`);
+        const response = await fetch(`/api/artifacts/upload?name=${encodeURIComponent(file.name)}`, {
+          method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file,
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'upload failed');
+        resolve(payload.artifactUrl);
+      } catch (error) { showToast(`上传失败：${error.message}（需要本地 server.app）`); resolve(''); }
+    });
+    picker.click();
+  });
+}
+
+let taskWatchTimer = null;
+const taskWatchSeen = new Map();
+function watchServerTasks() {
+  if (location.protocol === 'file:' || taskWatchTimer) return;
+  const tick = async () => {
+    try {
+      const response = await fetch('/api/tasks');
+      if (!response.ok) throw new Error('tasks unavailable');
+      const { tasks = [] } = await response.json();
+      let finishedNow = 0;
+      tasks.forEach((task) => {
+        const before = taskWatchSeen.get(task.id);
+        if (before && before !== task.status && ['completed', 'failed'].includes(task.status)) {
+          finishedNow += 1;
+          if (task.status === 'failed') showToast(`任务失败：${task.kind} · ${String(task.result?.error || '').slice(0, 80)}`);
+          else if (task.kind === 'render.timeline') showToast(task.result?.draft ? '草稿成片已生成，可在交付检查预览。' : '正式成片已生成并回写到项目。');
+        }
+        taskWatchSeen.set(task.id, task.status);
+      });
+      if (finishedNow) await hydrateAppState();
+      const active = tasks.some((task) => ['queued', 'running'].includes(task.status));
+      taskWatchTimer = active ? setTimeout(tick, 3000) : null;
+    } catch { taskWatchTimer = null; }
+  };
+  taskWatchTimer = setTimeout(tick, 500);
+}
+
 async function submitGenerationBatch(project, kind, button, onlyWithImage = false, onlyApproved = false) {
   const drafts = generationTaskDrafts(project, kind, onlyWithImage, onlyApproved);
   if (!drafts.length) { showToast(onlyApproved ? '还没有“已生成首帧且审阅通过”的镜头。' : onlyWithImage ? '还没有已生成首帧的镜头，请先批量出图。' : '先添加镜头或生成分镜草案。'); return; }
@@ -809,11 +901,29 @@ function openDirectorBoard(id) {
     dialogContent.querySelector('[data-render-mp4]').addEventListener('click', async (event) => {
       event.currentTarget.disabled = true;
       try {
-        const response = await fetch('/api/render', {
+        const button = event.currentTarget;
+        saveProjects();
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        let response = await fetch('/api/render', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ projectId: project.id }),
         });
+        let payload = await response.json().catch(() => ({}));
+        if (response.status === 409 && payload.unapprovedShots?.length) {
+          if (window.confirm(`镜头 ${payload.unapprovedShots.join('、')} 尚未审阅通过，不能出正式成片。要先渲染草稿预览吗？`)) {
+            response = await fetch('/api/render', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ projectId: project.id, allowUnapproved: true }),
+            });
+            payload = await response.json().catch(() => ({}));
+          } else { button.disabled = false; return; }
+        }
+        if (response.status === 409) {
+          showToast(`缺素材：镜头 ${(payload.missingShots || []).join('、') || '-'}；音频 ${(payload.missingAudio || []).join('、') || '-'}`);
+          button.disabled = false; return;
+        }
         if (!response.ok) throw new Error('render unavailable');
-        showToast('MP4 渲染任务已入队；worker 将逐镜归一化并拼接。');
+        watchServerTasks();
+        showToast(payload.draft ? '草稿渲染已入队，完成后在交付检查里预览。' : 'MP4 渲染任务已入队；完成后成片自动回写到项目。');
       } catch {
         showToast('渲染任务需要本地 server.app、FFmpeg 和已归档素材。');
         event.currentTarget.disabled = false;
@@ -1115,7 +1225,8 @@ function assessDelivery(project) {
     { id: 'review', label: '全部镜头审阅通过', ok: total > 0 && approved === total, detail: `${approved}/${total}` },
     { id: 'visuals', label: '每镜都有图片或视频', ok: total > 0 && visuals === total, detail: `${visuals}/${total}` },
     { id: 'subtitles', label: '至少一镜有台词/字幕', ok: subtitles > 0, detail: `${subtitles} 镜` },
-    { id: 'audio', label: '旁白或 BGM 已配置', ok: Boolean(project.audioUrl) },
+    { id: 'audio', label: '旁白或 BGM 已配置', ok: Boolean(project.narrationUrl || project.audioUrl || project.soundtrackUrl) },
+    { id: 'render', label: '正式成片已渲染', ok: Boolean(project.finalVideo), detail: project.finalVideo ? '已回写' : '' },
     { id: 'publish', label: '泰国发布包已保存', ok: Boolean(project.publishKit) },
     { id: 'rights', label: '权利与肖像确认', ok: Boolean(project.publishKit?.checks?.rights) },
   ];
@@ -1130,6 +1241,7 @@ function openDelivery(id) {
   showDialog('交付检查', `
     <div class="delivery-report">
       <div class="delivery-score"><strong>${assessment.score}</strong><span>% 准备完成</span></div>
+      ${project.finalVideo ? `<video class="shot-generated-video" controls preload="metadata" src="${escapeHTML(project.finalVideo)}"></video><p><a class="secondary-action" href="${escapeHTML(project.finalVideo)}" download>下载成片 MP4</a></p>` : project.draftVideo ? `<video class="shot-generated-video" controls preload="metadata" src="${escapeHTML(project.draftVideo)}"></video><p><small>草稿预览（含未审阅镜头）</small></p>` : ''}
       <div class="delivery-checks">${assessment.checks.map((check) => `<p class="${check.ok ? 'ok' : 'pending'}"><span>${check.ok ? '✓' : '○'}</span>${check.label}${check.detail ? `<small>${check.detail}</small>` : ''}</p>`).join('')}</div>
       ${assessment.blockers.length ? `<div class="delivery-blockers"><h3>待补齐</h3><ul>${assessment.blockers.map((label) => `<li>${label}</li>`).join('')}</ul></div>` : '<div class="delivery-ready">可以进入最终渲染与发布。</div>'}
       <div class="dialog-actions"><button class="secondary-action" data-export-delivery>导出检查报告</button><button class="primary-action" data-close-dialog>关闭</button></div>
@@ -1245,7 +1357,7 @@ function openPublishKit(id) {
         ${[['rights', '素材、音乐、声音与肖像权已确认'], ['subtitles', '泰文字幕已校对'], ['safeZone', '标题/字幕避开平台 UI 安全区'], ['cta', '结尾 CTA 与封面已检查']].map(([key, label]) => `<label><input type="checkbox" data-publish-check="${key}" ${kit.checks[key] ? 'checked' : ''} /> ${label}</label>`).join('')}
       </div>
       ${metricsPanel}
-      <div class="dialog-actions spread"><button class="secondary-action" data-export-publish>导出发布文本</button><div><button class="secondary-action" data-copy-publish>复制文案</button><button class="primary-action" data-save-publish>保存发布包</button></div></div>
+      <div class="dialog-actions spread"><div><button class="secondary-action" data-export-publish>导出发布文本</button><button class="secondary-action" data-download-package>下载发布包 ZIP</button></div><div><button class="secondary-action" data-copy-publish>复制文案</button><button class="primary-action" data-save-publish>保存发布包</button></div></div>
     </div>`, () => {
     const readKit = () => ({
       title: dialogContent.querySelector('[name="title"]').value.trim(),
@@ -1266,6 +1378,28 @@ function openPublishKit(id) {
     dialogContent.querySelector('[data-copy-publish]').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(text()); showToast('标题、文案和标签已复制。'); }
       catch { showToast('浏览器未允许剪贴板，请使用导出发布文本。'); }
+    });
+    dialogContent.querySelector('[data-download-package]').addEventListener('click', async () => {
+      project.publishKit = readKit();
+      project.updatedAt = new Date().toISOString();
+      saveProjects();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      try {
+        const response = await fetch(`/api/publish-package/${encodeURIComponent(project.id)}`);
+        if (response.status === 409) {
+          const payload = await response.json();
+          const labels = { 'final video not rendered': '正式成片未渲染', 'final video file missing': '成片文件缺失',
+            'publish kit not saved': '发布包未保存', 'rights confirmation not checked': '未勾选权利与肖像确认' };
+          showToast(`还不能打包：${payload.blockers.map((item) => labels[item] || item).join('、')}`);
+          return;
+        }
+        if (!response.ok) throw new Error('package failed');
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement('a');
+        link.href = url; link.download = `publish-${project.id}.zip`; link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast('发布包已下载：成片 MP4、SRT、封面、文案和清单。');
+      } catch { showToast('发布包 ZIP 需要本地 server.app 和已渲染的成片。'); }
     });
     dialogContent.querySelector('[data-export-publish]').addEventListener('click', () => {
       downloadTextFile(`publish-${project.id}.txt`, text(), 'text/plain;charset=utf-8');
@@ -2034,6 +2168,7 @@ async function openTaskCenter() {
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'dispatch failed');
         showToast('任务已分发为 queued；worker 将按 Provider 执行。');
+        watchServerTasks();
         openTaskCenter();
       } catch (error) {
         showToast(`分发失败：${error.message}`);
@@ -2085,6 +2220,7 @@ async function openTaskCenter() {
         }
         if (!response.ok) throw new Error('action failed');
         showToast(`任务操作已更新：${taskAction}`);
+        if (taskAction === 'retry') watchServerTasks();
         openTaskCenter();
       } catch { showToast('任务操作失败，请检查状态与本地服务。'); }
     }));
@@ -2233,7 +2369,7 @@ document.querySelector('[data-close-launch]')?.addEventListener('click', closeLa
 launchOverlay?.addEventListener('click', (event) => { if (event.target === launchOverlay) closeLaunch(); });
 if (readStore(storageKeys.launchDismissed, false)) launchOverlay?.classList.add('dismissed');
 dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDialog(); });
-dialog.addEventListener('close', () => { dialogContent.innerHTML = ''; });
+dialog.addEventListener('close', () => { if (!dialog.open) dialogContent.innerHTML = ''; });
 document.addEventListener('keydown', (event) => {
   if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
     event.preventDefault();
@@ -2267,4 +2403,4 @@ if (initialAppPath !== '/') {
 }
 renderWorks();
 loadStoredAssets();
-hydrateAppState();
+hydrateAppState().then(() => watchServerTasks());
