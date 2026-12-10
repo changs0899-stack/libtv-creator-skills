@@ -376,18 +376,26 @@ function dateLabel(value) {
   return new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(date);
 }
 
+function matchesShowcaseCategory(work, filter) {
+  if (filter === 'all') return true;
+  const codes = work.tagCodes || [];
+  const tags = (work.tags || []).join(' ');
+  const text = `${work.title} ${tags}`;
+  if (filter === 'viral') return work.likes >= 50 || codes.some((code) => String(code).startsWith('viral_'));
+  if (filter === 'canvas') return /画布|工作流|canvas/i.test(text);
+  if (filter === 'ads') return codes.includes('marketing_ads') || /广告|TVC|商业/i.test(text);
+  if (filter === 'tutorial') return /教程|教学|工作流|tutorial/i.test(text);
+  if (filter === 'king') return /王者|机关烬|战舞者|青城山下|孙尚香/.test(text);
+  if (filter === 'film') return work.category === 'video' || /影视|电影|剧情|短片/.test(text);
+  if (filter === 'anime') return codes.includes('short_animation') || /动画|动漫|二次元|山海经|姬小满|毛茸/.test(text);
+  if (filter === 'life') return /生活|教育|Vlog|vlog|发芽|告白日|相思|秋风起/.test(text);
+  return true;
+}
+
 function renderWorks() {
   const query = search.value.trim().toLowerCase();
   const filtered = works.filter((work) => {
-    const matchesCategory = activeFilter === 'all'
-      || (activeFilter === 'viral' && work.likes >= 50)
-      || (activeFilter === 'canvas' && work.category === 'short')
-      || (activeFilter === 'ads' && work.category === 'video')
-      || (activeFilter === 'tutorial' && work.category === 'music')
-      || (activeFilter === 'king' && /机关烬|战舞者|青城山下/.test(work.title))
-      || (activeFilter === 'film' && work.category === 'video')
-      || (activeFilter === 'anime' && /山海经|姬小满|毛茸/.test(work.title))
-      || (activeFilter === 'life' && /发芽|告白日|相思|秋风起/.test(work.title));
+    const matchesCategory = matchesShowcaseCategory(work, activeFilter);
     const matchesQuery = !query || `${work.title} ${work.author} ${(work.tags || []).join(' ')}`.toLowerCase().includes(query);
     return matchesCategory && matchesQuery;
   });
@@ -1554,7 +1562,7 @@ function openVideoDialog(title, url, poster = '') {
   showDialog(title || '作品播放', `
     <div class="video-play-dialog">
       <video controls autoplay preload="metadata" ${poster ? `poster="${escapeHTML(poster)}"` : ''} src="${escapeHTML(url)}"></video>
-      <p>若视频加载缓慢，可使用作品详情中的官方活动链接查看；公开视频由 LibTV CDN 提供。</p>
+      <p>若视频加载缓慢，可使用作品详情中的官方活动链接查看；公开视频由 LibTV CDN 提供。</p><a class="secondary-action" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">在新标签页打开 / 下载 ↗</a>
     </div>`);
 }
 
