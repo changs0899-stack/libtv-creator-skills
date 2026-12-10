@@ -1921,6 +1921,9 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
     showToast(button.dataset.courseTab === 'mine' ? '我的课程需要登录授权后查看。' : button.dataset.courseTab === 'highlights' ? '显示 LibTV 亮点功能。' : '当前显示公开课程广场。');
   }));
   if (canonical === 'academy') setupAcademyTools(outlet);
+  if (canonical === '3d-box') setup3DPrevis(outlet);
+  if (canonical === 'plugin') setupPluginCenter(outlet);
+  if (canonical === 'desktop') setupDesktopCenter(outlet);
   outlet.querySelector('[data-public-back]')?.addEventListener('click', () => navigatePublicPage('home'));
   outlet.querySelectorAll('[data-agent-choice]').forEach((button) => button.addEventListener('click', () => {
     outlet.querySelectorAll('[data-agent-choice]').forEach((item) => item.classList.toggle('selected', item === button));
@@ -1929,6 +1932,94 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
     const text = outlet.querySelector('.plugin-steps pre')?.textContent || '';
     try { await navigator.clipboard.writeText(text); showToast('安装说明已复制。'); }
     catch { showToast('请手动选择并复制安装说明。'); }
+  });
+}
+
+function setup3DPrevis(root) {
+  if (root.dataset.previsReady === '1') return;
+  root.dataset.previsReady = '1';
+  const panel = document.createElement('section');
+  panel.className = 'previs-panel';
+  panel.innerHTML = `
+    <div class="section-title-row"><h2>轻量机位预演</h2><span>本地保存 · 无需模型</span></div>
+    <div class="previs-stage"><div class="previs-grid"></div><div class="previs-actor" id="previs-actor">角色 A</div><div class="previs-camera" id="previs-camera">CAM</div></div>
+    <div class="previs-controls">
+      <label>角色 X <input id="previs-x" type="range" min="15" max="75" value="42" /></label>
+      <label>机位 Yaw <input id="previs-yaw" type="range" min="-180" max="180" value="25" /></label>
+      <label>俯仰 Pitch <input id="previs-pitch" type="range" min="-45" max="45" value="8" /></label>
+      <label>镜头 <select id="previs-lens"><option>24mm</option><option selected>35mm</option><option>50mm</option><option>85mm</option></select></label>
+    </div>
+    <div class="previs-actions"><button class="primary-action" data-previs-save>保存机位</button><button class="secondary-action" data-previs-export>导出机位 JSON</button></div>`;
+  root.appendChild(panel);
+  const actor = panel.querySelector('#previs-actor');
+  const camera = panel.querySelector('#previs-camera');
+  const state = () => ({
+    characterX: Number(panel.querySelector('#previs-x').value),
+    yaw: Number(panel.querySelector('#previs-yaw').value),
+    pitch: Number(panel.querySelector('#previs-pitch').value),
+    lens: panel.querySelector('#previs-lens').value,
+  });
+  const update = () => {
+    const value = state();
+    actor.style.left = `${value.characterX}%`;
+    camera.style.left = `${Math.max(8, Math.min(88, value.characterX + 18))}%`;
+    camera.style.transform = `translateX(-50%) rotate(${-value.yaw / 8}deg)`;
+    panel.querySelector('.previs-stage').style.setProperty('--pitch', `${value.pitch}deg`);
+  };
+  panel.querySelectorAll('input,select').forEach((input) => input.addEventListener('input', update));
+  panel.querySelector('[data-previs-save]').addEventListener('click', () => {
+    localStorage.setItem('libtv-replica:previs', JSON.stringify({ ...state(), savedAt: new Date().toISOString() }));
+    showToast('机位已保存到本机。');
+  });
+  panel.querySelector('[data-previs-export]').addEventListener('click', () => downloadJsonFile({ schema: 'libtv-previs/v1', ...state() }, 'camera-previs.json'));
+  update();
+}
+
+function setupPluginCenter(root) {
+  if (root.dataset.pluginReady === '1') return;
+  root.dataset.pluginReady = '1';
+  const panel = document.createElement('section');
+  panel.className = 'plugin-local-panel';
+  panel.innerHTML = `<h2>本地 Agent 连接</h2><p>检测本机 AI Editor 桥接与技能目录；官方插件授权和市场安装仍需 LibTV 账号。</p><div class="plugin-status-row"><span id="plugin-bridge-status">AI Editor：检测中…</span><button class="secondary-action" data-plugin-check>重新检测</button></div><div class="plugin-endpoint"><code>POST /api/integrations/ai-editor/import · /export</code></div>`;
+  root.appendChild(panel);
+  const check = async () => {
+    const label = panel.querySelector('#plugin-bridge-status');
+    try {
+      const response = await fetch('/api/integrations/ai-editor');
+      const status = await response.json();
+      label.textContent = status.connected ? `AI Editor：已连接 · ${status.tools} tools` : 'AI Editor：未连接（文件导入/导出仍可用）';
+      label.classList.toggle('connected', Boolean(status.connected));
+    } catch { label.textContent = 'AI Editor：需启动本地 server.app'; }
+  };
+  panel.querySelector('[data-plugin-check]').addEventListener('click', check);
+  check();
+}
+
+function setupDesktopCenter(root) {
+  if (root.dataset.desktopReady === '1') return;
+  root.dataset.desktopReady = '1';
+  const panel = document.createElement('section');
+  panel.className = 'desktop-local-panel';
+  panel.innerHTML = `<h2>本地 / NAS 素材读取</h2><p>使用 Chrome / Edge 的目录授权读取当前会话中的视频、图片和音频；文件不会上传。</p><button class="primary-action" data-pick-directory>选择本地素材目录</button><div class="desktop-file-list"></div>`;
+  root.appendChild(panel);
+  panel.querySelector('[data-pick-directory]').addEventListener('click', async () => {
+    if (!window.showDirectoryPicker) { showToast('当前浏览器不支持目录选择，请使用 Chrome 或 Edge。'); return; }
+    try {
+      const handle = await window.showDirectoryPicker({ mode: 'read' });
+      const files = [];
+      for await (const entry of handle.values()) {
+        if (entry.kind !== 'file') continue;
+        const file = await entry.getFile();
+        if (/^(video|image|audio)\//.test(file.type)) files.push(file);
+      }
+      const list = panel.querySelector('.desktop-file-list');
+      list.innerHTML = files.length ? files.slice(0, 40).map((file, index) => `<article><span>${escapeHTML(file.name)}</span><small>${(file.size / 1024 / 1024).toFixed(1)} MB</small><button data-local-file="${index}">预览</button></article>`).join('') : '<p class="academy-muted">目录中没有可识别的媒体文件。</p>';
+      list.querySelectorAll('[data-local-file]').forEach((button) => button.addEventListener('click', () => {
+        const file = files[Number(button.dataset.localFile)];
+        const url = URL.createObjectURL(file);
+        openVideoDialog(file.name, url);
+      }));
+    } catch (error) { if (error.name !== 'AbortError') showToast('目录读取失败，请检查浏览器授权。'); }
   });
 }
 
