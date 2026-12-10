@@ -703,6 +703,7 @@ function storyboardMarkdown(project) {
     `${Math.max(1, Number(shot.seconds) || 1)} 秒`,
     shot.shotSize,
     shot.movement,
+    `${Number(shot.trimStart) || 0}s / ${shot.transition || 'cut'}`,
     shot.visual,
     shot.note || '',
   ].map((cell) => String(cell).replace(/[|\r\n]+/g, ' ')));
@@ -714,8 +715,8 @@ function storyboardMarkdown(project) {
     `- 总时长：${(project.storyboard || []).reduce((total, shot) => total + Math.max(1, Number(shot.seconds) || 1), 0)} 秒`,
     '- 说明：本稿由本地模板整理，需人工确认；不是 AI 生成结果。',
     '',
-    '| 镜头 | 段落 | 时长 | 景别 | 运镜 | 画面描述 | 备注 / 字幕 |',
-    '| --- | --- | ---: | --- | --- | --- | --- |',
+    '| 镜头 | 段落 | 时长 | 景别 | 运镜 | 入点 / 转场 | 画面描述 | 备注 / 字幕 |',
+    '| --- | --- | ---: | --- | --- | --- | --- | --- |',
     ...rows.map((row) => `| ${row.join(' | ')} |`),
     '',
   ].join('\n');
@@ -775,8 +776,13 @@ function projectToEDL(project, fps = 30) {
     cursor += duration;
     const input = edlTimecode(start, fps);
     const output = edlTimecode(cursor, fps);
-    lines.push(`${String(index + 1).padStart(3, '0')}  AX       V     C        ${input} ${output} ${input} ${output}`);
+    const trimStart = Math.max(0, Number(shot.trimStart) || 0);
+    const sourceIn = edlTimecode(trimStart, fps);
+    const sourceOut = edlTimecode(trimStart + duration, fps);
+    lines.push(`${String(index + 1).padStart(3, '0')}  AX       V     C        ${sourceIn} ${sourceOut} ${input} ${output}`);
     lines.push(`* FROM CLIP NAME: SHOT_${String(index + 1).padStart(2, '0')}${shot.scene ? `_${String(shot.scene).replace(/\s+/g, '_')}` : ''}`);
+    if (shot.transition === 'fade') lines.push('* TRANSITION: FADE 00:00:00:06');
+    if (shot.cameraPreset) lines.push(`* CAMERA: ${shot.cameraPreset.lens || ''} YAW ${shot.cameraPreset.yaw ?? 0} PITCH ${shot.cameraPreset.pitch ?? 0}`);
   });
   return lines.join('\n') + '\n';
 }
@@ -787,11 +793,12 @@ function csvCell(value) {
 }
 
 function projectToCSV(project) {
-  const header = ['shot', 'scene', 'durationSec', 'shotSize', 'cameraMove', 'visual', 'dialogueOrNote', 'imagePrompt', 'videoPrompt', 'status'];
+  const header = ['shot', 'scene', 'durationSec', 'trimStart', 'transition', 'shotSize', 'cameraMove', 'visual', 'dialogueOrNote', 'imagePrompt', 'videoPrompt', 'status', 'cameraLens', 'cameraYaw', 'cameraPitch'];
   const rows = (project.storyboard || []).map((shot, index) => [
-    index + 1, shot.scene || '', shot.seconds || 3, shot.shotSize || '', shot.movement || '',
+    index + 1, shot.scene || '', shot.seconds || 3, shot.trimStart || 0, shot.transition || 'cut', shot.shotSize || '', shot.movement || '',
     shot.visual || '', shot.note || '', shot.imagePrompt || shot.visual || '',
-    shot.videoPrompt || '', shot.status || 'draft',
+    shot.videoPrompt || '', shot.reviewStatus || shot.status || 'draft',
+    shot.cameraPreset?.lens || '', shot.cameraPreset?.yaw ?? '', shot.cameraPreset?.pitch ?? '',
   ]);
   return '﻿' + [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
