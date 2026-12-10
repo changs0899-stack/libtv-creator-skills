@@ -19,6 +19,14 @@ class FFmpegCommandTests(unittest.TestCase):
         self.assertIn("yuv420p", cmd)
         self.assertEqual(cmd[-1], "out.mp4")
 
+    def test_fade_filter(self):
+        shot = {"kind": "image", "localPath": "a.png", "durationSec": 3, "transition": "fade",
+                "videoFilter": "scale=1080:1920,fps=30,format=yuv420p"}
+        cmd = segment_command("ffmpeg", shot, Path("out.mp4"), 30)
+        vf = cmd[cmd.index("-vf") + 1]
+        self.assertIn("fade=t=in", vf)
+        self.assertIn("fade=t=out", vf)
+
     def test_video_trim_start(self):
         shot = {"kind": "video", "localPath": "in.mp4", "durationSec": 3, "trimStart": 2.5,
                 "videoFilter": "scale=1080:1920,fps=30,format=yuv420p"}

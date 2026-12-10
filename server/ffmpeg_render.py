@@ -20,9 +20,14 @@ def find_ffmpeg(explicit: str = "") -> str:
 
 def segment_command(ffmpeg: str, shot: dict, output: Path, fps: int) -> list[str]:
     source = shot["localPath"]
+    video_filter = shot["videoFilter"]
+    duration = float(shot["durationSec"])
+    if shot.get("transition") == "fade" and duration >= 0.6:
+        fade_out_start = max(0.0, duration - 0.2)
+        video_filter += f",fade=t=in:st=0:d=0.2,fade=t=out:st={fade_out_start}:d=0.2"
     common = [
         ffmpeg, "-y", "-i", source, "-t", str(shot["durationSec"]),
-        "-vf", shot["videoFilter"], "-r", str(fps), "-an",
+        "-vf", video_filter, "-r", str(fps), "-an",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-pix_fmt", "yuv420p", str(output),
     ]
