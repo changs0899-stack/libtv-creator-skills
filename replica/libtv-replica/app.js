@@ -134,6 +134,7 @@ let activeSort = 'featured';
         : 'assets/cover-01.webp';
       works.push({
         title, author, image, likes: Number(entry.likes) || 0,
+        videoUrl: entry.videoUrl || '', summary: entry.summary || '', tags: entry.tags || [],
         category: 'video', sourceEvent: eventId, officialAward: true,
         createdAt: entry.publishAt || entry.createAt || '',
       });
@@ -1485,6 +1486,14 @@ function openAuthorWorks(author) {
   });
 }
 
+function openVideoDialog(title, url, poster = '') {
+  showDialog(title || '作品播放', `
+    <div class="video-play-dialog">
+      <video controls autoplay preload="metadata" ${poster ? `poster="${escapeHTML(poster)}"` : ''} src="${escapeHTML(url)}"></video>
+      <p>若视频加载缓慢，可使用作品详情中的官方活动链接查看；公开视频由 LibTV CDN 提供。</p>
+    </div>`);
+}
+
 function openWorkDetails(title) {
   const work = works.find((item) => item.title === title);
   if (!work) return;
@@ -1717,7 +1726,8 @@ function renderActivityDetail(id) {
     awards += winners.length ? '<div class="event-awards-grid">' + winners.map((work,index) => {
       const imageUrl = work.coverUrl ? work.coverUrl + (work.coverUrl.includes('?') ? '&' : '?') + 'x-oss-process=image%2Fresize%2Cw_560%2Cm_lfit%2Fformat%2Cwebp' : image;
       const badge = work.likes >= 1000000 ? '全网点赞100万+' : work.likes >= 300000 ? '全网点赞30万+' : work.likes >= 100000 ? '全网点赞10万+' : '';
-      return '<article class="award-card"><div class="award-cover"><img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(work.name) + '" loading="lazy" /><span>' + String(index+1).padStart(2,'0') + '</span></div><div class="award-copy"><h3>' + escapeHTML(work.name) + '</h3><p>' + escapeHTML(work.author) + '</p>' + (badge ? '<small>' + badge + '</small>' : '') + '</div></article>';
+      const play = work.videoUrl ? `<button class="award-play" data-award-video="${escapeHTML(work.videoUrl)}" data-award-cover="${escapeHTML(imageUrl)}" data-award-title="${escapeHTML(work.name)}" aria-label="播放 ${escapeHTML(work.name)}">▶</button>` : '';
+      return '<article class="award-card"><div class="award-cover"><img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(work.name) + '" loading="lazy" /><span>' + String(index+1).padStart(2,'0') + '</span>' + play + '</div><div class="award-copy"><h3>' + escapeHTML(work.name) + '</h3><p>' + escapeHTML(work.author) + '</p>' + (badge ? '<small>' + badge + '</small>' : '') + '</div></article>';
     }).join('') + '</div>' : '<div class="event-results-empty">暂无获奖作品</div>';
     awards += '</section>';
   } else if (state === '评审中') {
@@ -1854,6 +1864,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   outlet.querySelectorAll('[data-public-action="download-not-installed"]').forEach((button) => button.addEventListener('click', () => showToast('本地复刻不提供原站安装包下载。')));
   outlet.querySelectorAll('[data-activity-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('activity-detail', true, Number(button.dataset.activityId))));
   outlet.querySelectorAll('[data-tutorial-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy-article', true, null, button.dataset.tutorialId)));
+  outlet.querySelectorAll('[data-award-video]').forEach((button) => button.addEventListener('click', () => openVideoDialog(button.dataset.awardTitle, button.dataset.awardVideo, button.dataset.awardCover)));
   outlet.querySelector('[data-event-back]')?.addEventListener('click', () => navigatePublicPage('challenge'));
   outlet.querySelectorAll('[data-article-back]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy', false, null, null, true)));
   outlet.querySelectorAll('[data-complete-article]').forEach((button) => button.addEventListener('click', () => {

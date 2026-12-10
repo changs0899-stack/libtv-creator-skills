@@ -1,5 +1,11 @@
 # 功能覆盖与待补清单
 
+## 2026-12-10 视频播放修复
+
+- 从缓存 `initialAwards.finalOutput` 恢复 **295 条获奖作品视频地址**；活动卡片新增播放按钮，精选作品详情支持视频、摘要和标签。
+- 本地 artifact 与静态文件支持 HTTP Range（206、Content-Range、Accept-Ranges、416），MP4/WAV 可拖动和分段加载；新增 Range 测试，后端共 **50 项通过**。
+- 已实测 CDN 视频支持 Range；部分长片体积较大，首帧加载可能需要缓冲。
+
 ## 2026-12-10 1:1 补齐进行中
 
 - 74/76/61 已从 `initialDetail.activity.description` 恢复图片版规则：分别为 1、7、1 张长图；至此 **20/20 活动均有规则正文或规则长图**。图片域名白名单扩展至 `libtv-res.liblib.art`，活动 76 浏览器实测 7 张图均进入 DOM。

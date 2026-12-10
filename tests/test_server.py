@@ -44,6 +44,19 @@ class StudioServerTests(unittest.TestCase):
         self.assertFalse(payload["secretsExposed"])
         self.assertNotIn("fal_sk_", body)
 
+    def test_artifact_range_request(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            artifact = Path(tmp) / "clip.mp4"
+            artifact.write_bytes(bytes(range(200)))
+            with patch("server.app.ARTIFACT_DIR", Path(tmp)):
+                req = urllib.request.Request(self.base + "/api/artifacts/clip.mp4", headers={"Range": "bytes=10-19"})
+                with urllib.request.urlopen(req, timeout=10) as response:
+                    self.assertEqual(response.status, 206)
+                    self.assertEqual(response.headers["Content-Range"], "bytes 10-19/200")
+                    self.assertEqual(response.headers["Accept-Ranges"], "bytes")
+                    self.assertEqual(response.read(), bytes(range(10, 20)))
+
     def test_ai_editor_integration_status(self):
         from unittest.mock import patch
         with patch("studio.adapters.ai_editor_client.AIEditorClient.__init__", return_value=None), \

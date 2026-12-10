@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import threading
 import uuid
@@ -491,16 +492,10 @@ class StudioHandler(BaseHTTPRequestHandler):
             file = ARTIFACT_DIR / name
             if not file.is_file():
                 return self._json(404, {"ok": False, "error": "artifact not found"})
-            data = file.read_bytes()
-            self.send_response(200)
             content_types = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".mp4": "video/mp4",
                              ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
                              ".webp": "image/webp", ".gif": "image/gif", ".json": "application/json"}
-            self.send_header("Content-Type", content_types.get(file.suffix.lower(), "application/octet-stream"))
-            self.send_header("Content-Length", str(len(data)))
-            self.end_headers()
-            self.wfile.write(data)
-            return
+            return self._serve_file(file, content_types.get(file.suffix.lower(), "application/octet-stream"))
         if path.startswith("/api/"):
             return self._json(404, {"ok": False, "error": "not_found"})
         return self._serve_static(path)
@@ -656,6 +651,46 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(200, {"ok": True, "deleted": asset_id})
         return self._json(404, {"ok": False, "error": "not_found"})
 
+    def _serve_file(self, file: Path, content_type: str):
+        size = file.stat().st_size
+        start, end, status = 0, size - 1, 200
+        match = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+        if match and size:
+            first, last = match.group(1), match.group(2)
+            if not first and last:
+                start = max(0, size - int(last))
+            elif first:
+                start = int(first)
+            if first and last:
+                end = int(last)
+            end = min(end, size - 1)
+            if start > end or start >= size:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            status = 206
+        length = max(0, end - start + 1) if size else 0
+        self.send_response(status)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(length))
+        if status == 206:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        if self.command == "HEAD" or not length:
+            return
+        with file.open("rb") as handle:
+            handle.seek(start)
+            remaining = length
+            while remaining:
+                chunk = handle.read(min(64 * 1024, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
     def _serve_static(self, path: str):
         root = self.static_root.resolve()
         candidate = (root / path.lstrip("/")).resolve()
@@ -664,16 +699,11 @@ class StudioHandler(BaseHTTPRequestHandler):
         if not candidate.is_relative_to(root) or not candidate.is_file():
             self.send_error(404)
             return
-        data = candidate.read_bytes()
         types = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
                  ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
                  ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
                  ".webp": "image/webp", ".mp4": "video/mp4"}
-        self.send_response(200)
-        self.send_header("Content-Type", types.get(candidate.suffix.lower(), "application/octet-stream"))
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+        return self._serve_file(candidate, types.get(candidate.suffix.lower(), "application/octet-stream"))
 
 
 def create_server(host: str = "127.0.0.1", port: int = 8787,
