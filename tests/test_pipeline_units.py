@@ -68,7 +68,7 @@ class ComfyAndPricingTests(unittest.TestCase):
         self.assertEqual(estimate_cost("render.timeline", {}, {}, table), 0)
 
     def test_default_pricing_file_valid(self):
-        table = json.loads((Path(__file__).resolve().parents[1] / "server" / "pricing.json").read_text())
+        table = json.loads((Path(__file__).resolve().parents[1] / "server" / "pricing.json").read_text(encoding="utf-8"))
         self.assertIn("video.generate", table)
 
 
