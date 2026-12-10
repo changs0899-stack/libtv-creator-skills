@@ -304,8 +304,8 @@ async function hydrateAppState() {
 }
 
 function syncAppState(key, value) {
-  if (location.protocol === 'file:') return;
-  fetch(`/api/state/${key}`, {
+  if (location.protocol === 'file:') return Promise.resolve();
+  return fetch(`/api/state/${key}`, {
     method: 'PUT', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ value }),
   }).catch(() => {});
@@ -1580,7 +1580,7 @@ function openPublishKit(id) {
       project.publishKit = readKit();
       project.updatedAt = new Date().toISOString();
       saveProjects();
-      await new Promise((resolve) => setTimeout(resolve, 300));
+      await syncAppState('projects', projects);
       try {
         const response = await fetch(`/api/publish-package/${encodeURIComponent(project.id)}`);
         if (response.status === 409) {
