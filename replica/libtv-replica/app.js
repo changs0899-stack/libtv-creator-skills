@@ -1641,8 +1641,8 @@ function renderAttachmentTray() {
 
 function openAssetLibrary() {
   const list = uploadedAssets.length ? uploadedAssets.map((item) => `
-    <article class="asset-row" data-asset-kind="${escapeHTML((item.type || 'file').split('/')[0])}" data-asset-search="${escapeHTML(`${item.name} ${item.type}`.toLowerCase())}"><span class="asset-preview">${item.type.startsWith('image/') ? `<img src="${escapeHTML(item.url)}" alt="" />` : item.type.startsWith('video/') ? '▶' : '♫'}</span><span class="asset-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.type || '文件')} · ${Math.max(1, Math.round(item.size / 1024))} KB</small></span><button class="secondary-action" data-use-asset="${escapeHTML(item.id)}">附加</button><button class="danger-icon" aria-label="删除素材" data-delete-asset="${escapeHTML(item.id)}">×</button></article>`).join('') : '<div class="empty-state"><span class="empty-icon">▧</span><strong>素材库是空的</strong><p>从创作区上传图片、视频或音频，它们会保存在当前设备。</p></div>';
-  showDialog('素材库', `<div class="panel-intro"><p>素材保存在当前浏览器的本地数据库中。</p><button class="primary-action" data-add-asset>＋ 上传素材</button></div><div class="asset-tools"><input id="asset-search" type="search" placeholder="搜索素材名称或类型" aria-label="搜索素材" /><select id="asset-type" aria-label="素材类型"><option value="all">全部类型</option><option value="image">图片</option><option value="video">视频</option><option value="audio">音频</option></select></div><div class="asset-list">${list}</div><div class="academy-empty asset-filter-empty" hidden>没有匹配的素材。</div>`, () => {
+    <article class="asset-row" data-asset-kind="${escapeHTML((item.type || 'file').split('/')[0])}" data-asset-search="${escapeHTML(`${item.name} ${item.type}`.toLowerCase())}"><input type="checkbox" data-asset-select="${escapeHTML(item.id)}" aria-label="Select asset" /><span class="asset-preview">${item.type.startsWith('image/') ? `<img src="${escapeHTML(item.url)}" alt="" />` : item.type.startsWith('video/') ? '▶' : '♫'}</span><span class="asset-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.type || '文件')} · ${Math.max(1, Math.round(item.size / 1024))} KB · ${escapeHTML(String(item.id).slice(0, 10))} · ${dateLabel(item.createdAt)}</small></span><button class="secondary-action" data-use-asset="${escapeHTML(item.id)}">附加</button><button class="danger-icon" aria-label="删除素材" data-delete-asset="${escapeHTML(item.id)}">×</button></article>`).join('') : '<div class="empty-state"><span class="empty-icon">▧</span><strong>素材库是空的</strong><p>从创作区上传图片、视频或音频，它们会保存在当前设备。</p></div>';
+  showDialog('素材库', `<div class="panel-intro"><p>素材保存在当前浏览器的本地数据库中。</p><button class="primary-action" data-add-asset>＋ 上传素材</button></div><div class="asset-tools"><input id="asset-search" type="search" placeholder="搜索素材名称或类型" aria-label="搜索素材" /><select id="asset-type" aria-label="素材类型"><option value="all">全部类型</option><option value="image">图片</option><option value="video">视频</option><option value="audio">音频</option></select></div><div class="asset-batch-bar"><button class="secondary-action" data-select-all-assets>全选当前</button><button class="secondary-action" data-batch-attach>批量附加</button><button class="danger-action" data-batch-delete>批量删除</button></div><div class="asset-list">${list}</div><div class="academy-empty asset-filter-empty" hidden>没有匹配的素材。</div>`, () => {
     dialogContent.querySelector('[data-add-asset]').addEventListener('click', () => { closeDialog(); filePicker.click(); });
     const applyAssetFilter = () => {
       const query = dialogContent.querySelector('#asset-search').value.trim().toLowerCase();
@@ -1657,6 +1657,34 @@ function openAssetLibrary() {
     };
     dialogContent.querySelector('#asset-search').addEventListener('input', applyAssetFilter);
     dialogContent.querySelector('#asset-type').addEventListener('change', applyAssetFilter);
+    const selectedAssets = () => [...dialogContent.querySelectorAll('[data-asset-select]:checked')].map((box) => box.dataset.assetSelect);
+    dialogContent.querySelector('[data-select-all-assets]').addEventListener('click', () => {
+      const visibleBoxes = [...dialogContent.querySelectorAll('[data-asset-select]')].filter((box) => !box.closest('.asset-row').hidden);
+      const shouldCheck = visibleBoxes.some((box) => !box.checked);
+      visibleBoxes.forEach((box) => { box.checked = shouldCheck; });
+    });
+    dialogContent.querySelector('[data-batch-attach]').addEventListener('click', () => {
+      const ids = selectedAssets();
+      if (!ids.length) { showToast('先选择素材。'); return; }
+      ids.forEach((id) => {
+        const asset = uploadedAssets.find((item) => item.id === id);
+        if (asset && !pendingUploads.some((item) => item.id === id)) pendingUploads.push(asset);
+      });
+      renderAttachmentTray();
+      closeDialog();
+      document.querySelector('#create').scrollIntoView({ behavior: 'smooth' });
+      showToast(`已批量附加 ${ids.length} 个素材。`);
+    });
+    dialogContent.querySelector('[data-batch-delete]').addEventListener('click', async () => {
+      const ids = selectedAssets();
+      if (!ids.length) { showToast('先选择素材。'); return; }
+      if (!window.confirm(`确定删除选中的 ${ids.length} 个素材？`)) return;
+      for (const id of ids) await deleteStoredAsset(id);
+      uploadedAssets = uploadedAssets.filter((item) => !ids.includes(item.id));
+      pendingUploads = pendingUploads.filter((item) => !ids.includes(item.id));
+      openAssetLibrary();
+      showToast(`已删除 ${ids.length} 个素材。`);
+    });
     dialogContent.querySelectorAll('[data-use-asset]').forEach((button) => button.addEventListener('click', () => {
       const asset = uploadedAssets.find((item) => item.id === button.dataset.useAsset);
       if (asset && !pendingUploads.some((item) => item.id === asset.id)) pendingUploads.push(asset);

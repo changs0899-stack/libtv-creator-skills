@@ -70,6 +70,7 @@
   body.public-route:has(.tutorial-grid) .tutorial-card p{display:none}
   body.public-route:has(.tutorial-grid) .tutorial-card [data-tutorial-id]{display:none}
 }
+.asset-batch-bar{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.asset-batch-bar button{min-height:29px;padding:0 10px;font-size:10px}.asset-row>input[type=checkbox]{width:15px;height:15px;flex:none}
 .asset-tools{display:flex;gap:9px;margin-bottom:12px}.asset-tools input{flex:1;min-width:0;height:36px;padding:0 11px;border:1px solid #ffffff16;border-radius:9px;background:#1b1b1b;color:#eee;font-size:12px}.asset-tools select{height:36px;padding:0 9px;border:1px solid #ffffff16;border-radius:9px;background:#1b1b1b;color:#ccc;font-size:11px}.asset-row[hidden]{display:none!important}@media(max-width:600px){.asset-tools{flex-direction:column}}
 .project-search{width:100%;margin:0 0 12px}.project-row[hidden]{display:none!important}.project-row .secondary-action{min-height:30px;padding:0 10px;font-size:10px}
 .activity-tools{display:flex;gap:10px;align-items:center;margin:0 0 14px}.activity-tools input{width:min(360px,100%);height:36px;padding:0 12px;border:1px solid #ffffff16;border-radius:9px;background:#1b1b1b;color:#eee;font-size:12px}.activity-tools select{height:36px;padding:0 10px;border:1px solid #ffffff16;border-radius:9px;background:#1b1b1b;color:#ccc;font-size:11px}.activity-card[hidden]{display:none!important}@media(max-width:760px){.activity-tools{align-items:stretch;flex-direction:column}.activity-tools input{width:100%}}
