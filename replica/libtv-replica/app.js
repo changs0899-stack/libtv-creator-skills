@@ -938,7 +938,7 @@ function openDirectorBoard(id) {
   const totalSeconds = project.storyboard.reduce((total, shot) => total + Math.max(1, Number(shot.seconds) || 1), 0);
   const cards = project.storyboard.map((shot, index) => `
     <article class="shot-card" data-shot-card="${index}">
-      <header class="shot-card-header"><div class="shot-number">${String(index + 1).padStart(2, '0')}</div><div class="shot-card-title"><strong>镜头 ${index + 1}</strong><span>${Math.max(1, Number(shot.seconds) || 1)} 秒</span></div><div class="shot-order"><button type="button" aria-label="上移镜头" data-move-shot="${index}" data-direction="-1" ${index === 0 ? 'disabled' : ''}>↑</button><button type="button" aria-label="下移镜头" data-move-shot="${index}" data-direction="1" ${index === project.storyboard.length - 1 ? 'disabled' : ''}>↓</button><button type="button" class="shot-delete" aria-label="删除镜头" data-delete-shot="${index}">×</button></div></header>
+      <header class="shot-card-header"><div class="shot-number">${String(index + 1).padStart(2, '0')}</div><div class="shot-card-title"><strong>镜头 ${index + 1}</strong><span>${Math.max(1, Number(shot.seconds) || 1)} 秒</span></div><div class="shot-order"><button type="button" aria-label="上移镜头" data-move-shot="${index}" data-direction="-1" ${index === 0 ? 'disabled' : ''}>↑</button><button type="button" aria-label="下移镜头" data-move-shot="${index}" data-direction="1" ${index === project.storyboard.length - 1 ? 'disabled' : ''}>↓</button><button type="button" aria-label="复制镜头" data-duplicate-shot="${index}">⧉</button><button type="button" class="shot-delete" aria-label="删除镜头" data-delete-shot="${index}">×</button></div></header>
       ${shot.generatedImage ? `<a class="shot-generated-preview" href="${escapeHTML(shot.generatedImage)}" target="_blank" rel="noopener"><img src="${escapeHTML(shot.generatedImage)}" alt="镜头 ${index + 1} 生成图" loading="lazy"><span>当前版本 · 点击查看原图</span></a>` : ''}
       ${(shot.imageVersions || []).length > 1 ? `<label class="field-label shot-version-label">历史版本<select data-shot-image-version="${index}">${shot.imageVersions.slice().reverse().map((version, reverseIndex) => `<option value="${escapeHTML(version.url)}" ${version.url === shot.generatedImage ? 'selected' : ''}>v${shot.imageVersions.length - reverseIndex} · ${escapeHTML(String(version.createdAt || '').slice(0, 16).replace('T', ' '))}</option>`).join('')}</select></label>` : ''}
       ${shot.generatedVideo ? `<video class="shot-generated-video" controls preload="metadata" src="${escapeHTML(shot.generatedVideo)}"></video>` : ''}
@@ -1096,6 +1096,18 @@ function openDirectorBoard(id) {
       project.storyboard.splice(Number(button.dataset.deleteShot), 1);
       persist();
       openDirectorBoard(project.id);
+    }));
+    dialogContent.querySelectorAll('[data-duplicate-shot]').forEach((button) => button.addEventListener('click', () => {
+      const index = Number(button.dataset.duplicateShot);
+      const source = project.storyboard[index];
+      if (!source) return;
+      const copy = JSON.parse(JSON.stringify(source));
+      copy.id = newId();
+      copy.scene = `${source.scene || `段落 ${index + 1}`} 副本`;
+      project.storyboard.splice(index + 1, 0, copy);
+      persist();
+      openDirectorBoard(project.id);
+      showToast(`已复制镜头 ${index + 1}。`);
     }));
     dialogContent.querySelectorAll('[data-move-shot]').forEach((button) => button.addEventListener('click', () => {
       const index = Number(button.dataset.moveShot);
