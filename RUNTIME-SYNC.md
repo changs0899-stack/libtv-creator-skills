@@ -1,5 +1,9 @@
 # 本地运行数据同步
 
+> **公开部分**：分镜图、QA 截图、联系表、预览 GIF 和**无声**片段/时间线已公开在
+> [`media/runtime/`](media/runtime/)（含图片署名与许可证、SHA-256 清单）。
+> 旁白/配音/混音音频、带旁白的成片、Seed-VC 输出和 SQLite 数据库仍只在私有仓库。
+
 公开代码仓库只保存源码、技能、公开证据和 QA 报告。视频、音频、SQLite、TTS/Seed-VC 与渲染产物同步到私有仓库：
 
 <https://github.com/changs0899-stack/libtv-studio-runtime>

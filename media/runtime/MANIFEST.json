@@ -1,0 +1,427 @@
+[
+ {
+  "path": "examples/bangkok-door/build-v2/check-1.png",
+  "bytes": 3231821,
+  "sha256": "540a69bb9616d09e5af9b60e096e5f9f85feaff444cc7ccf6db7626abad1c292"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/check-2.png",
+  "bytes": 2911605,
+  "sha256": "97fcb0148266daa07cfe5696d2858c9409091e05b4f2115f6b60c660c5f21615"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/check-3.png",
+  "bytes": 2982779,
+  "sha256": "b738d6a902815ad6752fa182c36622d4d7cf328456ff272bf8b8c140169496f4"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/check-4.png",
+  "bytes": 2618810,
+  "sha256": "3c3219db9dba2813346c6fe73d639aac2704696f7cfeddb0b4a9e34e601ccf27"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/check-5.png",
+  "bytes": 4193428,
+  "sha256": "c38ecb94bbe9b473d31232541f42d20f4692febee1cd4ebb5bf8f8951f8cd305"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/check-6.png",
+  "bytes": 2918807,
+  "sha256": "8591b9a2a4df45c43f7553189fafba4f074d29c641c41693c8915c6330bc146a"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/clip-01.mp4",
+  "bytes": 1280115,
+  "sha256": "1494ee83541ac5708d1d22f80fe2b66fd065244b26017791daae799d1ccd7cc3"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/clip-02.mp4",
+  "bytes": 1265363,
+  "sha256": "cb43fcb987c09d4292fd8c9eeb5df14f98bdafe8070cc2f222d8665e50fec75e"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/clip-03.mp4",
+  "bytes": 1181551,
+  "sha256": "d33f2382019a90ae0dd0df4105a5de27ac8e3017ea00cfb021dca6f9218cd592"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/clip-04.mp4",
+  "bytes": 1240365,
+  "sha256": "e435bd8a45bcc1fd944e34bc49127d90d63b933c21a04f8f647288aa1262f4b7"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/clip-05.mp4",
+  "bytes": 1054939,
+  "sha256": "5b31552ccf5d61c4565470e52da663957541133e70c39d03d02d5705deb79870"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/clip-06.mp4",
+  "bytes": 1627736,
+  "sha256": "cc3bf7b7a29010586fe520cf03075755f4a05cea69de08ee1923bcdc7bc0dade"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/licenses.json",
+  "bytes": 23401,
+  "sha256": "689ba01800dba55553340316543c01dda88335b675d7a9ed9f335c8ffefa8d57"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-01.jpg",
+  "bytes": 364754,
+  "sha256": "18fdec624b014b610e7a6572ba55ced5a9712599b950ebdfa4e284b888aae1de"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-02.jpg",
+  "bytes": 233842,
+  "sha256": "d7b5a737a4937438b8c920cf3180dfedb41dcb4f04b6c2464a9c2178674bc3d4"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-03.jpg",
+  "bytes": 192160,
+  "sha256": "ed3de85561d138d519414f1ed86debfc88eea5840174cb6536e37fcd5c4050e8"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-04.jpg",
+  "bytes": 188331,
+  "sha256": "15e7de0c75f4abdc7342f3a8d2a7a6e6bc28fb72d656238c2bcfd0e2f8e51b2b"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-05.jpg",
+  "bytes": 236955,
+  "sha256": "64565df2392419a50bad70ed837b7e522108352630a6d72b8ebadec9be1ef130"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-06.jpg",
+  "bytes": 235412,
+  "sha256": "f2876122469499f25cfde3d88410554ec4d89cda48eefef21b6ef89b57380fdd"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-07.jpg",
+  "bytes": 190169,
+  "sha256": "a93dc543ac139316fee3a275b27c0ce9da566b17073feda22fbab105c0ee71f4"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-08.jpg",
+  "bytes": 327879,
+  "sha256": "2aabf1386d0771d346270fd9a061a1d1aaa8bebd998a80aa459a8529e429d676"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-09.jpg",
+  "bytes": 529583,
+  "sha256": "e5edaaaa43e5bc7e8731bf0c4b3e47d19339bcdb624f9eb7bd514f7ec8f9648d"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q1-10.jpg",
+  "bytes": 303404,
+  "sha256": "b0b1de97c6d092204fc95e2fdbc2386d7d4a6682ddf09dc4211074c1900ad405"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-02.jpg",
+  "bytes": 29710,
+  "sha256": "b08fbe1ed61eb2e718823338ec7c6c958690e015c69e1ccb374b23248a234e0d"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-03.jpg",
+  "bytes": 118009,
+  "sha256": "04807ef993e8182e868cd6bb21aca18a81909876b37cb60902eb9cae14c1b1a9"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-04.jpg",
+  "bytes": 30174,
+  "sha256": "e4735e2f0cf117ebce3d66e6095349a7472c17c74f884e63ad2c0fc4e1ff3f44"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-05.jpg",
+  "bytes": 29081,
+  "sha256": "0b3d539e8909b481dadb80cc6bfd8363f4945920f7b543cd6f1488b2d1782924"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-06.jpg",
+  "bytes": 29995,
+  "sha256": "f194108fe96dff97412dfd10cf2dc12efcf50b6c8c9c351b19d3495c5effac16"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-07.jpg",
+  "bytes": 29850,
+  "sha256": "93c933b8abafa17d126a931cccdd6c4471348bc0fd1aee452ac6fb8c5ec80882"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-08.jpg",
+  "bytes": 30315,
+  "sha256": "c62fa6619726324028df14cfde673e37bc157d44a1ecf4ca953cb5b8f65cdd72"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-09.jpg",
+  "bytes": 31384,
+  "sha256": "9a156456a0e2813f3bf8fdd31268e46ea8694c93da8c088eb4267cf57b2ba448"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q2-10.jpg",
+  "bytes": 39903,
+  "sha256": "2f4cb34a4e0fc58bd4f67ced908122347f4f325d8db0faa477dd8b5add94b35d"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-01.jpg",
+  "bytes": 137391,
+  "sha256": "b55dadcdef630da309cd9a3c3b421e66df8348343ee96db5c1c60ffc3210cf67"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-02.jpg",
+  "bytes": 174999,
+  "sha256": "6056ab23b7e65ea39a1d3a89d0c2c194963c65eedd9a07401adbb1d3a752cb49"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-03.jpg",
+  "bytes": 151533,
+  "sha256": "54bcccec2f0a3d935ebd57c1d1a4ce68a72e078fd3eadb97f5de2e91716b1d2c"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-04.jpg",
+  "bytes": 274802,
+  "sha256": "4d968c6b4453f4c890199061b0a376dd67585a1c4062440f3079b2b15e1c502a"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-05.jpg",
+  "bytes": 145183,
+  "sha256": "c128acd80002ca5b613474096cb6846c24b378a091c233137caf9ace142ed413"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-06.jpg",
+  "bytes": 62677,
+  "sha256": "28b3a9bd9e769525c4ececfad63edd2323b6211474f75a187a83f8627b01d516"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-07.jpg",
+  "bytes": 196675,
+  "sha256": "a7885eb11df6159709f0c63232f97bd76aeac3b6a6b176a0527fef0422b994e7"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-08.jpg",
+  "bytes": 245174,
+  "sha256": "429dae563f7c80f99f6ea0d07762538030daf743b915688c587154ab19630871"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-09.jpg",
+  "bytes": 252913,
+  "sha256": "2f55c7358bf10981a4dab46b2f96593e7ad5ea75921afebdd7d1e1a64465117f"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q3-10.jpg",
+  "bytes": 66750,
+  "sha256": "64cdafcf460bf554e1a4d132997f06222705ee6712f9e35dc816559958308ffe"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-02.jpg",
+  "bytes": 166715,
+  "sha256": "a18ba6237ec8f335a55eecd68febe56833e27436e4331d5abd8cd847d82a0d20"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-03.jpg",
+  "bytes": 278777,
+  "sha256": "53fe597143552689d44e6f93ddb286e549c488c7dcd3cc90f758dcc538e3fd4a"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-04.jpg",
+  "bytes": 58872,
+  "sha256": "f542063219dcd3cee69ea8d7088b3a7af637dc8e80b0ceb2dffa1734e9877b44"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-05.jpg",
+  "bytes": 478265,
+  "sha256": "7489a2d5f966b079dd69d9db493063ad74ded7c6577998fa0e0474ab6dad31bc"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-06.jpg",
+  "bytes": 517821,
+  "sha256": "036625cc71a524a247ae7d6b13dab53ed6c8a12ca4b2f303ef95f81db0dbaa57"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-07.jpg",
+  "bytes": 67856,
+  "sha256": "1a40f48a70f7fed7359d2191a63c4d1d112c6b344478520f5cbb76de225c0665"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-08.jpg",
+  "bytes": 27740,
+  "sha256": "2871ce9663895eb075cd46fdfd697eb59ad13f7509ecf1071b7a85c971ce790f"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-09.jpg",
+  "bytes": 131295,
+  "sha256": "eb2d5bdc4f6dc98c3bee453ed3edc68bb9d7de40efc447c181b223c41be965dc"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/commons/q4-10.jpg",
+  "bytes": 70932,
+  "sha256": "7dfccf461658fb6b137c310cb4389541505ccca08ccb36b7fe89bdaa9142827e"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/contact-sheet-v2.jpg",
+  "bytes": 323977,
+  "sha256": "c8e21f10384c8b35d393ab6d380c1e8aa8a4a0d6f7357116f82e977464be4aff"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/credits-v2.json",
+  "bytes": 3148,
+  "sha256": "9a5bb691dc965043f3c1d5ca88316fef851b9b131c6cceece0feaaa700008082"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/frames/shot-01.jpg",
+  "bytes": 65071,
+  "sha256": "2e6e7c59811bbcc9c04f352381062e1b3c05855df3d7cc22890c6116479c9f79"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/frames/shot-04.jpg",
+  "bytes": 64593,
+  "sha256": "74db5908333e93a33efef0bf35e383c23f793df80edd7c547b8cb84150dd664c"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/preview-v2.gif",
+  "bytes": 4624583,
+  "sha256": "bc5c53face23cf14a4d6aae39877250b30c1d17b0ac38533850da3ac0dc37b57"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/selected/shot-01.jpg",
+  "bytes": 351604,
+  "sha256": "1db551da84f5c4c37960a1ae9fdae5d711e51c1ffe292cc15969e433dc507e62"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/selected/shot-02.jpg",
+  "bytes": 272315,
+  "sha256": "cad8a53a4885f872df4cf6a400a8ca00d83fd52ce61bfe7df13248df9a60cfed"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/selected/shot-03.jpg",
+  "bytes": 256299,
+  "sha256": "e18c5b1f5c0ff41ec06009087c9b13a79353691e1d3c506f32391c597ca046ca"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/selected/shot-04.jpg",
+  "bytes": 170572,
+  "sha256": "8c84f45572ca0351dfc2c6b6f6c9f1a59e8878a4c0e71ceb59ae98f38e094f44"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/selected/shot-05.jpg",
+  "bytes": 265452,
+  "sha256": "5a18279fce9c5b4a204f2fb9dab40933ef8ea14f07abbe6c85d4cab1c060af2d"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/selected/shot-06.jpg",
+  "bytes": 287722,
+  "sha256": "dab45d64116fe86fb413d95472e8addef48f7d60021e18faecf255eea7b1a69f"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/silent-v2.mp4",
+  "bytes": 7645949,
+  "sha256": "84c552d4414235d9ce48ed8e3db357b5337f32df0910b1100f30ed0ccef81db9"
+ },
+ {
+  "path": "examples/bangkok-door/build-v2/title.png",
+  "bytes": 19929,
+  "sha256": "c8dce68edf950e9ea537dcf4395510c7ee49722b1467860f0d112420cd0b2469"
+ },
+ {
+  "path": "examples/bangkok-door/build/clip-01.mp4",
+  "bytes": 72334,
+  "sha256": "0d44c44e37e4aaeac94651b0a47b018d0bab5d143f6d436d885898fb66644f1b"
+ },
+ {
+  "path": "examples/bangkok-door/build/clip-02.mp4",
+  "bytes": 67140,
+  "sha256": "ad9e7be853d65d04a77f8c7a441a83b63df802e6d6422554feb1cb2fccfb4337"
+ },
+ {
+  "path": "examples/bangkok-door/build/clip-03.mp4",
+  "bytes": 73391,
+  "sha256": "ebadfdcf886ba9d8410313f2beb71c067bba11bc554ba6eca0ca7cd237c5ea4f"
+ },
+ {
+  "path": "examples/bangkok-door/build/clip-04.mp4",
+  "bytes": 66702,
+  "sha256": "eaa594254dab67217fd21351bce1cd7fe20802c928c1ae092e397bda279e7dfa"
+ },
+ {
+  "path": "examples/bangkok-door/build/clip-05.mp4",
+  "bytes": 73232,
+  "sha256": "d37053d25a5f3d887dc6c8ffe040cc498b0b5f07109df93659b2c6b0a1e47ff1"
+ },
+ {
+  "path": "examples/bangkok-door/build/clip-06.mp4",
+  "bytes": 75064,
+  "sha256": "b5dac657e363b9d065541d02e2b74560a7d3392cd0ac5582ec142efd1c4edd3c"
+ },
+ {
+  "path": "examples/bangkok-door/build/contact-sheet.jpg",
+  "bytes": 111481,
+  "sha256": "d80a7e825c2333105726f2e06a92be4ad24ce5a3a8c40afdf0c7774fad5fba4f"
+ },
+ {
+  "path": "examples/bangkok-door/build/frame-1.png",
+  "bytes": 362793,
+  "sha256": "92f6efadd9deed3d09207b4eaf95b81b9ffa8c9ab3c20b71ab3d6290c2bfbe9e"
+ },
+ {
+  "path": "examples/bangkok-door/build/frame-2.png",
+  "bytes": 371916,
+  "sha256": "c90528936ce29dcf694e70931a5fe3e027db3b32898cf7c2b470153a23784798"
+ },
+ {
+  "path": "examples/bangkok-door/build/frame-3.png",
+  "bytes": 376208,
+  "sha256": "683abf59490863a445e8afbe02996ded1ba57bb7e90cb8cbac3a1a177d6d4f80"
+ },
+ {
+  "path": "examples/bangkok-door/build/frame-4.png",
+  "bytes": 306022,
+  "sha256": "115463ae135cd4b8fac1041ad4eaccd913dae72320c86616cf36686743a6df80"
+ },
+ {
+  "path": "examples/bangkok-door/build/frame-5.png",
+  "bytes": 371772,
+  "sha256": "1233627b3a494862e75e66a03eb5651fcf92801c4b26f7f40ad03c6234a44be8"
+ },
+ {
+  "path": "examples/bangkok-door/build/frame-6.png",
+  "bytes": 372967,
+  "sha256": "0fa0d2b70ea94c8ef20874f94d10b093b40b73ad7e9542bd4316c841856c1be0"
+ },
+ {
+  "path": "examples/bangkok-door/build/preview.gif",
+  "bytes": 486024,
+  "sha256": "7c70c217d5a7721a79efaf16649c043f5abe73248487e0c8f67376cca8f8fa5d"
+ },
+ {
+  "path": "examples/bangkok-door/build/shot-01.png",
+  "bytes": 46570,
+  "sha256": "ddfe85aa8277de2ccc036710e0d0135a442b22b681474e3fb2fae1b5787872ad"
+ },
+ {
+  "path": "examples/bangkok-door/build/shot-02.png",
+  "bytes": 61688,
+  "sha256": "a5ef56839b50edcd73ee07fbfc9aabc752d57b74522bc1d9c49045e049a32602"
+ },
+ {
+  "path": "examples/bangkok-door/build/shot-03.png",
+  "bytes": 91852,
+  "sha256": "b91044537c64711569a30ee8abe095386b974a866af4a044fbef61902d9ff110"
+ },
+ {
+  "path": "examples/bangkok-door/build/shot-04.png",
+  "bytes": 53822,
+  "sha256": "8674343e2db3f79be9f423ffc8de0e53b7dbf5b4aeef0b9ca8e5cb2e0f513d57"
+ },
+ {
+  "path": "examples/bangkok-door/build/shot-05.png",
+  "bytes": 69013,
+  "sha256": "3bb34f9fed4e026d47a131487bcb5d6f385dc6c86d310eaab0cacbaa2cc1db62"
+ },
+ {
+  "path": "examples/bangkok-door/build/shot-06.png",
+  "bytes": 70388,
+  "sha256": "406d7d7c364ec640987bf72f07c21b97f9acc1e0baef779df41a367879b99eca"
+ },
+ {
+  "path": "examples/bangkok-door/build/silent.mp4",
+  "bytes": 423782,
+  "sha256": "77d389635507d16edd581e615e9ab5a3762ff2b599b02982661eaf00f429bdc0"
+ }
+]
