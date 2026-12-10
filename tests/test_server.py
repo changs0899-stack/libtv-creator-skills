@@ -34,6 +34,13 @@ class StudioServerTests(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode("utf-8"), e.headers.get("Content-Type", "")
 
+    def test_community_feed_proxy(self):
+        from unittest.mock import patch
+        with patch("server.community.fetch_feed_page", return_value={"page": 1, "items": [{"name": "Work"}]}):
+            status, body, _ = self.request("/api/community/feed?page=1")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["items"][0]["name"], "Work")
+
     def test_provider_registry_has_no_secrets(self):
         from unittest.mock import patch
         with patch("server.providers.fal_key", return_value=""):

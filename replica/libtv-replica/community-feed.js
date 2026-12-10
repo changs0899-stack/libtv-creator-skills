@@ -4,7 +4,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "油条",
   "image": "https://libtv-res.liblib.art/upload-images/e14ed7c37a3741d88e05fc61a441e265/upload-1796659004234-8u00bf43.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/e14ed7c37a3741d88e05fc61a441e265/upload-1796659153646-tbizqobu.mp4",
-  "likes": 19,
+  "likes": 25,
   "summary": "这双鞋不替任何人踢球。它只是在场。\n\n首尔的教室里，老师说踢球养不活自己；纽约的更衣室，他叫住过每一个背影，没有人回头；伦敦的名单上，他的名字后面写着\"太矮\"。三个少年，三种被否定的方式，同一件没做过的事——把鞋穿上，走出去。\n\n我们没有让他们相遇。三条线各自孤立、各自训练：沙地、石板街、阁楼、空荡的纽约马路。镜头每 1.5 秒换一个角度，是因为孤独的人不会给你一个稳定的视角去看待自己的努力。\n\n直到他们先后走上同一座夜场。仍然不同框，但踩的是同一片草皮。\n\n透明大底咬住地面，针织鞋面记住每一次按压。所谓 Unleash the bounds，不是打破别人的界限，是终于承认——那些没人陪的晚上",
   "publishedAt": "2026年12月08日 00:12",
   "templateUuid": "5e9d08f865374b239afac983d90794bd",
@@ -31,7 +31,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "曾小寻",
   "image": "https://libtv-res.liblib.art/upload-images/6fc0978574fc42009792ba8b00fa0464/a1e635eaf616d1dcb395ece2e9850a84fda65759.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/6fc0978574fc42009792ba8b00fa0464/f73a82f1dc193e4bbd72be79183ecabe5bfd65de.mp4",
-  "likes": 87,
+  "likes": 92,
   "summary": "我记得那年离开金陵时\n也是这般深秋\n你曾说 待到雁阵南飞\n便是归期\n可如今 寒蝉已噤\n霜露染白了城头上的衰草\n我站在这长亭古道边\n却再也没听到那熟悉的马蹄声\n且将这半盏秋凉\n连同这漫天的落叶\n一并敬了这萧瑟的流年\n只盼明年春暖 故人 \n还能识得来时的路",
   "publishedAt": "2026年10月16日 22:15",
   "templateUuid": "256eec932c934dada8153566cade1d82",
@@ -50,7 +50,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "JulianSeaVIDEO",
   "image": "https://libtv-res.liblib.art/upload-images/adda58553f274a7d80e0ec421329b2e1/5a1c0e2b60acecc9b23952854fd2ea1001cd1b4c.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/adda58553f274a7d80e0ec421329b2e1/174c4011ab6d14a58f80d20a0a0b94c29318211f.mp4",
-  "likes": 18,
+  "likes": 26,
   "summary": "“我把乡愁做成了一条AI短片！柳州，我用AI为你写一封情书”\n《山歌好比春江水》和《只有山歌敬亲人》，是我最爱的两首广西民歌。我是柳州人，如今在他乡工作谋生。这一次，我想用 AI 给家乡的文旅做点不一样的表达：满城紫荆花、柳江的夜色、柳宗元的笔墨、刘三姐的传说、熟悉的风景与壮乡风情，都藏进了这条片子里。\n离家求学多年，能用AI为家乡制作片子，是我格外珍惜的荣誉。最近很流行一句话：\"不管在外多久，我在柳州等你回家。\" 我们从家乡走向四面八方，心里却没有一刻不惦念来路。也许这两首山歌，就是每个广西游子共同的寄托。片中我把歌词改成了\"我今有了好茶饭，更有山歌敬亲人\"。原歌里唱的是 \"我今没有好茶饭，",
   "publishedAt": "2026年12月09日 11:23",
   "templateUuid": "81e0f75f32ac49f085749aee39be6039",
@@ -73,7 +73,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "曾小寻",
   "image": "https://libtv-res.liblib.art/upload-images/6fc0978574fc42009792ba8b00fa0464/336eccf02161a9aef29060749b30ce4fdc814b3a.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/6fc0978574fc42009792ba8b00fa0464/e699e61a3dd11926862341f0c528cf064d6698ed.mp4",
-  "likes": 144,
+  "likes": 156,
   "summary": "采用一问一答式温暖治愈讲解演示，人类为什么喜欢毛茸茸。原创3D毛毡定格动画。",
   "publishedAt": "2026年10月29日 17:45",
   "templateUuid": "d50c3486c1204872a5d5cdfbf92c219a",
@@ -98,7 +98,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "两头人丨AI片场",
   "image": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/a6ec26653da51e90fabd4900a16a5533f7873f6d.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/1a09d49effc029c8223d04db0106aa684c845418.mp4",
-  "likes": 104,
+  "likes": 106,
   "summary": "酒局顺利收尾，他暗自认定分寸周全、风度得体。醉意却从不会迁就自我营造的体面。我们常常活在自己认定的从容里，看不清当下真实的模样。",
   "publishedAt": "2026年11月28日 18:04",
   "templateUuid": "9b272b9a7e554ecbac8fd5c487a5d0ce",
@@ -125,7 +125,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "三千问Atelier",
   "image": "https://libtv-res.liblib.art/upload-images/4516157ad4cf4175bef2cb448d41b9f3/b875175d6f8416ee597ea0f0c6030ae7743af0d5.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/4516157ad4cf4175bef2cb448d41b9f3/d51444d9931e45c25c41ecd36c1a5c43cd408b3d.mp4",
-  "likes": 272,
+  "likes": 281,
   "summary": "最新视频模型magi2案例",
   "publishedAt": "2026年11月27日 14:23",
   "templateUuid": "ab7dc720fbc4437fa28aa36640308d78",
@@ -152,7 +152,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "翻山计划",
   "image": "https://libtv-res.liblib.art/upload-images/baaef88d964b47489b276e1ee4d804f8/fce737bd90b38b75ec13e2b9b5fe341aa3d82a3b.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/baaef88d964b47489b276e1ee4d804f8/b096058daa13c24c378393863a7f03a86bbdaf71.mp4",
-  "likes": 59,
+  "likes": 70,
   "summary": "相比于一两分钟的快节奏视频，\n我更喜欢精剪的长教程，\n希望对你有所帮助。\nFS_PROJECT.",
   "publishedAt": "2026年11月30日 21:54",
   "templateUuid": "2c35674ccd6f41768518e3837b3b271e",
@@ -175,7 +175,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "SherloHugh",
   "image": "https://libtv-res.liblib.art/upload-images/bd7df5e86b20472f95039c8feaf8f1bf/da6eece84c228be7856a796746dadcc7685f2390.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/bd7df5e86b20472f95039c8feaf8f1bf/9d9da7b41ba47174e75bf78ff0919a700fb296d8.mp4",
-  "likes": 20,
+  "likes": 23,
   "summary": "这是一则广告！\n众所周知，泰国广告不看到最后是不知道它在打什么广告的，一起来猜猜这是什么广告！\n你猜对了，算我厉害！猜错了，更要算我厉害！\n哈哈哈哈哈哈哈！",
   "publishedAt": "2026年11月28日 15:38",
   "templateUuid": "ce1a81f8ff8b42b9ad01a253623725a6",
@@ -217,7 +217,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "xx",
   "image": "https://libtv-res.liblib.art/upload-images/4ee1bdd61e2b4fc48e10e35c50fc855e/upload-1796653699134-4u3za53l.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/4ee1bdd61e2b4fc48e10e35c50fc855e/upload-1796653450777-ecbxbthe.mp4",
-  "likes": 23,
+  "likes": 28,
   "summary": "在一个跨星系的社会当中，无数外向文明可以共同交代，但在这样一个夜晚在一个小小的出租车厢内来自不同文明的灵魂，会发生什么有趣的故事呢？",
   "publishedAt": "2026年12月07日 22:28",
   "templateUuid": "563294574f11415bb7f7131205b416be",
@@ -240,7 +240,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "开心鬼",
   "image": "https://libtv-res.liblib.art/upload-images/e833ee4efc10486d9ca00488c0874b39/7935400a9daee8f442a8d3e6dea61c1077ef0800.PNG",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/e833ee4efc10486d9ca00488c0874b39/e1b5ffad675e0af5162bc9bcac9d89f688aaa60a.mov",
-  "likes": 10,
+  "likes": 11,
   "summary": "唢呐一跑调，逝者开口了。\n吹白事的老周稀里糊涂成了“阴阳两界话事人”。鬼托他催婚，活人掏钱续时，连跟先人说句话都按分钟收费。\n《再来10分钟》，我们在海南岛国际电影节36小时黑客松创作的AI先导片。如果能跟故人再聊十分钟，你会先说哪一句？",
   "publishedAt": "2026年12月09日 12:18",
   "templateUuid": "cc3d1edc6349458ea1ee7afefa3599c8",
@@ -261,7 +261,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "不加班艺术中心",
   "image": "https://libtv-res.liblib.art/upload-images/e905a91841694261b2f15f6cf57a7725/3516b9235ae7f0f2e8455a17827b9305366498ff.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/e905a91841694261b2f15f6cf57a7725/4ae2d60157fd39590d119731f31cef688e39463f.mp4",
-  "likes": 20,
+  "likes": 24,
   "summary": "不加班艺术中心｜《阿嚏勇者与绒毛恶龙》\n患有鼻炎的小女孩阿满意外被宝剑选中，踏上阻止绒毛风暴的旅程。当她终于见到传说中的恶龙，却发现这场风暴背后藏着一个意想不到的秘密。",
   "publishedAt": "2026年11月12日 17:19",
   "templateUuid": "db717de2c4ea41b4a793a9f4680516de",
@@ -307,7 +307,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Kim根鸠",
   "image": "https://libtv-res.liblib.art/upload-images/6b398f97d47748a9a91f40f4bd3a2b4c/2db7c47f2c6b768f21a86ec8bf2a0166791f8440.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/6b398f97d47748a9a91f40f4bd3a2b4c/0b022a298e38354d85a58cdd1d7445818f2f440d.mp4",
-  "likes": 9,
+  "likes": 13,
   "summary": "流俗之地，后会有期。AI系列纪录片《流俗之地》先导片",
   "publishedAt": "2026年12月09日 14:50",
   "templateUuid": "0fd3c94c5c7046ce95ffdd441b8a6e6b",
@@ -328,7 +328,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "叶知浓",
   "image": "https://libtv-res.liblib.art/upload-images/285e88697ecf4c9aac4b8f1ddc13b651/b26d62f73a0681f256ca2e63ad621d72f63cd1e9.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/285e88697ecf4c9aac4b8f1ddc13b651/3a767f91a01c33d197290a186340262998b1194e.mp4",
-  "likes": 4,
+  "likes": 6,
   "summary": "一段短憩的时间，一程关于爱的幻想",
   "publishedAt": "2026年12月08日 12:37",
   "templateUuid": "cff99fdf89ab47abbe3117df76129c99",
@@ -345,7 +345,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "见山AIGC",
   "image": "https://libtv-res.liblib.art/upload-images/4b12abacb58044a298fd58ccc8d6a97b/894596be29791d9b1c52619707bef51ff8c1729d.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/4b12abacb58044a298fd58ccc8d6a97b/6573a3afdd8f43dfa781468a8c73b71f91989d48.mp4",
-  "likes": 11,
+  "likes": 12,
   "summary": "影片以一枚浮标为叙事锚点，串联起岳阳楼、洞庭湖、君山、汨罗龙舟等城市核心意象，用全新的视听表达，为全国游客呈现岳阳独有的江湖气韵与慢生活魅力。",
   "publishedAt": "2026年10月15日 00:10",
   "templateUuid": "26303097b6c54cdbb87ba609da93e598",
@@ -362,7 +362,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "超人不喝汽水",
   "image": "https://libtv-res.liblib.art/upload-images/ba1b396df1864820939ae101aff6583a/upload-1796654918302-dukod8pg.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/ba1b396df1864820939ae101aff6583a/upload-1796654881877-2x3ya1zo.mp4",
-  "likes": 14,
+  "likes": 16,
   "summary": "概念短片，融合\n融合不是消亡是另一种形态的共生",
   "publishedAt": "2026年12月07日 22:49",
   "templateUuid": "bbc74d4a4da94e49a7ff68e88a246e87",
@@ -372,14 +372,16 @@ window.LIBTV_COMMUNITY_FEED = [
    "方向三｜创意美学概念片：你独特的视觉世界",
    "创意美学",
    "App",
-   "风格美学"
+   "风格美学",
+   "精选画布"
   ],
   "tagCodes": [
    "t8256",
    "t8259",
    "creative_aesthetics",
    "app",
-   "style_aesthetic"
+   "style_aesthetic",
+   "selected"
   ]
  },
  {
@@ -387,7 +389,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "鸡蛋清人",
   "image": "https://libtv-res.liblib.art/upload-images/89f150d5b054475ca3d19a7bea8fadec/fb56fa7d2d6424e029ef0c7b210db08f973d9587.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/89f150d5b054475ca3d19a7bea8fadec/08a5abb3ddbe6c1d66dbb293a544f5195a90ef57.mov",
-  "likes": 14,
+  "likes": 16,
   "summary": "反叛少女梦幻mv",
   "publishedAt": "2026年11月19日 16:21",
   "templateUuid": "369f9dd0f8cc455cb69e0e4426ed16dc",
@@ -406,7 +408,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "泥头葵的小世界",
   "image": "https://libtv-res.liblib.art/upload-images/2d6ccace837c4b3b858f72524abdc206/0db715bd24c26a240d63a94ca202c405d85962db.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/2d6ccace837c4b3b858f72524abdc206/8c1f2f7c887d5e96db6e2aed55f69680775a0727.mp4",
-  "likes": 19,
+  "likes": 20,
   "summary": "从一只瓦猫的守护讲起。它先后救过祖孙两代人，也在他们看不见的时候做过许多小事：拼好一只碗，替打盹的老人赶走蚊虫，让失去亲人的孩子睡一个安稳觉。它长着一张吓人的脸，真正让人记住的却是它身上那些细小的动作。瓦猫的右肩留下了两代人照料它的痕迹。爷爷补过那里，小满也补过那里。小满把掌心放上去时，做的是一件他小时候亲眼见过的事。到了片尾，他把爷爷讲给他的故事再讲一次。孩子先看见瓦猫的尖牙，接下来，也许会慢慢认出那副凶相里藏着的温柔。",
   "publishedAt": "2026年11月22日 13:34",
   "templateUuid": "ea9166fb468c445aa7d8db6f72a263b4",
@@ -427,7 +429,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "小眠",
   "image": "https://libtv-res.liblib.art/upload-images/475e4cb91419402697c21ea4ecf173d3/upload-1796648589187-lgzbvg5t.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/475e4cb91419402697c21ea4ecf173d3/upload-1796647563509-50kwof3i.mp4",
-  "likes": 15,
+  "likes": 16,
   "summary": "通过一盘炸鸡的构思，捕食者与被捕食者何时能逃出死亡旋涡。",
   "publishedAt": "2026年12月09日 15:29",
   "templateUuid": "a1be83ae39c748fd983c0cf1da8f5410",
@@ -448,7 +450,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "makow",
   "image": "https://libtv-res.liblib.art/upload-images/f6da5b5e577144b1979f7cd25ab3240a/1ff12ca7ce63cddb360ff9df035f6d12027323da.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/f6da5b5e577144b1979f7cd25ab3240a/47a5093ca54f77e1667c091024e5a0f187a853d5.mp4",
-  "likes": 1,
+  "likes": 2,
   "summary": "不管你咋个看。风一直都在吹。",
   "publishedAt": "2026年12月09日 16:36",
   "templateUuid": "0ea131c48bd64e50a537a0683908d6fa",
@@ -469,7 +471,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "动不动就饿",
   "image": "https://libtv-res.liblib.art/upload-images/06be231d58af4236af88db03941f2980/7b5536867cc9d50de516f222bdabab9a4f8eda96.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/06be231d58af4236af88db03941f2980/0948ef36fde87bf34f6251bb6d55e6c81e500452.mp4",
-  "likes": 18,
+  "likes": 19,
   "summary": "荒诞超现实主义风格短片，中世纪骑士生存现状。",
   "publishedAt": "2026年10月12日 22:14",
   "templateUuid": "48818bca48ee48ea81e3820978bb1ec5",
@@ -507,7 +509,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "杨博壹",
   "image": "https://libtv-res.liblib.art/upload-images/597ee4541866489a8752f50403873cd0/f58d2db4242b1534d31e92b49f0a1c8969a8818e.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/597ee4541866489a8752f50403873cd0/750564fd86197085f78175e10d75fc2fcefbc08a.mp4",
-  "likes": 54,
+  "likes": 58,
   "summary": "跳海，有人跳海",
   "publishedAt": "2026年12月08日 10:55",
   "templateUuid": "f88890e097c54ee5b1cab2152cfee1cb",
@@ -547,7 +549,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "两头人丨AI片场",
   "image": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/13edd450c628b2e638047d81376a170a4c0c87bc.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/a6d55b529d06128f19131d32372044ebe5ef1edd.mp4",
-  "likes": 213,
+  "likes": 217,
   "summary": "两分钟默片轻喜剧，那年，他双手插兜......",
   "publishedAt": "2026年11月29日 13:34",
   "templateUuid": "84fa083b359b48daa2aaae1f75c35091",
@@ -593,7 +595,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "润田茁成",
   "image": "https://libtv-res.liblib.art/upload-images/6c541482deca45e9ad7b89273ef230da/254ae0479eeab50357bd2d8346be9f1868cda707.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/6c541482deca45e9ad7b89273ef230da/7ad1a7bf85d9244514f76689f914711ca3acab9d.mp4",
-  "likes": 132,
+  "likes": 134,
   "summary": "#LibTV手机出大片《带着 Token 来上班》以为买满顶配AI就能效率翻倍，其实只是换了个更贵的工位",
   "publishedAt": "2026年12月10日 12:35",
   "templateUuid": "18414d27f56742db84792ff62ad4e7a6",
@@ -683,7 +685,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "HIKbbc",
   "image": "https://libtv-res.liblib.art/upload-images/ae0ceb317bc246c29572e773b2a2f8cb/5b6e808873322ceeb5aaa8468bdc9a305305d7df.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/ae0ceb317bc246c29572e773b2a2f8cb/c4ebd2b06bf245e9d4810ef5eb88bb47d654f018.mp4",
-  "likes": 59,
+  "likes": 62,
   "summary": "从废墟中独自寻宝，到稷下与伙伴并肩闯关，西施一直在寻找属于自己的珍宝。一场归虚梦演，让这个小财迷发现，有些东西，比金银更值得守护。",
   "publishedAt": "2026年11月22日 13:49",
   "templateUuid": "901ec0b5bfe64b7292b454704c8e5b7b",
@@ -706,7 +708,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "小眠",
   "image": "https://libtv-res.liblib.art/upload-images/475e4cb91419402697c21ea4ecf173d3/b02f60f775f97ebefd83f9d90b8a638884d4ae01.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/475e4cb91419402697c21ea4ecf173d3/0a8ba1d4affb2cc5c08f43c1e17a7f94c8075cb4.mp4",
-  "likes": 231,
+  "likes": 232,
   "summary": "品牌价值tvc广告",
   "publishedAt": "2026年11月16日 16:56",
   "templateUuid": "b7391177d23741c987806c2774c3afc8",
@@ -731,7 +733,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "埋伏牙",
   "image": "https://libtv-res.liblib.art/upload-images/d7688c8a7ba547c7a172eaffea55d787/2779efb8473b4143a23e5cb4ee53cd734a7a30fb.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/d7688c8a7ba547c7a172eaffea55d787/84f380c1e7de17e5bb204e648651086312406415.mp4",
-  "likes": 29,
+  "likes": 30,
   "summary": "大理寺门前的石狮子被少女捕快硬拉入喧嚣的长安，却在夜幕降临、同伴失窃时反客为主，与这个“自以为刚认识他”的姑娘并肩踏入长安。这里从来没有什么大侦探的故事，这里只有一个爱管闲事的少女，只有一个嘴贱心软的狮子。你以为的“初见”，是我看了你无数遍后的“终于”。",
   "publishedAt": "2026年11月21日 21:08",
   "templateUuid": "6c97330700734eb49e5a6c9838749ec5",
@@ -754,7 +756,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "BKP",
   "image": "https://libtv-res.liblib.art/upload-images/0da53e75111446e1834409f4bbf6a76c/upload-1796752179651-3qvp448g.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/0da53e75111446e1834409f4bbf6a76c/upload-1796752508371-zvy143w6.mp4",
-  "likes": 14,
+  "likes": 15,
   "summary": "外星人故事",
   "publishedAt": "2026年12月09日 01:56",
   "templateUuid": "e980474af64e49ed9b1f65c13c051c2e",
@@ -825,7 +827,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "两头人丨AI片场",
   "image": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/upload-1796641519013-50c72ukk.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/a4663829586248fea6592807722a4638/upload-1796641510160-xibja4ei.mp4",
-  "likes": 128,
+  "likes": 131,
   "summary": "我们总习惯使劲跨过眼前的坎，却很少停下来想：能不能换个办法？ #LibTV手机出大片",
   "publishedAt": "2026年12月07日 19:06",
   "templateUuid": "54d68c319ba04febb7f58ef74995bef5",
@@ -850,7 +852,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "蚀刻Etch",
   "image": "https://libtv-res.liblib.art/upload-images/5bfba5ffe39740b097218f35c0fdcb10/0480efed33cc0ec0386dd0185b76dcea81e8571b.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/5bfba5ffe39740b097218f35c0fdcb10/900b5ba4dee634ac0fc59caee343d98783dae79c.mp4",
-  "likes": 34,
+  "likes": 35,
   "summary": "以身入局，请君入瓮。李白抢的不是粮，而是百姓的公道。\n根据王者荣耀李白角色进行二创改编。",
   "publishedAt": "2026年11月19日 17:07",
   "templateUuid": "f70f37e0c24449d7b76baa75a0301e56",
@@ -873,7 +875,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "追逐星辰",
   "image": "https://libtv-res.liblib.art/upload-images/bc19270a4e744fa38a01a9ebbdab3244/9084949b7bd5c9e98aa3c059a36f81dbaeb27703.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/bc19270a4e744fa38a01a9ebbdab3244/deb6c89769558937526869d7d0b6781290ebf86c.mp4",
-  "likes": 5,
+  "likes": 6,
   "summary": "大山足球梦。\n光脚追过的梦，终会在绿茵上发光。\n足球让故乡，长出了新的可能。",
   "publishedAt": "2026年12月08日 18:44",
   "templateUuid": "d9c52e0a00f948a98aaefaeb44661583",
@@ -915,7 +917,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "薄荷",
   "image": "https://libtv-res.liblib.art/upload-images/5b8bf95422e44aeabb5fc8598173a796/5ec45766ad3a5345ecd2c5eed9a45a66976d5718.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/5b8bf95422e44aeabb5fc8598173a796/4f4975ddbf19c98ee84be8b35fdfdbe577d893fd.mp4",
-  "likes": 55,
+  "likes": 56,
   "summary": "一群小毛贼的奇妙探险故事",
   "publishedAt": "2026年11月18日 13:35",
   "templateUuid": "23d0399ebd97480f9a5f6c728dd695f5",
@@ -986,7 +988,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "SansEverthing",
   "image": "https://libtv-res.liblib.art/upload-images/c05df640db594cc4872800d99ea6e00d/upload-1796637577817-uf302e7m.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/c05df640db594cc4872800d99ea6e00d/upload-1796637754876-vlqvxw9a.mp4",
-  "likes": 35,
+  "likes": 36,
   "summary": "用LibTV APP制作的创意广告，多处使用一镜到底、旋转运镜和遮挡转场，人物音乐卡点，希望大家喜欢#LibTV手机出大片",
   "publishedAt": "2026年12月09日 15:27",
   "templateUuid": "39f2f18b0c8d4af28bd6865f0dbb40bd",
@@ -1061,7 +1063,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Qiuson",
   "image": "https://libtv-res.liblib.art/upload-images/190d24fd9d2c4124915047740fe45b43/68905f7ebcd6c6d496a7d948ccc3d66cfb284f79.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/190d24fd9d2c4124915047740fe45b43/d9d8d58bd18c0101fefd57a028053b081dfe4a2c.mp4",
-  "likes": 83,
+  "likes": 84,
   "summary": "重启之作",
   "publishedAt": "2026年11月10日 21:05",
   "templateUuid": "5e65e2231a294035a6faff3ab2c14c60",
@@ -1183,7 +1185,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "丸毒孜辣er",
   "image": "https://libtv-res.liblib.art/upload-images/0e7ea208141445e58b49af75987e632c/f7dde56dfdadb50deaee2be6d7f0829810270934.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/0e7ea208141445e58b49af75987e632c/21e1fa62928347b4c92bcc0911b13fa6e0866a7a.mp4",
-  "likes": 254,
+  "likes": 255,
   "summary": "原创ip《界》op重制版",
   "publishedAt": "2026年11月12日 22:59",
   "templateUuid": "b5306e1c1b1d469db0aac9eec7fc56f8",
@@ -1246,7 +1248,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "小悠米AIGC",
   "image": "https://libtv-res.liblib.art/upload-images/85a347b3c7e240d493b29a181cd77023/744c3da772fcad64f18ebe6f6c4473d78e754312.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/85a347b3c7e240d493b29a181cd77023/e8eb7292ae78e409b1e463f7853f38d0502865d5.mp4",
-  "likes": 2,
+  "likes": 4,
   "summary": "有些伤害，恰恰藏在孩子最信任的人身边。",
   "publishedAt": "2026年12月08日 22:14",
   "templateUuid": "f2f6ea29f5164b94a3384c7e618be61f",
@@ -1265,7 +1267,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "追逐星辰",
   "image": "https://libtv-res.liblib.art/upload-images/bc19270a4e744fa38a01a9ebbdab3244/9084949b7bd5c9e98aa3c059a36f81dbaeb27703.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/bc19270a4e744fa38a01a9ebbdab3244/deb6c89769558937526869d7d0b6781290ebf86c.mp4",
-  "likes": 5,
+  "likes": 6,
   "summary": "大山足球梦。\n光脚追过的梦，终会在绿茵上发光。\n足球让故乡，长出了新的可能。",
   "publishedAt": "2026年12月08日 18:44",
   "templateUuid": "d9c52e0a00f948a98aaefaeb44661583",
@@ -1349,7 +1351,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Jcy樂多",
   "image": "https://libtv-res.liblib.art/upload-images/785ad06f390049d4837e32aece721659/3799feacaff03b1e3e4ba6bbc2d5c30eb02abf80.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/785ad06f390049d4837e32aece721659/fc128859b164a975537386398d3cee00988a4724.mp4",
-  "likes": 297,
+  "likes": 298,
   "summary": "年轻时听《理想》，以为它唱的是追梦。\n\n后来才听懂，它唱的是一个人被生活慢慢改变的过程",
   "publishedAt": "2026年11月18日 23:24",
   "templateUuid": "22621caedf744240b78c152875946f31",
@@ -1393,7 +1395,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "AI导演王微婷",
   "image": "https://libtv-res.liblib.art/upload-images/5fb701673162478e9204228c2b8919c6/a5171ebbcb0cb1f5f12a9630ae48313c726b1dec.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/5fb701673162478e9204228c2b8919c6/174b7270b01078243f5456bad61cd7e03ec859fb.mp4",
-  "likes": 114,
+  "likes": 115,
   "summary": "通过LibTV 简单 快捷 高效 制作视频，完整工作流教程，普通人小白也能快速上手。\n搭配三个 LibTV Agent\n剧本智能体; 分镜导演智能体; 角色场景道具描述词智能体; \n协同创作。全程干货满满。           #LibTV创作者成长计划",
   "publishedAt": "2026年11月30日 00:34",
   "templateUuid": "c5ecfc8e4aaf4ebdaec44e9a84636db1",
@@ -1452,7 +1454,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "小问号",
   "image": "https://libtv-res.liblib.art/upload-images/a284b58fe33048caa5da96e2e9ebb809/4d8c6d10c5617994b5a5135343d37ee6c834235f.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/a284b58fe33048caa5da96e2e9ebb809/b5f2bbfc793102b19e5e95d7248c7f7e0d0590d6.mp4",
-  "likes": 13,
+  "likes": 14,
   "summary": "其实做MV就是这么朴实无华，全程使用MAGI—2生成。",
   "publishedAt": "2026年12月03日 13:56",
   "templateUuid": "ee5126f3340b4145bf350c33658f38e1",
@@ -1473,7 +1475,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "折叠镜像",
   "image": "https://libtv-res.liblib.art/upload-images/168ed7e1dc644e6ba123d9a17695ecd8/561e5c00314c7c01afe22dce136c87bb17706978.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/168ed7e1dc644e6ba123d9a17695ecd8/01f144d8e1bf4d56903cfd355bdcfcb522eac907.mp4",
-  "likes": 159,
+  "likes": 160,
   "summary": "《烧给他》是一部融合中国民俗与近未来科幻想象的亲情短片。老伴去世后，李桂兰在孙子陈默的帮助下，与丈夫陈国安的数字人格重新建立联系。她仍惦记着丈夫的生活，坚持焚烧纸扎物件；孙子则通过扫描，让手机、麻将桌、汽车和房子出现在丈夫的数字空间中。祖孙二人在拌嘴与忙碌中，逐渐填满了屏幕另一端的世界。然而，数字人格一年的留存期限即将结束，这段失而复得的陪伴又将迎来告别。",
   "publishedAt": "2026年12月03日 16:14",
   "templateUuid": "27aca33dc46244e88eb4f020e04cfa2e",
@@ -1519,7 +1521,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "曾小寻",
   "image": "https://libtv-res.liblib.art/upload-images/6fc0978574fc42009792ba8b00fa0464/46f569ea227f03facad9779b13359adaf0a5cb61.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/6fc0978574fc42009792ba8b00fa0464/ba1d08ec765e66cf582a67238802a250d32f4667.mp4",
-  "likes": 185,
+  "likes": 186,
   "summary": "一只嘉豪胖橘抢走主角小橘三明治的故事",
   "publishedAt": "2026年12月01日 01:40",
   "templateUuid": "be2f8416f0634321afc1783cc9b6d8b4",
@@ -1615,7 +1617,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "阿祥的AI故事",
   "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/1d04b39841f74d17a3b703283543aa54/1021731726_f3272fe2b67e4e6fa11763ded45841e3.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/1d04b39841f74d17a3b703283543aa54/059a937b9f5ff1094ee8f8b68ef6d7cd8e5799c9.mp4",
-  "likes": 39,
+  "likes": 40,
   "summary": "女子逃出土匪窝。",
   "publishedAt": "2026年11月15日 19:21",
   "templateUuid": "76cba073686d4c99b4745e7184200083",
@@ -1688,7 +1690,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "kieran李枭影",
   "image": "https://libtv-res.liblib.art/upload-images/e285d7d8d7b9417aaef4fbdf6cc2eeab/upload-1796652730350-b2t4884i.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/e285d7d8d7b9417aaef4fbdf6cc2eeab/upload-1796652728553-yz0ddvxk.mp4",
-  "likes": 7,
+  "likes": 8,
   "summary": "沙僧不想成为那个挑担子看行李的小人物，他要成为扬名立万像大师兄一样的人，于是，他做出了一个决定",
   "publishedAt": "2026年12月07日 22:13",
   "templateUuid": "485139c90f554f34885fecadc42aed6e",
@@ -1776,7 +1778,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "昔年",
   "image": "https://libtv-res.liblib.art/upload-images/60fadc3572bc4b8284b884533b7b86eb/2fe8a4fd83c8b24bf0085d19036fe345fc5f28b1.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/60fadc3572bc4b8284b884533b7b86eb/d31eff7e97e920272659c4f4cb6cd97965b5aa52.mp4",
-  "likes": 99,
+  "likes": 101,
   "summary": "深山有虎，乡人称之为山君。其出没山野多年，未曾伤人，却也并非什么护佑一方的灵兽。\n老道士携徒入山，布下红线铜铃，终将其困于阵中。此行本为降妖，谁知老道士阳寿将尽，竟打起了山君的主意，欲以镇魂钉取其魂魄，借其生机续命。\n山君有灵，人各有欲。山中精怪未必尽恶，修道之人也未必尽善。说到底，不过是各有各的道，各有各的劫。",
   "publishedAt": "2026年11月20日 16:23",
   "templateUuid": "a4a6b5c056f245a9be07feb9e0b0d68f",
@@ -1826,7 +1828,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "DDDong_DDDong",
   "image": "https://libtv-res.liblib.art/upload-images/8d5629e3d8a74c82be0132d8901a9832/3af3c87f47b3d796815860ac23bca6fe97628cd5.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/8d5629e3d8a74c82be0132d8901a9832/eeeef9f4f6542214f81ae721a69f19997d84492f.mp4",
-  "likes": 116,
+  "likes": 117,
   "summary": "宠物电商展示视频，重点是展示产品卖点、原料、宠物食用过程，其次画面风格需要匹配品牌调性。",
   "publishedAt": "2026年11月20日 15:49",
   "templateUuid": "343cb1a996d3444a9c862f27d342acd6",
@@ -1849,7 +1851,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Bao24",
   "image": "https://libtv-res.liblib.art/upload-images/e640ef418eb04f4aafdbb087824fe3dd/upload-1796652712590-8n5f59z5.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/e640ef418eb04f4aafdbb087824fe3dd/upload-1796652650908-f8f3jn1s.mp4",
-  "likes": 9,
+  "likes": 10,
   "summary": "当美酒遇上咖啡",
   "publishedAt": "2026年12月08日 19:09",
   "templateUuid": "12724b7255644fcd8e92cf9df706cbf8",
@@ -1895,7 +1897,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "环屿AI",
   "image": "https://libtv-res.liblib.art/upload-images/17f101c4b5d545aa8f50fa799ba55e93/upload-1796652485327-ekl13zo6.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/17f101c4b5d545aa8f50fa799ba55e93/upload-1796653359392-atqnz6c4.mp4",
-  "likes": 9,
+  "likes": 10,
   "summary": "这是一场关于救赎的午夜实验",
   "publishedAt": "2026年12月07日 22:23",
   "templateUuid": "9545fe987baf4081a095c1ed88863fd6",
@@ -1991,7 +1993,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "十一",
   "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/e130c69fac6848e38177528d6d6fd05e/1070552413_fab318edd0f845a48be2555bbfd4fc25.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/e130c69fac6848e38177528d6d6fd05e/upload-1796742332942-qgbu22gc.mp4",
-  "likes": 1,
+  "likes": 2,
   "summary": "宝宝广告TVC，#LibTV手机出大片。",
   "publishedAt": "2026年12月09日 16:01",
   "templateUuid": "fe585365ec1d40d5bf198214757b42f2",
@@ -2016,7 +2018,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Tassi",
   "image": "https://libtv-res.liblib.art/upload-images/1e3a67e7d1214022b9d8cfd35ae3dd7b/upload-1796626359520-hc2y0zw2.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/1e3a67e7d1214022b9d8cfd35ae3dd7b/65805dd256dffe4610657a170ac542407554998b.mp4",
-  "likes": 32,
+  "likes": 33,
   "summary": "五莲山下，魁青留香。鲁魁，为你送一杯北方的茶#LibTV手机出大片",
   "publishedAt": "2026年12月07日 15:01",
   "templateUuid": "e34d75a283324bf4a5be4841f59c6814",
@@ -2041,7 +2043,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "潜龙Z",
   "image": "https://libtv-res.liblib.art/upload-images/e858356e57df426c9a895560e0b8cd69/upload-1796724979623-s1cvaqr2.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/e858356e57df426c9a895560e0b8cd69/upload-1796725051156-82xphtoe.mp4",
-  "likes": 11,
+  "likes": 15,
   "summary": "“她在另界看我，我在人间想她，所以我的一切，她都知道”——北京跳海酒吧 X Libtv 黑客松作品，4 个小时一台手机一个人从无到有手搓，太紧张刺激了，有很多不尽人意的粗糙之处，但故事能表达出来就好。#LibTv手机出大片",
   "publishedAt": "2026年12月08日 18:18",
   "templateUuid": "43914fcdd66c4186819685a75208a545",
@@ -2085,7 +2087,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "子清学长",
   "image": "https://libtv-res.liblib.art/upload-images/15ccdd54ad094c588118459c0c8ca9c5/ccdec9df6858fb0756b5db4083f82b4de26fc8f0.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/15ccdd54ad094c588118459c0c8ca9c5/ffa8cd6fad9cdfc790955476bfb3abf5db582f74.mp4",
-  "likes": 32,
+  "likes": 33,
   "summary": "逐帧拉片持械入宋片段，学习其叙事和分镜，完成剧本到成片制作",
   "publishedAt": "2026年11月27日 09:31",
   "templateUuid": "64968c6112a9425e99876f8a89d4cb64",
@@ -2104,7 +2106,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "青墨",
   "image": "https://libtv-res.liblib.art/upload-images/27ab55d26e494ac293444e4bb9f8cd62/602bae5b55ab26909057e4598ce09d5e9150630b.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/27ab55d26e494ac293444e4bb9f8cd62/31bca0a44bd948eb2c0386b6b93caeaea1fbc63e.mp4",
-  "likes": 37,
+  "likes": 38,
   "summary": "乡村狗狗的日常",
   "publishedAt": "2026年12月05日 17:53",
   "templateUuid": "254e9876ae7b43278d2bd684dabedb73",
@@ -2121,7 +2123,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "李志明AIGC",
   "image": "https://libtv-res.liblib.art/upload-images/147a0e3dfa154489b8b2e1d004e01452/def47ca2d33abca259fba4bd172c1466bd042c9a.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/147a0e3dfa154489b8b2e1d004e01452/b78da251d10031488d2db8527432b2a3dd80eafe.mp4",
-  "likes": 41,
+  "likes": 43,
   "summary": "《等你下课》粉丝自制MV",
   "publishedAt": "2026年11月19日 12:34",
   "templateUuid": "f6a455c415df480988e517f67d5ca4f9",
@@ -2258,7 +2260,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "润田茁成",
   "image": "https://libtv-res.liblib.art/upload-images/6c541482deca45e9ad7b89273ef230da/af678176e47f8f19f7c0ae61dbd6f4832e6079f9.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/6c541482deca45e9ad7b89273ef230da/55c56745844cf2c49f6f6b5845a0ef9f905c941c.mp4",
-  "likes": 14,
+  "likes": 15,
   "summary": "本视频由LibTV手机端制作，地铁公交随时做，分分钟出大片,绩效自评填了个 100 分，被叫去谈话让我反思。推开家门刚问了句“排骨留了没”，电脑就响了：“八点碰一下，都开摄像头哦。”写给年底每一个“该干的都干了，不该干的也没漏下”的打工人。最后那声轻按的回车，听完有点安静。",
   "publishedAt": "2026年12月07日 00:50",
   "templateUuid": "50fd358350b64f73b490437af2cb9afd",
@@ -2283,7 +2285,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "宅家市民小尹",
   "image": "https://libtv-res.liblib.art/upload-images/80fdc83794444f41805dd157d9cd809b/601d3ef101063cd6182beb6c7a53abd68bdd9209.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/80fdc83794444f41805dd157d9cd809b/6eecb70f7037566255aa8d59a4989f127694455c.mp4",
-  "likes": 57,
+  "likes": 58,
   "summary": "元素替换的一些过程分享",
   "publishedAt": "2026年11月17日 15:43",
   "templateUuid": "8a0ceb7c4ad3452889d652d426ec6cc9",
@@ -2304,7 +2306,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "动不动就饿",
   "image": "https://libtv-res.liblib.art/upload-images/06be231d58af4236af88db03941f2980/6f323dd6483c57d25703aea54abd012afa017ba2.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/06be231d58af4236af88db03941f2980/5ff2d2f3f9aa728642a1256310ed2661f8f4c96c.mp4",
-  "likes": 93,
+  "likes": 94,
   "summary": "音乐MV制作全流程",
   "publishedAt": "2026年12月02日 10:53",
   "templateUuid": "7002f93506f64886ac89fc4756bf8a43",
@@ -2574,7 +2576,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "睿老师",
   "image": "https://libtv-res.liblib.art/upload-images/d40f3fdad5124c948f8dc35cdfe2bd1b/dc706ac6f816b0212608b3956ea6b3cbb709aa09.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/d40f3fdad5124c948f8dc35cdfe2bd1b/f3da14b7a5a30448422c2f4b20b493e5b315cafc.mp4",
-  "likes": 44,
+  "likes": 45,
   "summary": "libtv桌面端，支持本地部署H3拉！！！",
   "publishedAt": "2026年12月03日 16:34",
   "templateUuid": "70704776e1104a4f94a60b9a87650db1",
@@ -2652,7 +2654,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "刘量AI",
   "image": "https://libtv-res.liblib.art/upload-images/862c0323f6a740f886a5b4685e7c8b45/d0c804a5f9c3fa04fd3c4fe1d4bffd55f3a384ba.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/862c0323f6a740f886a5b4685e7c8b45/c20a65768b60fca1f08b87c198927658a54c5156.mov",
-  "likes": 1,
+  "likes": 2,
   "summary": "新模型实测",
   "publishedAt": "2026年12月09日 05:30",
   "templateUuid": "42b5d666613f4e8da40fba2ba5353fd7",
@@ -2824,7 +2826,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "十七",
   "image": "https://libtv-res.liblib.art/upload-images/a1819efa0d314b6a950e3f27c8ac1370/8729b46ab74bbc5ef16c473604f7f07bf424c13d.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/a1819efa0d314b6a950e3f27c8ac1370/1c935992755255156b1357b174331ff469d3f01a.mp4",
-  "likes": 52,
+  "likes": 55,
   "summary": "青春校园纯爱短片",
   "publishedAt": "2026年11月13日 16:58",
   "templateUuid": "3651b022c48b4ebd8d4498d11a9c6554",
@@ -2969,7 +2971,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "银幕后传",
   "image": "https://libtv-res.liblib.art/upload-images/91f32c692c1a4d0fb0722cf42c90af75/aa28cca8d214a87ae573a716e572427a59c9751e.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/91f32c692c1a4d0fb0722cf42c90af75/78af78ce505a6d6f7b058b34f60e37796306df8b.mp4",
-  "likes": 55,
+  "likes": 56,
   "summary": "弑苍天，断黄泉，百花杀处起红莲！",
   "publishedAt": "2026年11月17日 16:23",
   "templateUuid": "e3a7572552fb4c17bcbbadeed2c73f5b",
@@ -2990,7 +2992,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Pino单手建模",
   "image": "https://libtv-res.liblib.art/upload-images/06a4ee1ffee149fab34fc0c449ec3b8e/91825fd14af411c6e0a8932713b6ea296d5100c9.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/06a4ee1ffee149fab34fc0c449ec3b8e/ce19bd71ea7f7cda498eb01e547b9a2fa22684be.mp4",
-  "likes": 86,
+  "likes": 88,
   "summary": "三段话术减少AI味",
   "publishedAt": "2026年11月29日 15:44",
   "templateUuid": "ae28a235966b4dfda7c26a07e4ec5fab",
@@ -3295,14 +3297,16 @@ window.LIBTV_COMMUNITY_FEED = [
   "templateUuid": "9dad3313b1754819a511257dfb11dc1a",
   "ownerUuid": "2e1a7297472f41bdab5af658533582b8",
   "tags": [
-   "手机出大片挑战赛",
-   "方向一｜影视短片：让想象发生，让故事成立",
-   "短片剧集"
+   "短片剧集",
+   "首届手机AI黑客松",
+   "App",
+   "外部端"
   ],
   "tagCodes": [
-   "t8256",
-   "t8257",
-   "short_series"
+   "short_series",
+   "t8264",
+   "app",
+   "web"
   ]
  },
  {
@@ -3310,7 +3314,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "动不动就饿",
   "image": "https://libtv-res.liblib.art/upload-images/06be231d58af4236af88db03941f2980/290dc3ebb87df99e86ce5a5c134561f7232c0f1b.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/06be231d58af4236af88db03941f2980/9981eb1ebff04ecd7b4749a1c63fa60d85e7d1d4.mp4",
-  "likes": 278,
+  "likes": 280,
   "summary": "如题",
   "publishedAt": "2026年11月11日 16:51",
   "templateUuid": "0fad7b9307a44193892d908beba52162",
@@ -3329,7 +3333,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "奈奈naiai3",
   "image": "https://libtv-res.liblib.art/upload-images/9d82b3a806dd4202ba654f529122501c/c2ead4d0f05cf4bd3e4347722aaa9ab9a8d4ab15.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/9d82b3a806dd4202ba654f529122501c/bbc147672085772630927a3909b12482d6eb0b3c.mp4",
-  "likes": 4,
+  "likes": 5,
   "summary": "AI版花样年华搭配季候风的绝妙旋律，瞬间穿越回王家卫镜头下的香港",
   "publishedAt": "2026年12月05日 14:37",
   "templateUuid": "103e3df1efc64666ae6d327629e4dd2d",
@@ -3350,7 +3354,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "小滑溜",
   "image": "https://libtv-res.liblib.art/upload-images/7bd0300a77204664902254e4e900fd3e/9a7c60e1a411c5a1c218265968a50fecc16bfcf0.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/7bd0300a77204664902254e4e900fd3e/84df47ffbd7584004641073b95c529ee1dd368d6.mp4",
-  "likes": 24,
+  "likes": 26,
   "summary": "90年代时光录像带",
   "publishedAt": "2026年11月30日 17:57",
   "templateUuid": "8e826d3f22b64a8d8ff34b2dafdc44dd",
@@ -3426,7 +3430,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "多兰克斯",
   "image": "https://libtv-res.liblib.art/upload-images/2347822562fd44a8a66f3d954d5895b3/8c030ad4ef326d95b47c9056c50c020a6f49078c.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/2347822562fd44a8a66f3d954d5895b3/d5cb9aef3ee7d537b5a7f3e4815d56204128d010.mp4",
-  "likes": 55,
+  "likes": 57,
   "summary": "感觉尸体暖暖的，果然还是要吃点热乎的才能过得去啊啊啊啊！",
   "publishedAt": "2026年11月17日 18:01",
   "templateUuid": "c05630755f0f4dd287f56fe5d4eb2a9a",
@@ -3445,7 +3449,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "solaAI未来日记",
   "image": "https://libtv-res.liblib.art/upload-images/16c356294b224228a34c475244703a14/2d170a1785b503aaf58057095ef80b695eff0e3a.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/16c356294b224228a34c475244703a14/e8b289b1eca1b300b559025c8082ce3139d21b6e.mp4",
-  "likes": 117,
+  "likes": 119,
   "summary": "以哥特美学与提线木偶为创意灵感，结合双人角色设计、冷蓝色电影光影与奇幻氛围，通过AI视频生成与动作复刻技术，实现指尖牵引、光线延展及人物动态衔接的创意转场效果。展示从角色视觉设计到AI视频转场的完整创作过程。",
   "publishedAt": "2026年11月23日 21:15",
   "templateUuid": "e57fad7e29bb4f2caba6fafdd37bc213",
@@ -3639,7 +3643,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "用户6759",
   "image": "https://libtv-res.liblib.art/upload-images/4ecc2d36777147faa40472d2800c7e4e/covers/1f606fed169d425b4397cf48187981ac32390ec4.jpeg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/54e93489d5004485858d957fe465c9c2/4a4bfd04e1feefd54fd0a4894d1f17905301917e.mp4",
-  "likes": 8,
+  "likes": 9,
   "summary": "海岛老师傅连招展示",
   "publishedAt": "2026年11月26日 02:11",
   "templateUuid": "8699b4954208495bb880d3ed69eca061",
@@ -3717,7 +3721,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "太白影像",
   "image": "https://libtv-res.liblib.art/upload-images/97cc1d65c9f644dda9518853cd3edded/94dbc0bb4dd56402c693f6da5fa6d045f66dd2b3.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/97cc1d65c9f644dda9518853cd3edded/e4a371352768292f2feb195e8e42b84f92947e10.mp4",
-  "likes": 11,
+  "likes": 12,
   "summary": "一尾送错的鱼，让苏轼写下最真的一首诗",
   "publishedAt": "2026年11月18日 20:25",
   "templateUuid": "9bcd56cc4b464f49a8ec0c6f372e74b4",
@@ -3736,7 +3740,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "小波登",
   "image": "https://libtv-res.liblib.art/upload-images/2814d75f118f4731b1189b8c449624c5/2885063090ca677ff10968908bca8e2df1e4c346.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/2814d75f118f4731b1189b8c449624c5/47397e414ed62d7cb46aa0b575e3587ff8312c00.mp4",
-  "likes": 10,
+  "likes": 11,
   "summary": "天下第一好陶俑舞教程",
   "publishedAt": "2026年11月29日 23:12",
   "templateUuid": "7ef9d5f79f844200a11b0699ec4ee0ab",
@@ -3755,7 +3759,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "SansEverthing",
   "image": "https://libtv-res.liblib.art/upload-images/c05df640db594cc4872800d99ea6e00d/54e949809137eb0f77f7ffb1d5ad5049f66bf578.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/c05df640db594cc4872800d99ea6e00d/ebc127bed1873e210439f7002562e07445651d8f.mp4",
-  "likes": 7,
+  "likes": 8,
   "summary": "暗恋是一场潮湿的雨，躲不开也撑不起伞",
   "publishedAt": "2026年12月07日 16:02",
   "templateUuid": "8ebc6a5d24b448a6ba6026ee66b357bb",
@@ -4164,7 +4168,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "懂AI的初久",
   "image": "https://libtv-res.liblib.art/upload-images/b58356e5ea364599bdbe5b98d2d06bc0/e3321db0b7892d1206d0408b67fc35e166b3d5d4.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/b58356e5ea364599bdbe5b98d2d06bc0/16be7cc494978a376f0a8c3e7f386df4291f73e4.mp4",
-  "likes": 1,
+  "likes": 2,
   "summary": "超火的“我们俩天下第一好”，2步教会你！画布已公开",
   "publishedAt": "2026年12月09日 21:01",
   "templateUuid": "0626d73c43cf4b8db510ed5608a3b030",
@@ -4225,7 +4229,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "牛斗",
   "image": "https://libtv-res.liblib.art/upload-images/c124bbc3b9ff4c60b4311c1b77d90a0f/1dfc6e7068f67b6b5a23e25c6876b0a405aeaf18.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/c124bbc3b9ff4c60b4311c1b77d90a0f/fc7fa4c95ce8f63853574c3b2e1f16d708605c2e.mp4",
-  "likes": 40,
+  "likes": 41,
   "summary": "风格化音乐MV",
   "publishedAt": "2026年09月17日 18:16",
   "templateUuid": "8b74909cb5ff40b19a31fa31a1d2d02f",
@@ -4465,7 +4469,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "徐望唐",
   "image": "https://libtv-res.liblib.art/upload-images/125319d21b874e919ddb022a77063b1a/f8d332223173fce4e24c4048cd7447166a607748.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/125319d21b874e919ddb022a77063b1a/50b5f12d8d07fa6f42269f599af9c30f5358a042.mp4",
-  "likes": 81,
+  "likes": 82,
   "summary": "三顾茅庐",
   "publishedAt": "2026年11月18日 15:07",
   "templateUuid": "cd4518b7373b4a0c81946f216abf5aab",
@@ -4538,7 +4542,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "小眠",
   "image": "https://libtv-res.liblib.art/upload-images/475e4cb91419402697c21ea4ecf173d3/upload-1796351377445-76hyagei.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/475e4cb91419402697c21ea4ecf173d3/upload-1796351371708-2gf6nnsr.mp4",
-  "likes": 44,
+  "likes": 45,
   "summary": "一万年以后我们会在哪里#LibTV手机出大片",
   "publishedAt": "2026年12月04日 10:31",
   "templateUuid": "9607b426a7bb4b7f959a2001f82617d8",
@@ -4613,7 +4617,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Dave",
   "image": "https://libtv-res.liblib.art/upload-images/ea845bc2267c4c1aa6df5099a6da594c/664f86d5c782968300091330051b00a4267ffaa9.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/ea845bc2267c4c1aa6df5099a6da594c/94766de147865df2d37107ede2b5a40c4ff528bc.mp4",
-  "likes": 109,
+  "likes": 110,
   "summary": "如果只有十几张 Apple官网的公开静态产品图，结合现在的 AI 视频与音频技术，能不能做出一支尽量接近 Apple / Dyson 原厂质感的秒商业短片？\n🎬创作后记：\n之前我做过一支类似风格的TVC风格的iPhone air的作品，但是上一次创作的时候对于使用AI创作的熟悉程度还很青涩（虽然现在也还很青涩），正好新款iPad mini发布，所以想重新挑战一下这类风格的AI创作流程。\n这次使用的新的方法去控制产品的一致性，目前实验下来产品外观控制的非常好，例如iPad的纤薄这次就保持得很好。\n\t\n但是也遇到一些问题：\n例如AI生成的视频里面，屏幕当中的画面如果有大面积文字等易出现乱码情况。我",
   "publishedAt": "2026年11月09日 13:46",
   "templateUuid": "8ea7667721b04074984d66e8fbc7e412",
@@ -4659,7 +4663,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "造梦国度",
   "image": "https://libtv-res.liblib.art/upload-images/041d14ba57f64be8bb9088fff930464c/bc46653a63d843129e860830004f6b80322e1345.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/041d14ba57f64be8bb9088fff930464c/d67b9b429fa7569d78511d0f1db7917f985b19d5.mp4",
-  "likes": 373,
+  "likes": 375,
   "summary": "此后三千年，人间起屋上梁，镇宅安门，皆贴红纸：「太公在此 诸神退位」\n——本片以\"姜子牙封神未封己身\"的民间传说为灵感，演绎民俗「太公在此」红纸的由来。",
   "publishedAt": "2026年09月22日 18:19",
   "templateUuid": "23547c5e263e40e48eb72c8ea541e970",
@@ -5218,7 +5222,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "正正大王",
   "image": "https://libtv-res.liblib.art/upload-images/9d90e1a185f64120bfeae3f7acc2c0bd/upload-1796652378772-wjxaz30v.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/9d90e1a185f64120bfeae3f7acc2c0bd/upload-1796652573193-l9f68tep.mp4",
-  "likes": 3,
+  "likes": 4,
   "summary": "电视上说，外星人要攻占地球。跳海酒吧里，没人抬头。\n\n苏格兰一座港口小镇迎来雪夜。弗兰克推开酒吧的绿门，照例点了一杯威士忌。今晚坐到他身边的，是一只穿着太空服的猫。这位外星侦察兵听说，地球上有种液体，能让人下了班还冒着雪排队来喝。它迫不及待地灌了一大口，呛得眼泪直流。缓过来以后，它更想不通了：这么难喝，你们怎么还天天来？\n\n《门》是一部带有手绘质感的三渲二科幻喜剧。借一场荒唐的外星来访，短片讲了一个很平常的愿望：有时候，人只是想在回家之前找个地方坐一会儿，发发呆。要是碰巧有人愿意听自己说两句，那也挺好。",
   "publishedAt": "2026年12月07日 22:10",
   "templateUuid": "aae590e22c3c4e02a84c263fa0e413bf",
@@ -5241,7 +5245,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "编导周杰",
   "image": "https://libtv-res.liblib.art/upload-images/4ecc2d36777147faa40472d2800c7e4e/covers/4bc2af8fcd2ad99998d7cc25653894694fdcfbb1.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/8810a3747e634bd294426091f69d9e27/10e5c93015a86bcd7f5db586a220eb1e88f18aa3.mp4",
-  "likes": 46,
+  "likes": 48,
   "summary": "作品用真人电影的质感，把像素时代的双人游戏逐帧写实化，真正还原的不是关卡，而是坐在你旁边的那个人、抢你道具的人、坑你一次又一次的人、说“一会来救你”结果半天不回来的人，在你快掉下去时一把抓住你的人。",
   "publishedAt": "2026年10月27日 19:41",
   "templateUuid": "4f8d65d302e1492fb061c3f6e9f5840a",
@@ -5264,7 +5268,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "zerone泽万",
   "image": "https://libtv-res.liblib.art/upload-images/7e906ea16a8d49b3b9f99e8be7eb959c/a12dbd2dcede6498391a37672ec84640b9c27f00.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/7e906ea16a8d49b3b9f99e8be7eb959c/c320252a43f5148b9abe349252daf6d24bca1502.mp4",
-  "likes": 1,
+  "likes": 2,
   "summary": "献给每一个在人海里奔赴的瞬间，圣诞快乐。",
   "publishedAt": "2026年12月06日 23:00",
   "templateUuid": "3092016a787043edb57b998e94092557",
@@ -5611,7 +5615,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "181****9772",
   "image": "https://libtv-res.liblib.art/upload-images/47ff0c4fc0814fd7b9b7fb1bfcf58cac/200b353bf7130941fc134916dec2f7464d81c17c.jpg",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/47ff0c4fc0814fd7b9b7fb1bfcf58cac/20260475ceef312fd71aefab165fe3086b882c9d.mp4",
-  "likes": 10,
+  "likes": 11,
   "summary": "反转剧情故事",
   "publishedAt": "2026年12月02日 16:39",
   "templateUuid": "587261bb52cd4019bada1620bfcb5b6f",
@@ -5881,7 +5885,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "Wildboar野猪A6",
   "image": "https://libtv-res.liblib.art/upload-images/46987de339ac47e0965172f7ccd1b939/upload-1796530251378-4kmwmhid.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/46987de339ac47e0965172f7ccd1b939/upload-1796530236831-1skvz7v0.mp4",
-  "likes": 17,
+  "likes": 18,
   "summary": "用AI做了一个不太正经的创意广告，加入了一点家庭伦理、剧情反转和黑色幽默，剧情多少有点离谱……",
   "publishedAt": "2026年12月06日 12:12",
   "templateUuid": "7ef339a2ad204a1e868361c9d7d8cdff",
@@ -5933,7 +5937,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "无名造影",
   "image": "https://libtv-res.liblib.art/upload-images/eeb44f231b6e49eab9212b9a572fa491/f30ed5c7fa11a2523a33b4a4bc95ccaff6c82f73.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/eeb44f231b6e49eab9212b9a572fa491/cfa3b306572cd588df687201b8d7d4d744974eac.mp4",
-  "likes": 3,
+  "likes": 4,
   "summary": "1980年代香港新派武侠真人电影风格，六名侠客仗剑闯荡江湖",
   "publishedAt": "2026年12月05日 23:44",
   "templateUuid": "9d1d5b72611a4b91a2f2926eec30e7ba",
@@ -5996,7 +6000,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "上分吧Pt",
   "image": "https://libtv-res.liblib.art/upload-images/08472fc7fc614289b6cfb2d0099ce6b3/upload-1796676742606-uxsmmfhu.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/08472fc7fc614289b6cfb2d0099ce6b3/upload-1796676668668-9kfefxy7.mp4",
-  "likes": 0,
+  "likes": 1,
   "summary": "《有人跳海》两分钟抽象解压AI MV。用高饱和插画、夸张大字和洗脑节奏，把生活里的荒诞、嘴硬和自嘲唱出来。黑色剪影与橙红、电青色块碰撞，歌词跟着节奏跳动，让日常碎碎念变成一连串冷面笑话。AI生成影像作品。",
   "publishedAt": "2026年12月08日 04:53",
   "templateUuid": "b4e1abe6ba0848e4aef8ba501582fa2c",
@@ -6302,7 +6306,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "起风了ai",
   "image": "https://libtv-res.liblib.art/upload-images/588cc5e197c24e928ad033c0b70d0d09/25504ab241a129a7bfd84ab8c775c134fe7d409a.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/588cc5e197c24e928ad033c0b70d0d09/bf44f7656b1168f2e2fb43bc835441d5bb2ac930.mp4",
-  "likes": 46,
+  "likes": 47,
   "summary": "一眼心动，三生不忘。\n第一世，初见倾心，却终究错过。\n第二世，红尘重逢，却难逃宿命。\n第三世，凤冠霞帔，十里红妆，终于等到你。\n若缘分真的有轮回，我愿用三生三世，换与你一场盛世婚礼。\n❤️ 如果可以，你愿意等一个人三生三世吗？\n本视频由LibTV生成\n#一眼三生 #三生三世 #中式婚礼 #国风婚礼 #婚礼微电影 #凤冠霞帔 #AI微电影 #古风美学",
   "publishedAt": "2026年10月25日 19:22",
   "templateUuid": "b3fc4fb4d78741e7a13856fd4a7dd5d5",
@@ -7428,7 +7432,7 @@ window.LIBTV_COMMUNITY_FEED = [
   "author": "宇宙探秘社",
   "image": "https://libtv-res.liblib.art/upload-images/2e0a2e0d2ee9460b984826506279bd3b/f7cf56cb1f13cc46ffd163ab0714dcaae150e8d3.png",
   "videoUrl": "https://libtv-res.liblib.art/upload-images/2e0a2e0d2ee9460b984826506279bd3b/dddd18ea208c3a3550628397d1bdef6893faf84c.mp4",
-  "likes": 6,
+  "likes": 7,
   "summary": "搞笑无厘头科普小短剧",
   "publishedAt": "2026年09月21日 18:01",
   "templateUuid": "bb7c7b01ec8c4978b297c20cdf8bc5e8",
@@ -8559,6 +8563,2442 @@ window.LIBTV_COMMUNITY_FEED = [
   "tagCodes": [
    "short_series",
    "classic_derivative"
+  ]
+ },
+ {
+  "title": "温创图册产品介绍·双语数字人",
+  "author": "微信用户9a19ff",
+  "image": "https://libtv-res.liblib.art/upload-images/d30782fa666441a59c2a7aea90f0f419/3b54c3b2b1211d04266516900ea67c188be118c7.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/d30782fa666441a59c2a7aea90f0f419/f14b3e45a812e6410da918bfbca2921ba54c22c1.mp4",
+  "likes": 0,
+  "summary": "这是针对企业做外贸多语种产品介绍口播数字人",
+  "publishedAt": "2026年12月09日 18:26",
+  "templateUuid": "96567640078d463cb4fcb5ba83fffdee",
+  "ownerUuid": "d30782fa666441a59c2a7aea90f0f419",
+  "tags": [
+   "信息流广告",
+   "LibTV × VOGUE 影像合伙人计划",
+   "单元一｜万象造境"
+  ],
+  "tagCodes": [
+   "feed_ad",
+   "t8260",
+   "t8261"
+  ]
+ },
+ {
+  "title": "成都草坪婚礼爱情回忆录",
+  "author": "青豹",
+  "image": "https://libtv-res.liblib.art/upload-images/f489593e86f14bce9f32a5191778bddf/51ec3941b3d98a63958716b8853d8d9f6c4711dc.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f489593e86f14bce9f32a5191778bddf/1c128f7fb8a062a285b52357dc4c67751ba7de0c.mp4",
+  "likes": 3,
+  "summary": "15岁，他初告白，她很抗拒，我们是朋友，怎么可以说喜欢我\n16岁，他找她做舞伴，她拒绝了\n17岁，在她的生日派对上，他第一次喝酒，喝一罐吐了一地\n18岁，她要去美国，他二话没说就收拾行李一起去机场\n25岁，十年。他们结婚了",
+  "publishedAt": "2026年11月17日 11:28",
+  "templateUuid": "8ff0ad03c7f9430c9c59cc185b039ce0",
+  "ownerUuid": "f489593e86f14bce9f32a5191778bddf",
+  "tags": [
+   "外部端",
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "web",
+   "short_series"
+  ]
+ },
+ {
+  "title": "阿沐说-AI创意广告",
+  "author": "阿沐说",
+  "image": "https://libtv-res.liblib.art/upload-images/fe0ed04e08df465487524231a130ef76/b993cb75097c966155d12f782aaf15d390e60b14.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/fe0ed04e08df465487524231a130ef76/21a83b6445db6f70e2e0cd006b448cdbac5170a9.mp4",
+  "likes": 1,
+  "summary": "无厘头反转广告制作",
+  "publishedAt": "2026年11月27日 13:35",
+  "templateUuid": "c75cfa54214841f9a0413a7142edc572",
+  "ownerUuid": "fe0ed04e08df465487524231a130ef76",
+  "tags": [
+   "教学教程",
+   "外部端"
+  ],
+  "tagCodes": [
+   "AI teaching",
+   "web"
+  ]
+ },
+ {
+  "title": "【企业宣传短视频】国惠供应链",
+  "author": "ZENRO",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/796027348_274ff2657abd4c19b49ea39f50a1c83c.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/3d6bd1c9324647fc88257150603af626/bfb4127b4977911f447c5e2ec89657926f2e6a99.mp4",
+  "likes": 44,
+  "summary": "国汇供应链自2017年成立以来，始终专注于锂电池、储能设备、电动出行工具等危险品的海运及海外仓服务。\n我们拥有自持的危运设备与操作团队，提供整箱、拼柜、特种运输等海运方案，覆盖多种贸易模式。\n目前我们在美国、加拿大、英国、德国等市场运营11个自营海外仓，并配备了专门的电池维修仓与售后处理仓。如遇退换货或维修需求，可在当地直接处理，降低售后成本。\n从本土清关、头程海运、海外仓储到产品检测维修，我们提供全链条物流服务，支持库存实时查询与物流轨迹追踪。\n国汇供应链，致力于为中国新能源品牌的海外拓展，提供安全、可靠的跨境物流保障。",
+  "publishedAt": "2026年09月21日 11:51",
+  "templateUuid": "1e39f904898044e7a770f16eb4b28e30",
+  "ownerUuid": "3d6bd1c9324647fc88257150603af626",
+  "tags": [
+   "创意TVC",
+   "企业宣传",
+   "产品展示"
+  ],
+  "tagCodes": [
+   "creative_tvc",
+   "corporate",
+   "product_show"
+  ]
+ },
+ {
+  "title": "我画猫砂为牢啊 厉娜！【萌宠视频怎么做？】",
+  "author": "奈奈naiai3",
+  "image": "https://libtv-res.liblib.art/upload-images/9d82b3a806dd4202ba654f529122501c/9d0f9db71511d0e726464d132e684def9356887c.PNG",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/9d82b3a806dd4202ba654f529122501c/b661732f0c903b851d50d9bdd01c67165d28b935.mp4",
+  "likes": 6,
+  "summary": "我画猫砂为牢啊 厉娜！",
+  "publishedAt": "2026年11月26日 00:16",
+  "templateUuid": "1ed39b95a2594d2f88bfc7faf1f32934",
+  "ownerUuid": "9d82b3a806dd4202ba654f529122501c",
+  "tags": [
+   "外部端",
+   "教学教程",
+   "拿手好戏，现在开课！"
+  ],
+  "tagCodes": [
+   "web",
+   "AI teaching",
+   "t8014"
+  ]
+ },
+ {
+  "title": "道士下山_01_题西林壁与小顽童",
+  "author": "小太阳",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/740d3ca7a6744b08852d9568b70566cf/927899912_9e7a357728d84b028dd56c9de7e84766.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/740d3ca7a6744b08852d9568b70566cf/4a365ceec41b6a8a6a8dea332195867090a68992.mp4",
+  "likes": 0,
+  "summary": "给我三分钟，包你背会这首诗!!!",
+  "publishedAt": "2026年09月20日 14:30",
+  "templateUuid": "2f7f932144544d04a7ab8a84976c5ee8",
+  "ownerUuid": "740d3ca7a6744b08852d9568b70566cf",
+  "tags": [
+   "一场戏的诞生 ",
+   "4. 无问西东",
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "short_series"
+  ]
+ },
+ {
+  "title": "非凡之爱",
+  "author": "贝莉芽Barry13_",
+  "image": "https://libtv-res.liblib.art/upload-images/65e80cac5a2a4e21be1ae3c71342cb59/5dd6819d10c238cf7c0d62aa92afb3d33d583308.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/65e80cac5a2a4e21be1ae3c71342cb59/708de29d67b510e2c22ef03793cacbde374ebf3f.mp4",
+  "likes": 0,
+  "summary": "非凡之爱",
+  "publishedAt": "2026年11月20日 11:26",
+  "templateUuid": "151d5f9c6ef54176815a75fe177daee3",
+  "ownerUuid": "65e80cac5a2a4e21be1ae3c71342cb59",
+  "tags": [
+   "风格美学",
+   "外部端"
+  ],
+  "tagCodes": [
+   "style_aesthetic",
+   "web"
+  ]
+ },
+ {
+  "title": "呱比又到毛茸茸的世界溜达了",
+  "author": "Muertu木二土",
+  "image": "https://libtv-res.liblib.art/upload-images/2c74665bdb03430bb48d6df029b7bdd5/5a1fab2de0b7ee6a1e8db665782e8fbe2063549f.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/2c74665bdb03430bb48d6df029b7bdd5/e4919ca255b1f804de5f52285b0b620ed951dd77.mp4",
+  "likes": 90,
+  "summary": "毛茸茸的世界",
+  "publishedAt": "2026年11月09日 19:02",
+  "templateUuid": "f6d4c57f978d4fcf8bec038933bb1521",
+  "ownerUuid": "2c74665bdb03430bb48d6df029b7bdd5",
+  "tags": [
+   "双十一毛茸茸节AI创作大赛",
+   "赛道二：毛茸茸的奇妙世界",
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "short_series"
+  ]
+ },
+ {
+  "title": "奶娃好累。奶娃，真的承受不住了",
+  "author": "小猪挑战极限",
+  "image": "https://libtv-res.liblib.art/upload-images/1b7214f7225b4864bb4a9e6ab2e9d1da/61449114a5c6349a973ce73b5946f911ea9da481.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/1b7214f7225b4864bb4a9e6ab2e9d1da/dcee3578243b1886f82da9e9b349f0dbb7611e08.mp4",
+  "likes": 2,
+  "summary": "前段时间看到一篇关于兴平牵手希望小学的报道，看完心里挺难受的，就想用自己平时做AI视频的方式，把这件事讲给更多人听。",
+  "publishedAt": "2026年12月01日 13:46",
+  "templateUuid": "5414da4951864da08917b5fdee9ed4a4",
+  "ownerUuid": "1b7214f7225b4864bb4a9e6ab2e9d1da",
+  "tags": [
+   "剧情演绎",
+   "外部端"
+  ],
+  "tagCodes": [
+   "drama",
+   "web"
+  ]
+ },
+ {
+  "title": "细胞的科普",
+  "author": "事故唠怪",
+  "image": "https://libtv-res.liblib.art/upload-images/c5dfc00bbbd6499fb161cacdf8bb96bc/a3982fb135507918b22b46b44c119aa6287a732d.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/c5dfc00bbbd6499fb161cacdf8bb96bc/b3c16f0f8b53fb8aec1beead146c7252e163a923.mp4",
+  "likes": 20,
+  "summary": "ai制作细腻的科普素材",
+  "publishedAt": "2026年09月15日 16:14",
+  "templateUuid": "a9d7d22298fc4b368aba798bb5c10389",
+  "ownerUuid": "c5dfc00bbbd6499fb161cacdf8bb96bc",
+  "tags": [
+   "短片剧集",
+   "人文科普"
+  ],
+  "tagCodes": [
+   "short_series",
+   "humanity_science"
+  ]
+ },
+ {
+  "title": "狗德赛",
+  "author": "Eleven",
+  "image": "https://libtv-res.liblib.art/upload-images/0b01b95e1ae844dea79c2b320ab81718/769c663abad6449f89e023ac55b846b9a9c9ab30.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/0b01b95e1ae844dea79c2b320ab81718/87d2ab71a8aad93e23d35986861de71a9b2c9864.mp4",
+  "likes": 7,
+  "summary": "狗德赛——狗狗的冒险故事",
+  "publishedAt": "2026年10月30日 21:20",
+  "templateUuid": "3c555af499d24ab6879674a42fd08273",
+  "ownerUuid": "0b01b95e1ae844dea79c2b320ab81718",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "《圣诞老人，开灯啦！》",
+  "author": "咖啡绯",
+  "image": "https://libtv-res.liblib.art/upload-images/5464f70531f04bb693c1ded416aaf60c/2bbaeb48c7e8e5142520c8c5e08a04b62ad2aabe.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/5464f70531f04bb693c1ded416aaf60c/32dbf579dc7233dd19e203f73ae694a8ad1546ce.mp4",
+  "likes": 3,
+  "summary": "你有没有想过，为什么每年圣诞节，全世界圣诞树顶上的星星都能准时亮起？\n原来，这些闪闪发光的圣诞星星，就像演唱会里的应援棒一样，竟然全都连接着北极的一套神秘中控系统！而负责一键点亮全球星星的操作员，正是圣诞老人。\n一年只需要拉一次开关，听起来简直是世界上最轻松的工作。\n可偏偏就在圣诞亮灯倒计时的最后几分钟，电梯竟然冻住了！\n眼看全世界都在等待星光亮起，刚才还悠闲喝着热可可的圣诞老人，只能挺着圆滚滚的肚子，在钟塔里展开一场争分夺秒的狂奔。\n原来，圣诞魔法也需要有人准时上班！",
+  "publishedAt": "2026年11月19日 18:48",
+  "templateUuid": "00fb036a520b41bc88b000a7fda56534",
+  "ownerUuid": "5464f70531f04bb693c1ded416aaf60c",
+  "tags": [
+   "短片剧集",
+   "外部端"
+  ],
+  "tagCodes": [
+   "short_series",
+   "web"
+  ]
+ },
+ {
+  "title": "中式水下“美人”",
+  "author": "冉冉的AI咒语",
+  "image": "https://libtv-res.liblib.art/upload-images/48b22ec18556432892307b27224c5b38/6a381f63501fc3da1eba579bea2a85432d92529e.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/48b22ec18556432892307b27224c5b38/ff37c8504955e78b50df28904f6037760bec21d7.mp4",
+  "likes": 16,
+  "summary": "中式水下美人怎么做，今天来搞一个",
+  "publishedAt": "2026年09月17日 11:36",
+  "templateUuid": "5a326f2feb7d484ab4e839b381543499",
+  "ownerUuid": "48b22ec18556432892307b27224c5b38",
+  "tags": [
+   "教学教程"
+  ],
+  "tagCodes": [
+   "teaching"
+  ]
+ },
+ {
+  "title": "12 秒、16:9 横屏真人时尚广告短片，电影级写实画质，Y2K 街拍 + 超慢动作子弹时间产品广告风格。场景为盛夏晴天的高端商业街区：白色现代建筑、连排玻璃橱",
+  "author": "AI产品小马",
+  "image": "https://libtv-res.liblib.art/upload-images/37e5ddf9770e4a1aa598edc6355cb0be/68bffc917e71b2a275dac4a092592f353ff1a9c7.png",
+  "videoUrl": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/video/37e5ddf9770e4a1aa598edc6355cb0be/889e6281ae62fff6ec71cad53a6381006f8e3d119e1d29ce20781956a7e71b67.mp4",
+  "likes": 3,
+  "summary": "“意外碰撞＋升格特写”创意AI视频",
+  "publishedAt": "2026年11月09日 15:51",
+  "templateUuid": "d15e45ff37f74381b8f221172f978c2a",
+  "ownerUuid": "37e5ddf9770e4a1aa598edc6355cb0be",
+  "tags": [
+   "产品展示"
+  ],
+  "tagCodes": [
+   "product_show"
+  ]
+ },
+ {
+  "title": "古人开麦 Rap Battle｜项羽 VS 刘邦",
+  "author": "喆FILM",
+  "image": "https://libtv-res.liblib.art/upload-images/a0017827c72f4db795f6fcea81b788c3/4ec7bb358ab475c36fe489241b026084c0f63af4.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/a0017827c72f4db795f6fcea81b788c3/2a423f873470587faff170d7abd2ee9eb773b005.mp4",
+  "likes": 39,
+  "summary": "一个是赢了七十多仗、宁死不渡江的西楚霸王，\n一个是屡败屡战、最会用人的泗水亭长。\n鸿门宴、四面楚歌，全在这场对决里！\n同一个 beat，当面diss，你猜谁赢？\n你站霸王，还是沛公？\n本视频由LibTV生成",
+  "publishedAt": "2026年10月24日 04:16",
+  "templateUuid": "a5bda04ecce444a99a7bfa581243cbeb",
+  "ownerUuid": "a0017827c72f4db795f6fcea81b788c3",
+  "tags": [
+   "综艺晚会",
+   "全网点赞30万+",
+   "社媒爆款",
+   "外部端"
+  ],
+  "tagCodes": [
+   "variety_show",
+   "viral_likes_30w",
+   "social_viral",
+   "web"
+  ]
+ },
+ {
+  "title": "中式美学",
+  "author": "欢喜",
+  "image": "https://libtv-res.liblib.art/upload-images/a5b4263c932d422a9c59db580e792adb/2c8bd0c6fcfe190a5674dd0e13a9bc3d3e9d4cfd.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/a5b4263c932d422a9c59db580e792adb/548eb47aa2b8521e263a90f9b7df8808b0ac7e88.mp4",
+  "likes": 19,
+  "summary": "中式美学",
+  "publishedAt": "2026年10月15日 20:34",
+  "templateUuid": "288475e08b014383a1ba76b0fdb27d12",
+  "ownerUuid": "a5b4263c932d422a9c59db580e792adb",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "AI婚礼微电影-桃子",
+  "author": "微信用户5ea249",
+  "image": "https://libtv-res.liblib.art/upload-images/5c8b3cef5d09452a97cc7275fe1223dc/99e8ae269ac017d5edfeb20174132d1602c21668.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/5c8b3cef5d09452a97cc7275fe1223dc/8179f580269dc4f3023266b2053544d306e7e71a.mp4",
+  "likes": 13,
+  "summary": "如果相遇在不同的时代，你们的爱情会是什么样？\n  用自己的照片，做出四组时代造型，再把双人分镜变成视频，串起一条属于你们的 AI 婚礼微电影。\n  这次把完整制作方法全部开源了，画布里逐步拆解",
+  "publishedAt": "2026年11月11日 15:39",
+  "templateUuid": "c3fc9c1d843240248f78a9ce36ed0209",
+  "ownerUuid": "5c8b3cef5d09452a97cc7275fe1223dc",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "下一分钟",
+  "author": "Carrnol027y",
+  "image": "https://libtv-res.liblib.art/upload-images/2e6b23a966844b479cf20468ca21ff1b/01f72d76d4011aa434a06c054923564f914601db.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/2e6b23a966844b479cf20468ca21ff1b/fb8229f385e7abeb780af382c6621f4d7140bd82.mp4",
+  "likes": 4,
+  "summary": "他总以为，再给他一分钟就够了 —— 于是这块旧表，他按了三次。",
+  "publishedAt": "2026年10月23日 14:00",
+  "templateUuid": "153d85461caa411eb483a1db7ee86bf9",
+  "ownerUuid": "2e6b23a966844b479cf20468ca21ff1b",
+  "tags": [
+   "短片剧集",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "short_series",
+   "selected"
+  ]
+ },
+ {
+  "title": "婚纱旅拍mv",
+  "author": "麻花观察室",
+  "image": "https://libtv-res.liblib.art/upload-images/54357e0f735f4bd286c8bdcacf1d76ac/70d7f21d0fbbbea26b867c756baea2f57edc583a.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/54357e0f735f4bd286c8bdcacf1d76ac/ff624559f794daa8100dfcbbba6901f444622249.mp4",
+  "likes": 12,
+  "summary": "这次用AI，为这对新人制作了一支旅拍MV。\n从雪山草甸到碧蓝湖畔，把两个人的浪漫，放进向往的风景里。与你，奔赴山海，也奔赴往后的每一天。\n这样的AI婚纱旅拍，你想拥有一支吗？\n麻花观察室出品｜本片为AI生成影像",
+  "publishedAt": "2026年10月18日 23:10",
+  "templateUuid": "bf68c74123004ffc948e40f0f97bde04",
+  "ownerUuid": "54357e0f735f4bd286c8bdcacf1d76ac",
+  "tags": [
+   "MV"
+  ],
+  "tagCodes": [
+   "mv"
+  ]
+ },
+ {
+  "title": "《飞夺泸定桥》",
+  "author": "阿哲AIGC",
+  "image": "https://libtv-res.liblib.art/upload-images/364e835623f946cf937e30facd11d9fb/7473d364cb5fe2b0e2b5be305c52e0040b61fd13.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/364e835623f946cf937e30facd11d9fb/acc939785d53d12def8b5a4903b0089dc4a065ef.mp4",
+  "likes": 76,
+  "summary": "纪念红军长征胜利90周年，以AI复原《飞夺泸定桥》，重温峥嵘岁月，缅怀革命先烈，传承长征精神\n合作定制V：Azaigcer",
+  "publishedAt": "2026年10月30日 11:14",
+  "templateUuid": "63c84fc7189b4ce8a64c9c2b83de905c",
+  "ownerUuid": "364e835623f946cf937e30facd11d9fb",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "《齐天大圣》",
+  "author": "昔年",
+  "image": "https://libtv-res.liblib.art/upload-images/60fadc3572bc4b8284b884533b7b86eb/3296cb618f73acd736b44901ad69f17d94f92c56.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/60fadc3572bc4b8284b884533b7b86eb/56299149fd297e67184cfb5946e01e1c9c231752.mp4",
+  "likes": 16,
+  "summary": "大闹天宫的风波至此落定，五行山下，却还有一段故事，尚未开始。",
+  "publishedAt": "2026年10月19日 20:50",
+  "templateUuid": "9a5e70274530434a96c956dabc1d023b",
+  "ownerUuid": "60fadc3572bc4b8284b884533b7b86eb",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "婚礼视频",
+  "author": "微信用户d013a5",
+  "image": "https://libtv-res.liblib.art/upload-images/bd25c2c84da046f7b5a19898f0f31c0f/82e778d9c15785e5197c37937dbe4840a4acf3cb.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/bd25c2c84da046f7b5a19898f0f31c0f/4d4710d716b06dd47f27be8955ebc72608984c59.mp4",
+  "likes": 9,
+  "summary": "婚礼浪漫短片AI生成流水线，一键制作唯美婚纱动画镜头，打造氛围感婚礼视频素材。",
+  "publishedAt": "2026年10月26日 20:03",
+  "templateUuid": "227e2c9b0e04415c83aeb3fddc301669",
+  "ownerUuid": "bd25c2c84da046f7b5a19898f0f31c0f",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "斗法",
+  "author": "PENG4FUN",
+  "image": "https://libtv-res.liblib.art/upload-images/9a7ccd3e34a14601b1f9a7ab4a236939/ed2b0d72b12ee9c07a4b1274716570744135f36c.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/9a7ccd3e34a14601b1f9a7ab4a236939/5bdd1771096e5b14bc1cd32f40d0b9398f08e9d3.mp4",
+  "likes": 1,
+  "summary": "关于道士与骷髅将军对战片段的一次尝试。",
+  "publishedAt": "2026年09月24日 21:16",
+  "templateUuid": "b0c1d519b4bd459183eb81b6678e6571",
+  "ownerUuid": "9a7ccd3e34a14601b1f9a7ab4a236939",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "当三角洲进入大烧心时代",
+  "author": "乔克AIGC",
+  "image": "https://libtv-res.liblib.art/upload-images/0ddb5f49fac9434a8d6023435a231e90/67f2ba9e30cbc969dfc38f9a571e689704e2838a.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/0ddb5f49fac9434a8d6023435a231e90/bc38f41b8286eb5cec328b3a8f8ea3a7a803c16e.mp4",
+  "likes": 7,
+  "summary": "当三角洲进入大烧心时代",
+  "publishedAt": "2026年10月02日 22:09",
+  "templateUuid": "11f5c2850664419e810119c582a24d34",
+  "ownerUuid": "0ddb5f49fac9434a8d6023435a231e90",
+  "tags": [
+   "经典衍生",
+   "动画短片"
+  ],
+  "tagCodes": [
+   "classic_derivative",
+   "short_animation"
+  ]
+ },
+ {
+  "title": "中等收入奶蛙的午餐",
+  "author": "凯",
+  "image": "https://libtv-res.liblib.art/upload-images/716600378201495e8d66077640a42220/c271e9af54382e1847c7fd6cec26e8fa29ba0e2c.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/716600378201495e8d66077640a42220/53e07b465cfc1c5bccab6d5f845b054bd5947c11.mp4",
+  "likes": 1,
+  "summary": "今天来做”嘎嘎的辣虾”",
+  "publishedAt": "2026年11月14日 14:23",
+  "templateUuid": "31230d18568346ae81aa6c75444373f1",
+  "ownerUuid": "716600378201495e8d66077640a42220",
+  "tags": [
+   "双十一毛茸茸节AI创作大赛",
+   "赛道三：毛茸茸商品宇宙",
+   "外部端",
+   "meme"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "web",
+   "meme"
+  ]
+ },
+ {
+  "title": "齐天大圣",
+  "author": "简影互娱",
+  "image": "https://libtv-res.liblib.art/upload-images/33fb64d7382343d7930a6c635df9e5ea/83193fc832daff49bf7a801a39e76ee122e5c4db.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/33fb64d7382343d7930a6c635df9e5ea/69b53a0cbd16eebd439f6b54fe7ea4852b18b54f.mp4",
+  "likes": 1,
+  "summary": "一块仙石，孕育天地灵气；一只灵猴，搅动三界风云。棍指凌霄，谁敢称尊！我乃——齐天大圣，孙悟空！",
+  "publishedAt": "2026年11月17日 17:41",
+  "templateUuid": "c6bb4dc9ee134924ac1d9018fa853b72",
+  "ownerUuid": "33fb64d7382343d7930a6c635df9e5ea",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "经典衍生",
+   "外部端"
+  ],
+  "tagCodes": [
+   "test",
+   "classic_derivative",
+   "web"
+  ]
+ },
+ {
+  "title": "SERAPH-09",
+  "author": "Hideehoo",
+  "image": "https://libtv-res.liblib.art/upload-images/0b4dab4d426a40f6ace1833b851fe79a/cf255461676309a4203131024eb777768a5c81f3.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/0b4dab4d426a40f6ace1833b851fe79a/4df1c6fc4117ab8fabf0d8c8ab3069402e3dc541.mp4",
+  "likes": 170,
+  "summary": "Before the first prayer.",
+  "publishedAt": "2026年10月14日 13:34",
+  "templateUuid": "f4699c40c59840d2acc58f5f223f51a6",
+  "ownerUuid": "0b4dab4d426a40f6ace1833b851fe79a",
+  "tags": [
+   "概念设计"
+  ],
+  "tagCodes": [
+   "concept_design"
+  ]
+ },
+ {
+  "title": "毛茸茸萌宠",
+  "author": "130****1179",
+  "image": "https://libtv-res.liblib.art/upload-images/fe24fba12b9e4e35aa4c92045f9626ab/f1b47228792bf31b8b50216959896b73ec84c6ba.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/fe24fba12b9e4e35aa4c92045f9626ab/4011565de07cee59d5e1a75751992e09e2ab6010.mp4",
+  "likes": 1,
+  "summary": "萌宠毛茸茸宇宙",
+  "publishedAt": "2026年11月16日 00:12",
+  "templateUuid": "4bced50e3ee84c4f982f5ea1c2577782",
+  "ownerUuid": "fe24fba12b9e4e35aa4c92045f9626ab",
+  "tags": [
+   "短片剧集",
+   "外部端",
+   "双十一毛茸茸节AI创作大赛",
+   "赛道三：毛茸茸商品宇宙"
+  ],
+  "tagCodes": [
+   "short_series",
+   "web",
+   "test",
+   "test"
+  ]
+ },
+ {
+  "title": "赶车",
+  "author": "BoliSuna",
+  "image": "https://libtv-res.liblib.art/upload-images/4c68f71a8ace435b99086ffa87cdca43/c4183b3a502dc83f6dc09591114136add1a3d2f6.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/4c68f71a8ace435b99086ffa87cdca43/61497b61ef15d641a673063a4913daeaba8a1a76.mp4",
+  "likes": 11,
+  "summary": "2012年夏天，两个大学生来到平川市火车站，误打误撞住进一家老旧旅馆。深夜，一个戴着鸭舌帽的陌生人，出现在了走廊尽头……",
+  "publishedAt": "2026年11月07日 17:25",
+  "templateUuid": "2ef890b7e65743088c8d00d2b7726e2a",
+  "ownerUuid": "4c68f71a8ace435b99086ffa87cdca43",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "对决？",
+  "author": "一灯火一",
+  "image": "https://libtv-res.liblib.art/upload-images/7d517ba4257b471db3f9f3f64e9072ce/47b423d3ed119878b946a3a1413bfd6000c0facc.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/7d517ba4257b471db3f9f3f64e9072ce/fd03ee5b2deae5926a90db929fc22eb7a702cd0e.mp4",
+  "likes": 30,
+  "summary": "夜色石台，剑修与女将兵刃相向。\n长剑劈落、长刀格挡，你来我往间弧光贴着兵刃轨迹翻飞，攻防紧凑、惊险贴身。\n本以为是一场一分高下的对决，结尾却在围炉分鸡时转了向 —— 半只鸡的恩怨，谁先忍不住？",
+  "publishedAt": "2026年12月07日 09:58",
+  "templateUuid": "eec666d2d8d24038925815f06f7312d9",
+  "ownerUuid": "7d517ba4257b471db3f9f3f64e9072ce",
+  "tags": [
+   "概念设计",
+   "手机出大片挑战赛",
+   "方向一｜影视短片：让想象发生，让故事成立",
+   "创意美学",
+   "App"
+  ],
+  "tagCodes": [
+   "concept_design",
+   "t8256",
+   "t8257",
+   "creative_aesthetics",
+   "app"
+  ]
+ },
+ {
+  "title": "TVC宣传广告",
+  "author": "138****1387",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/c9d51f769cec44c0ba098c508bab047c/954160021_32fd5f947b87424fbbea541978185aef.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/c9d51f769cec44c0ba098c508bab047c/e656ac6e522e8e614fb8126c3819d124db54256e.mov",
+  "likes": 24,
+  "summary": "上传任意产品图片 进行生成即可",
+  "publishedAt": "2026年10月13日 17:43",
+  "templateUuid": "5c27dc1feea0439285412646a85ae282",
+  "ownerUuid": "c9d51f769cec44c0ba098c508bab047c",
+  "tags": [
+   "产品展示",
+   "创意TVC"
+  ],
+  "tagCodes": [
+   "product_show",
+   "creative_tvc"
+  ]
+ },
+ {
+  "title": "食材按摩师",
+  "author": "小小泡泡糖",
+  "image": "https://libtv-res.liblib.art/upload-images/364df22b6fd349c38d5ea76207ead94e/d59a14e1cfdd22845cf19dba44737034e97642f8.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/364df22b6fd349c38d5ea76207ead94e/24df04b1175877de6c344c621535c1c0937da3ce.mp4",
+  "likes": 4,
+  "summary": "不一样氛围的美食制作流程",
+  "publishedAt": "2026年10月14日 14:55",
+  "templateUuid": "8f400e8aa2ff4a2681c6349b9250a7d4",
+  "ownerUuid": "364df22b6fd349c38d5ea76207ead94e",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "我的妈妈不喜欢猫",
+  "author": "景行",
+  "image": "https://libtv-res.liblib.art/upload-images/080597dbc85140d7ac9feabd460938a3/3ba87175ef64ebec84923e5233d52db86f74e77c.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/080597dbc85140d7ac9feabd460938a3/101a83bf7d17306afb942ea35f386d6d50b47356.mp4",
+  "likes": 36,
+  "summary": "瞒着我妈买了一只猫，她可嫌弃了，却也养了一辈子......",
+  "publishedAt": "2026年09月11日 14:37",
+  "templateUuid": "60fe57d2f67c461aa3d16ad89302c006",
+  "ownerUuid": "080597dbc85140d7ac9feabd460938a3",
+  "tags": [
+   "一场戏的诞生 ",
+   "4. 无问西东",
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "short_series"
+  ]
+ },
+ {
+  "title": "二郎显圣真君",
+  "author": "昔年",
+  "image": "https://libtv-res.liblib.art/upload-images/4ecc2d36777147faa40472d2800c7e4e/covers/23f277a0a6efd8b156441b6ddb59b3e539faf613.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/60fadc3572bc4b8284b884533b7b86eb/b89b59784458267eb7c21287e1f7fc2fb4f35b1e.mp4",
+  "likes": 124,
+  "summary": "天庭敢挡，我便破天。 桃山敢压，我便劈山。 神挡杀神，天命又如何。 二郎显圣，唯我杨戬。",
+  "publishedAt": "2026年09月27日 21:58",
+  "templateUuid": "00b4b19dd64b47689046210c6674d638",
+  "ownerUuid": "60fadc3572bc4b8284b884533b7b86eb",
+  "tags": [
+   "风格美学",
+   "全网点赞10万+"
+  ],
+  "tagCodes": [
+   "style_aesthetic",
+   "viral_likes_10w"
+  ]
+ },
+ {
+  "title": "古代监控视频《买椟还珠》",
+  "author": "云墨星空",
+  "image": "https://libtv-res.liblib.art/upload-images/cfc9540daab9404bb569a5d4089f1793/397fe2abe6b05e8168cc0888d89fa94eb72e4b99.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/cfc9540daab9404bb569a5d4089f1793/a2366be0e5111dba8ad49a87c95c2decfd01bfac.mp4",
+  "likes": 2,
+  "summary": "古代监控视频制作全流程",
+  "publishedAt": "2026年11月23日 21:02",
+  "templateUuid": "9fad9a9ae32c487f8e133bffd037631d",
+  "ownerUuid": "cfc9540daab9404bb569a5d4089f1793",
+  "tags": [
+   "拿手好戏，现在开课！",
+   "外部端",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "t8014",
+   "web",
+   "AI teaching"
+  ]
+ },
+ {
+  "title": "女团MV制作",
+  "author": "第九天",
+  "image": "https://libtv-res.liblib.art/upload-images/1277433966f04963adde18e906e53a23/a8a0bead1ec2f63bf515a63c22cc2e04a0a21ea0.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/1277433966f04963adde18e906e53a23/22a8a8c9c3fd71f007c1f36061e4cb30ceb6b9d8.mp4",
+  "likes": 8,
+  "summary": "女团MV制作",
+  "publishedAt": "2026年12月03日 23:23",
+  "templateUuid": "c8236212d2cd40468c890e4e33d1d22e",
+  "ownerUuid": "1277433966f04963adde18e906e53a23",
+  "tags": [
+   "MV",
+   "外部端"
+  ],
+  "tagCodes": [
+   "mv",
+   "web"
+  ]
+ },
+ {
+  "title": "三世衣冠",
+  "author": "太一",
+  "image": "https://libtv-res.liblib.art/upload-images/5cea3b0d20de4f57a7d6a5c2933b31a8/b3f37dd2728c277a6f185e3da04e9b83846b1db7.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/5cea3b0d20de4f57a7d6a5c2933b31a8/5f70d38ec1514692427f415c3d4059151875f5e8.mp4",
+  "likes": 10,
+  "summary": "三生三世终相见",
+  "publishedAt": "2026年12月07日 17:04",
+  "templateUuid": "59a2d9b1f6ce4fbd9ee94b25f51bc45f",
+  "ownerUuid": "5cea3b0d20de4f57a7d6a5c2933b31a8",
+  "tags": [
+   "短片剧集",
+   "方向二｜广告片：让创意抓住目光",
+   "手机出大片挑战赛"
+  ],
+  "tagCodes": [
+   "short_series",
+   "t8258",
+   "t8256"
+  ]
+ },
+ {
+  "title": "古风少女田园秋",
+  "author": "Yus",
+  "image": "https://libtv-res.liblib.art/upload-images/ce100970e5ba46c2a531d6f866f5fdd0/3de649ffef5444fa6735d9d3a548e944230413d2.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/ce100970e5ba46c2a531d6f866f5fdd0/e0561831518573cbe103dde0190c2f3794ea8d7d.mp4",
+  "likes": 132,
+  "summary": "在乡野过了一个完完整整的秋天",
+  "publishedAt": "2026年09月25日 14:09",
+  "templateUuid": "5835ba2fca7b48b985588813bec9e6d6",
+  "ownerUuid": "ce100970e5ba46c2a531d6f866f5fdd0",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "AI视频场景一致性新玩法：微缩场景+电影剧照",
+  "author": "Wildboar野猪A6",
+  "image": "https://libtv-res.liblib.art/upload-images/46987de339ac47e0965172f7ccd1b939/29dda3680165aa1e6d43da63291801633cdc0384.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/46987de339ac47e0965172f7ccd1b939/21ae21124335425f746cb26ed91d223f78124d9f.mp4",
+  "likes": 138,
+  "summary": "为什么AI视频一旦切换机位，场景就容易出现错乱？明明是同一个房间，家具、门窗的位置却发生了变化，甚至还会凭空生成不存在的空间。\n问题的关键之一，在于单张场景参考图提供的空间信息有限。\n一张普通的二维图片，只能展示当前摄影机能够看到的内容。至于摄影机背后的墙面、被遮挡的家具，以及其他拍摄方向的空间结构，模型往往需要自行推测。\n一旦摄影机改变位置和方向，这些缺失的信息就可能导致空间关系发生变化。\n这次分享的是我经过实际测试的一套新方法：微缩场景 + 多角度真实电影剧照。\n核心思路其实很简单：先确定空间，再补全视角。\n它真正的意义在于：尽可能减少模型对未知空间的自由推测，让场景布局、摄影机方向和不同",
+  "publishedAt": "2026年10月27日 23:34",
+  "templateUuid": "e2953e10bd1e48c9a6dbd3c430567878",
+  "ownerUuid": "46987de339ac47e0965172f7ccd1b939",
+  "tags": [
+   "教学教程"
+  ],
+  "tagCodes": [
+   "teaching"
+  ]
+ },
+ {
+  "title": "李白的酒局",
+  "author": "威的世界",
+  "image": "https://libtv-res.liblib.art/upload-images/f974cac6997a49a082748082c2c0959b/1a8bbb6063b0b2d5c81aada185ab69b88db74abf.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f974cac6997a49a082748082c2c0959b/f140070215a55d42098e309e88d2a6c1d06ce5de.mp4",
+  "likes": 8,
+  "summary": "假如李白组了这场酒局，你被哪位诗人所触动？",
+  "publishedAt": "2026年10月07日 15:50",
+  "templateUuid": "30f8269bbbb449d79523b35c5bea6ed7",
+  "ownerUuid": "f974cac6997a49a082748082c2c0959b",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "小猫带娃记",
+  "author": "叉烧猫",
+  "image": "https://libtv-res.liblib.art/upload-images/f9d0be3f1a8842dbaa9154468788a612/af8f2bfb50609355bf2fd1321904c72415f9aa7e.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f9d0be3f1a8842dbaa9154468788a612/0d35bc303044f8357b0903549bedcab72cb11f75.mp4",
+  "likes": 10,
+  "summary": "路上捡到一只软萌的小奶猫，家里的原住民东东、西西一开始是嫌弃的，当小奶猫展现出卖萌技能后，东东和西西争相想带小奶猫，结果被妈妈发现了，结果小奶猫不是流浪猫，是隔壁小慧阿姨的猫猫。",
+  "publishedAt": "2026年10月25日 17:32",
+  "templateUuid": "b39296cb1c2b4abf91ef2e2210cebe6b",
+  "ownerUuid": "f9d0be3f1a8842dbaa9154468788a612",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "《笔与刀》古人说唱教程",
+  "author": "AIGC小鑫",
+  "image": "https://libtv-res.liblib.art/upload-images/3ee293c725f3430d8b1eed53ef0a11b2/4d2510e95d975b04ae06bb95621cbad31896424a.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/3ee293c725f3430d8b1eed53ef0a11b2/8bb9c6966a692b126cf167c73f9e5f19112962da.mp4",
+  "likes": 4,
+  "summary": "古人说唱教程",
+  "publishedAt": "2026年11月19日 17:51",
+  "templateUuid": "ba880a7dad804017899a4ea17e65e9d4",
+  "ownerUuid": "3ee293c725f3430d8b1eed53ef0a11b2",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "外部端",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "test",
+   "web",
+   "AI teaching"
+  ]
+ },
+ {
+  "title": "《米家·智能洗衣机》纯黑工业美学TVC广告｜附主图详情AI方案｜电商视频",
+  "author": "Dave",
+  "image": "https://libtv-res.liblib.art/upload-images/ea845bc2267c4c1aa6df5099a6da594c/8e459e20544f89f53652d4b5419ff9c9c16fe2ea.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/ea845bc2267c4c1aa6df5099a6da594c/179831eac5f9f2a69c9106e3d7f2e56be18e6f67.mp4",
+  "likes": 143,
+  "summary": "一台洗衣机的工业美学实验｜AIGC概念创作｜非官方\n\n这次，我想用AI做一支克制一点的产品短片。之前做过类似的但是都是体积偏小的电子产品。这次尝试一把家电这种大一些的产品。\n以米家洗衣机为创作对象，把场景收进纯黑背景，重点放在三件事上：柔和的金属反光、清楚的产品结构，以及镜头之间的衔接。\n从分镜、画面生成到剪辑，反复调整的都是同一个问题：画面足够清楚之后，还能不能更优美一点？构图怎么设置更具工业美学？镜头构图雷同的连续镜头时候如何处理？\n\t\n这是一份个人作品，也是我对AIGC在商业广告领域应用的一次探索。欢迎交流。\n本片为个人非商业概念创作，非官方出品，无品牌委托或商业合作；内部结构与运行效果",
+  "publishedAt": "2026年10月29日 20:49",
+  "templateUuid": "8d436ef666b54f95b4ed35ac0886e918",
+  "ownerUuid": "ea845bc2267c4c1aa6df5099a6da594c",
+  "tags": [
+   "产品展示",
+   "功能卖点",
+   "创意TVC",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "product_show",
+   "feature_selling",
+   "creative_tvc",
+   "selected"
+  ]
+ },
+ {
+  "title": "舞小将MV",
+  "author": "THISISFU",
+  "image": "https://libtv-res.liblib.art/upload-images/f13c685025594016be82a4faee1d9a0f/b021cd0319dcfe65b0e4f28435e861236a412139.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f13c685025594016be82a4faee1d9a0f/8c961b4ef6dfc2e047e8a47497358ad3bb30eb6f.mp4",
+  "likes": 2,
+  "summary": "为自己的活动做了首个主题MV",
+  "publishedAt": "2026年10月17日 17:34",
+  "templateUuid": "93c089773a15487587b2c665cf3e5e2c",
+  "ownerUuid": "f13c685025594016be82a4faee1d9a0f",
+  "tags": [
+   "MV"
+  ],
+  "tagCodes": [
+   "mv"
+  ]
+ },
+ {
+  "title": "山海经视觉巨构",
+  "author": "星美Fine",
+  "image": "https://libtv-res.liblib.art/upload-images/e5c05143074646b7ae70a88b81ec6c2a/221fc9c465bd0ec10865f41da05f449e746164a1.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/e5c05143074646b7ae70a88b81ec6c2a/72ba971327bef0f19fedfdaaaf6bc4e98d11db07.MP4",
+  "likes": 5,
+  "summary": "這部視覺短片打破傳統界限，將《山海經》山嶽級遠古神獸的極限壓迫感，大膽碰撞80年代蒸氣波（Vaporwave）與合成器流行的迷幻霓虹美學。透過紀實級超廣角仰拍與空氣透視，在復古VHS光暈、電光紫網格與滄桑古地貌的交錯中，譜寫出一場古典神性與賽博夢境交織的震撼史詩。",
+  "publishedAt": "2026年10月12日 12:22",
+  "templateUuid": "bc2b352ef28c4879a9e762522db79367",
+  "ownerUuid": "e5c05143074646b7ae70a88b81ec6c2a",
+  "tags": [
+   "风格美学",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "style_aesthetic",
+   "selected"
+  ]
+ },
+ {
+  "title": "ngg多人跳舞深度视频复刻",
+  "author": "南瓜瓜",
+  "image": "https://libtv-res.liblib.art/upload-images/98f967ca3cc9495a99b367acbd0a8e81/ff22a604730eccca92b487085c01c187d82f1ec3.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/98f967ca3cc9495a99b367acbd0a8e81/bd2a77f30544f38b4ffdc3ce839a574eab2ad28c.mp4",
+  "likes": 4,
+  "summary": "ngg多人跳舞深度视频复刻",
+  "publishedAt": "2026年11月14日 18:55",
+  "templateUuid": "73e5552938044f97a1a956e5a0765866",
+  "ownerUuid": "98f967ca3cc9495a99b367acbd0a8e81",
+  "tags": [
+   "才艺颜值",
+   "外部端"
+  ],
+  "tagCodes": [
+   "talent",
+   "web"
+  ]
+ },
+ {
+  "title": "《两渡》#LibTV×VOGUE影像合伙人计划",
+  "author": "冉知",
+  "image": "https://libtv-res.liblib.art/upload-images/2ce942087db746f586688c94013dda97/252914034006b0ba7e8dd15f5729b3e06b4375bf.jpeg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/2ce942087db746f586688c94013dda97/2b580ccc93fc880483e21343bf7fafb7f387b1a6.mp4",
+  "likes": 0,
+  "summary": "《两渡》以同一面孔、同一木舟、同一片喀斯特山水，串联相隔 228 年的两次行舟。以克制的 AIGC 技术锚定人物与场景一致性，借山水永恒的东方诗意，回应 “万物出片” 的创作内核。",
+  "publishedAt": "2026年12月03日 16:39",
+  "templateUuid": "e84c6cf428e1471aa5d2268d8dce40da",
+  "ownerUuid": "2ce942087db746f586688c94013dda97",
+  "tags": [
+   "风格美学",
+   "LibTV × VOGUE 影像合伙人计划",
+   "单元三｜东方新叙"
+  ],
+  "tagCodes": [
+   "style_aesthetic",
+   "t8260",
+   "t8263"
+  ]
+ },
+ {
+  "title": "创意换装",
+  "author": "珍珠奶茶",
+  "image": "https://libtv-res.liblib.art/upload-images/d3bde054a05a4d5c9c7b804b00d5fd42/9a05840c0ede919778d1d10b7a6f287cf442b9c0.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/d3bde054a05a4d5c9c7b804b00d5fd42/a24366b7d644a75f3c436d026ec401789e8934e3.MOV",
+  "likes": 9,
+  "summary": "/",
+  "publishedAt": "2026年11月24日 08:52",
+  "templateUuid": "6c31b347fe63472a8fc9e716320d5944",
+  "ownerUuid": "d3bde054a05a4d5c9c7b804b00d5fd42",
+  "tags": [
+   "外部端",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "web",
+   "AI teaching"
+  ]
+ },
+ {
+  "title": "【文旅】阿公，今天听我的",
+  "author": "帧帧有戏AI",
+  "image": "https://libtv-res.liblib.art/upload-images/097bb11b35184b3694461b15023e1540/1e1d587b60825d1c10beb8dea2a8a351deec28b2.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/097bb11b35184b3694461b15023e1540/425b61320151a9e50a4fe4c10103a9b71938aad7.mp4",
+  "likes": 8,
+  "summary": "温情祖孙游",
+  "publishedAt": "2026年10月18日 21:16",
+  "templateUuid": "db0f5bd2d44a4513b8b8279a01fa209f",
+  "ownerUuid": "097bb11b35184b3694461b15023e1540",
+  "tags": [
+   "短片剧集",
+   "文旅政媒"
+  ],
+  "tagCodes": [
+   "short_series",
+   "culture_tourism"
+  ]
+ },
+ {
+  "title": "《别闹了法姥》",
+  "author": "别闹了豆刨",
+  "image": "https://libtv-res.liblib.art/upload-images/820110ea83534f608bdc07750a414d1d/924016357fedd1c99349b43740f5a745921fe79a.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/820110ea83534f608bdc07750a414d1d/83185fd1f0627bd6ac1ed02ba685aabb831b4217.mp4",
+  "likes": 1,
+  "summary": "抓到一只邪恶银渐层！",
+  "publishedAt": "2026年11月14日 15:30",
+  "templateUuid": "3a0932977e5544d3a08e688b9a0316bd",
+  "ownerUuid": "820110ea83534f608bdc07750a414d1d",
+  "tags": [
+   "双十一毛茸茸节AI创作大赛",
+   "赛道三：毛茸茸商品宇宙",
+   "才艺颜值",
+   "外部端"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "talent",
+   "web"
+  ]
+ },
+ {
+  "title": "《十二生肖・神话》",
+  "author": "郭同学AIGC",
+  "image": "https://libtv-res.liblib.art/upload-images/f1ef5335e79f4120951c069df659ce48/2591688b0689b1a69e1b98b75bfdf803dfd4b21a.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f1ef5335e79f4120951c069df659ce48/9736960d4fa79524606e4d162b5430594b77ac2a.mp4",
+  "likes": 8,
+  "summary": "《十二生肖・神话》",
+  "publishedAt": "2026年09月17日 01:09",
+  "templateUuid": "b56f858d3a144be79b960e16f5c912d1",
+  "ownerUuid": "f1ef5335e79f4120951c069df659ce48",
+  "tags": [
+   "风格美学",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "style_aesthetic",
+   "selected"
+  ]
+ },
+ {
+  "title": "古风舞蹈逐帧拉片",
+  "author": "AI镜",
+  "image": "https://libtv-res.liblib.art/upload-images/2f509adf9ed64d9b9ff16b932e49084d/5860675164f664559c650b6698b91d56a65bf944.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/2f509adf9ed64d9b9ff16b932e49084d/61af9961d4d0faee9453c06fb8f9312bf2165d60.mp4",
+  "likes": 5,
+  "summary": "完美复刻镜头",
+  "publishedAt": "2026年11月21日 23:16",
+  "templateUuid": "beffe75c0ce149d69ef1ec7f89349efe",
+  "ownerUuid": "2f509adf9ed64d9b9ff16b932e49084d",
+  "tags": [
+   "教学教程",
+   "外部端"
+  ],
+  "tagCodes": [
+   "AI teaching",
+   "web"
+  ]
+ },
+ {
+  "title": "覆面系复刻教程",
+  "author": "程序员老张",
+  "image": "https://libtv-res.liblib.art/upload-images/63ea83e17a9547eabce59f0a785fc97f/59f10fd130b6e070d951190a58e28badbc22b92b.png",
+  "videoUrl": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/video/63ea83e17a9547eabce59f0a785fc97f/19f7e66dc718c423a8959f4bd2aa7b93613046d174637873ab00eeec65c63bb3_1795347095_lib_upscaled.mp4",
+  "likes": 1,
+  "summary": "附带提示词",
+  "publishedAt": "2026年11月23日 14:45",
+  "templateUuid": "c0943724acf6486ba967eaa3b9a8c31b",
+  "ownerUuid": "63ea83e17a9547eabce59f0a785fc97f",
+  "tags": [
+   "外部端",
+   "meme"
+  ],
+  "tagCodes": [
+   "web",
+   "meme"
+  ]
+ },
+ {
+  "title": "创意换装",
+  "author": "微信用户78d809",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/d6a232950b0949b7a73490b464648bdb/1020971489_3aa9b31a9a9e4b278e7b115ace95fbaf.png",
+  "videoUrl": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/video/d6a232950b0949b7a73490b464648bdb/2f6a8c567815aa062e790356107cc1692627c4a44c2f3abd16fdc8941d10e465_1794579721_lib_upscaled.mp4",
+  "likes": 14,
+  "summary": "棒球换装",
+  "publishedAt": "2026年11月16日 00:29",
+  "templateUuid": "19a837109ed1423fbc0dfb1bc6d47dd0",
+  "ownerUuid": "d6a232950b0949b7a73490b464648bdb",
+  "tags": [
+   "才艺颜值",
+   "外部端"
+  ],
+  "tagCodes": [
+   "talent",
+   "web"
+  ]
+ },
+ {
+  "title": "长征·赤水惊涛——二渡",
+  "author": "请不要欺负小魔影",
+  "image": "https://libtv-res.liblib.art/upload-images/c9a14a37541b4b8caaf90b68ab1114b5/cd1a2805fa7141c4f8693cc2c5512762657a1fcd.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/c9a14a37541b4b8caaf90b68ab1114b5/a76e914e55de81dc96c9ec063916ce0c08f89563.mp4",
+  "likes": 13,
+  "summary": "四渡赤水破重围，一路风雨一路向前",
+  "publishedAt": "2026年09月20日 16:16",
+  "templateUuid": "e0cf1918a4894fc2935ca89a13b1671b",
+  "ownerUuid": "c9a14a37541b4b8caaf90b68ab1114b5",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "🔥哈利波特×马尔福｜霸王龙舞步二创",
+  "author": "emmm",
+  "image": "https://libtv-res.liblib.art/upload-images/a5f48a87b3a94fe6bf715355f64cb7c7/0330fd7ca27eb8f266e11d49c6b8cebcec6bf0de.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/a5f48a87b3a94fe6bf715355f64cb7c7/21642e3b6091e6857c4752ef26ea3d218970d03b.mp4",
+  "likes": 2,
+  "summary": "哈利·波特、德拉科·马尔福跳霸王龙变装舞，破次元反差感十足。视频从动作设计到制作完成的全过程都在这里，欢迎围观，也欢迎一起复刻和二创！",
+  "publishedAt": "2026年11月30日 13:40",
+  "templateUuid": "fb8e2c48f6614f2eb338083697b4f477",
+  "ownerUuid": "a5f48a87b3a94fe6bf715355f64cb7c7",
+  "tags": [
+   "外部端",
+   "拿手好戏，现在开课！",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "web",
+   "t8014",
+   "AI teaching"
+  ]
+ },
+ {
+  "title": "手势舞教程",
+  "author": "奈奈naiai3",
+  "image": "https://libtv-res.liblib.art/upload-images/9d82b3a806dd4202ba654f529122501c/849f3296f6be599c23f5e9f3bcbb9006908ac072.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/9d82b3a806dd4202ba654f529122501c/95f460b306ae15d5a00e40ac6b45b737b2cdea1a.mp4",
+  "likes": 5,
+  "summary": "“在吗？我家门口新开了一朵茉莉”",
+  "publishedAt": "2026年11月23日 22:43",
+  "templateUuid": "743be42ea9e94cd3a35f3d0985e4c55c",
+  "ownerUuid": "9d82b3a806dd4202ba654f529122501c",
+  "tags": [
+   "拿手好戏，现在开课！",
+   "教学教程",
+   "外部端"
+  ],
+  "tagCodes": [
+   "t8014",
+   "AI teaching",
+   "web"
+  ]
+ },
+ {
+  "title": "《浮梦西游·大闹天宫》",
+  "author": "肥鱼AI",
+  "image": "https://libtv-res.liblib.art/upload-images/94af239f8061429e93c7a16d800c08ee/04adf80a2d46824dfd7a5fd996234865626fd59c.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/94af239f8061429e93c7a16d800c08ee/e799152639755ff842212cc4f457ff376c736d02.mp4",
+  "likes": 6,
+  "summary": "孙悟空大闹天宫",
+  "publishedAt": "2026年10月31日 14:55",
+  "templateUuid": "eb9f892805234d1abef17017fd46ee2c",
+  "ownerUuid": "94af239f8061429e93c7a16d800c08ee",
+  "tags": [
+   "经典衍生",
+   "概念设计"
+  ],
+  "tagCodes": [
+   "classic_derivative",
+   "concept_design"
+  ]
+ },
+ {
+  "title": "小猫骑士与恶龙的决战时刻",
+  "author": "饭盒",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/eea83b9a292e4debbe028d25f1e51dbe/970833489_b48ec4caee344f88b371fa8a3db6f441.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/eea83b9a292e4debbe028d25f1e51dbe/40588f295302fb85443a3d67d0d7fe0be77f2f9d.mp4",
+  "likes": 18,
+  "summary": "小猫骑士正准备享受美味的鱼干，结果恶龙把小鱼干吹走了，然后双方展开了激烈的对决，最后恶龙得到了制裁！",
+  "publishedAt": "2026年10月22日 11:45",
+  "templateUuid": "02d16e6c88764c85a24380cbdfc7d076",
+  "ownerUuid": "eea83b9a292e4debbe028d25f1e51dbe",
+  "tags": [
+   "meme"
+  ],
+  "tagCodes": [
+   "meme"
+  ]
+ },
+ {
+  "title": "龙头戏画",
+  "author": "微信用户789126",
+  "image": "https://libtv-res.liblib.art/upload-images/057e0838fdd84a17af8aa69c9b8c071a/1505ab86a10f7a3810c747072b97d426e4fdae3c.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/057e0838fdd84a17af8aa69c9b8c071a/c5ae61d639272ae31319a2c07348cdf960eb6e5e.mp4",
+  "likes": 5,
+  "summary": "123",
+  "publishedAt": "2026年12月01日 23:23",
+  "templateUuid": "01cd8044e42f46d992d87cb7c9cc1870",
+  "ownerUuid": "057e0838fdd84a17af8aa69c9b8c071a",
+  "tags": [
+   "手机出大片挑战赛",
+   "方向三｜创意美学概念片：你独特的视觉世界",
+   "App",
+   "外部端",
+   "经典衍生"
+  ],
+  "tagCodes": [
+   "t8256",
+   "t8259",
+   "app",
+   "web",
+   "classic_derivative"
+  ]
+ },
+ {
+  "title": "【AIGC 原创微电影】《圆来如此》｜三生三世婚礼主题短片",
+  "author": "任时祺AIGC",
+  "image": "https://libtv-res.liblib.art/upload-images/8e158e8961ce4e288092c2776453d39b/d8ed4e7d9e5ac9bb541aae19f46213b565761538.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/8e158e8961ce4e288092c2776453d39b/af42915a4ba279eecf4196885a2e5830e53f9ace.mp4",
+  "likes": 36,
+  "summary": "三生辗转，轮回相逢，今生终得圆满。\n全片 AIGC 制作，婚礼现场大屏放映版本。\n以影像叙写浪漫，愿所有奔赴终有归期。\n谨以此篇献给今日大婚的亲友，祝他们长长久久永相伴，朝朝暮暮共白头！",
+  "publishedAt": "2026年09月16日 22:17",
+  "templateUuid": "f44f17bd6353492db052de87b992d1f0",
+  "ownerUuid": "8e158e8961ce4e288092c2776453d39b",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "嘟噜和嘟妹",
+  "author": "阿寻日记",
+  "image": "https://libtv-res.liblib.art/upload-images/62dd6ea85d9141818a33068325d8af50/d2aa8acc5cb0fd6493be7a3b3ddbe6d2efc5e220.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/62dd6ea85d9141818a33068325d8af50/03e62d88924bce9eb4d23c4c44a540f595ac243e.mp4",
+  "likes": 11,
+  "summary": "毛茸茸的短片",
+  "publishedAt": "2026年11月06日 20:59",
+  "templateUuid": "3215937a34e24b2f893f617af7c9b4ea",
+  "ownerUuid": "62dd6ea85d9141818a33068325d8af50",
+  "tags": [
+   "双十一毛茸茸节AI创作大赛",
+   "赛道二：毛茸茸的奇妙世界",
+   "短片剧集",
+   "故事短片",
+   "外部端"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "short_series",
+   "story_video",
+   "web"
+  ]
+ },
+ {
+  "title": "江湖MV",
+  "author": "挣钱养菜菜",
+  "image": "https://libtv-res.liblib.art/upload-images/f70ec94a6371474486993c583a4af4f2/229b52d94cf0eba07d4b172aab207928c94cf651.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f70ec94a6371474486993c583a4af4f2/3ddfcc9d517d0338cbaad85ad611eabf0a18ae0a.mp4",
+  "likes": 44,
+  "summary": "江湖",
+  "publishedAt": "2026年09月19日 15:12",
+  "templateUuid": "81267db99ea74360882871f06188fa95",
+  "ownerUuid": "f70ec94a6371474486993c583a4af4f2",
+  "tags": [
+   "MV"
+  ],
+  "tagCodes": [
+   "mv"
+  ]
+ },
+ {
+  "title": "假如唐僧带着军队西行",
+  "author": "橘十五",
+  "image": "https://libtv-res.liblib.art/upload-images/8371851638a34d0cb21dfccd71a986b7/730ee0cb40800fc88e3a7debf51724b8185d7910.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/8371851638a34d0cb21dfccd71a986b7/4625c7b6f977604eb87234ff053a827a60f39e63.mp4",
+  "likes": 4,
+  "summary": "假如唐僧带着军队西行",
+  "publishedAt": "2026年11月03日 12:29",
+  "templateUuid": "7c475ada45954d298acfdb752bfae8f1",
+  "ownerUuid": "8371851638a34d0cb21dfccd71a986b7",
+  "tags": [
+   "经典衍生",
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "classic_derivative",
+   "short_series"
+  ]
+ },
+ {
+  "title": "室内效果图漫游",
+  "author": "牧山野",
+  "image": "https://libtv-res.liblib.art/upload-images/5ee14582b11b400ba8dcfee785fc3ffa/6dd7492133886b8bf142c3dbc3248db035aa3fe8.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/5ee14582b11b400ba8dcfee785fc3ffa/20b2c645599cf30d50cfd59f6bf63cea26531298.mp4",
+  "likes": 9,
+  "summary": "原图是3DMAX制作，画面动态全程AI制作。",
+  "publishedAt": "2026年10月20日 14:36",
+  "templateUuid": "92902ea53f704623bb140f18cee81fc3",
+  "ownerUuid": "5ee14582b11b400ba8dcfee785fc3ffa",
+  "tags": [
+   "产品展示"
+  ],
+  "tagCodes": [
+   "product_show"
+  ]
+ },
+ {
+  "title": "孙悟空机甲变身",
+  "author": "胡小绿",
+  "image": "https://libtv-res.liblib.art/upload-images/2c8a3e355a254e9e86ada0406d226752/4d93bf120b57e18dcdbb00ebb83c5cc3c658691a.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/2c8a3e355a254e9e86ada0406d226752/554a07b18ff907ccd4b2f900d3975ceedc8453c6.mp4",
+  "likes": 1,
+  "summary": "机甲变身完整提示词",
+  "publishedAt": "2026年10月20日 14:20",
+  "templateUuid": "d35131a0511f4c368dcef4db0585ad93",
+  "ownerUuid": "2c8a3e355a254e9e86ada0406d226752",
+  "tags": [
+   "动画短片",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "short_animation",
+   "teaching"
+  ]
+ },
+ {
+  "title": "人民的谭抗美 东北警戒",
+  "author": "Mango",
+  "image": "https://libtv-res.liblib.art/upload-images/baf2e419ce1cb06812314957efd2e067/be20b6e5c2c136ddbe8362f16475409127c95bc0.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/baf2e419ce1cb06812314957efd2e067/11d6f03961afa2df6325e9cbb9db37cfd54046f0.mp4",
+  "likes": 3,
+  "summary": "假如谭雅生活在东北，会是怎样的情景？",
+  "publishedAt": "2026年11月22日 11:47",
+  "templateUuid": "8237e10796844938a94da11d11996d90",
+  "ownerUuid": "baf2e419ce1cb06812314957efd2e067",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "外部端",
+   "经典衍生",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "test",
+   "web",
+   "classic_derivative",
+   "selected"
+  ]
+ },
+ {
+  "title": "HappyWan｜产品视觉特效｜全品类适用｜船新模型",
+  "author": "追逐星辰",
+  "image": "https://libtv-res.liblib.art/upload-images/bc19270a4e744fa38a01a9ebbdab3244/1de1a2d498d366666f1b1e7345a85f424cee4998.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/bc19270a4e744fa38a01a9ebbdab3244/fbef43a2e17cf757d649e75d465a82836b82132a.mp4",
+  "likes": 4,
+  "summary": "产品视觉特效工作流，全品类适用，船新模型，一键出片。",
+  "publishedAt": "2026年12月08日 00:08",
+  "templateUuid": "fc73452cda3f4b06919a8ae390ffe23a",
+  "ownerUuid": "bc19270a4e744fa38a01a9ebbdab3244",
+  "tags": [
+   "产品展示"
+  ],
+  "tagCodes": [
+   "product_show"
+  ]
+ },
+ {
+  "title": "3D英语喜剧动画片",
+  "author": "AIGC作业本",
+  "image": "https://libtv-res.liblib.art/upload-images/eb1afc9f902b4852873987f76586b274/36ce6d7c362eb7ed3867f65bcf572a62d7348e14.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/eb1afc9f902b4852873987f76586b274/b27a183dbc937ec8390535e4865e63cbdc3ba08f.mp4",
+  "likes": 2,
+  "summary": "通过一个简单剧情，开始拆解制作3D喜剧动画成片；",
+  "publishedAt": "2026年11月27日 18:44",
+  "templateUuid": "c589b15f7cf7484f88e9fb554da12433",
+  "ownerUuid": "eb1afc9f902b4852873987f76586b274",
+  "tags": [
+   "短片剧集",
+   "外部端"
+  ],
+  "tagCodes": [
+   "short_series",
+   "web"
+  ]
+ },
+ {
+  "title": "带货视频1比1复刻工作流·手把手教学",
+  "author": "爆款复刻工坊",
+  "image": "https://libtv-res.liblib.art/upload-images/9345dd94d3fd4ee29efacd4b0b044b24/15f5d8ce0aa77b7a7c169838e4aa9219120aea93.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/9345dd94d3fd4ee29efacd4b0b044b24/da11fb6ff12c1407e872fa0b6ebb22d0ad94bbf2.mp4",
+  "likes": 1,
+  "summary": "左边是别人爆了的带货视频，右边是我1比1复刻出来的成片。视频手把手讲清三步：逐帧拆片、换装基准图、提示词模板，动作、光线、构图逐帧对齐，只有货换了。\n\n本画布含完整工作流：原片拆解参考 + 换装基准图 + 提示词，点「查看制作过程」直接抄作业。\n\n承接带货视频复刻/定制，私信或看主页。",
+  "publishedAt": "2026年11月28日 09:36",
+  "templateUuid": "02b856e13ddc4e17b87c089f8c15a404",
+  "ownerUuid": "9345dd94d3fd4ee29efacd4b0b044b24",
+  "tags": [
+   "外部端",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "web",
+   "AI teaching"
+  ]
+ },
+ {
+  "title": "soft-static 音乐mv",
+  "author": "鸡蛋清人",
+  "image": "https://libtv-res.liblib.art/upload-images/89f150d5b054475ca3d19a7bea8fadec/5bab611daa04e67a7821f556d4a1f457f454b988.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/89f150d5b054475ca3d19a7bea8fadec/54e13835d190313a03f669c8fb815a2c098ae849.mov",
+  "likes": 14,
+  "summary": "梦幻少女mv制作",
+  "publishedAt": "2026年10月16日 20:38",
+  "templateUuid": "7c08b4044c25434bbfb9774ff5b07f05",
+  "ownerUuid": "89f150d5b054475ca3d19a7bea8fadec",
+  "tags": [
+   "MV"
+  ],
+  "tagCodes": [
+   "mv"
+  ]
+ },
+ {
+  "title": "巨物美学",
+  "author": "小度",
+  "image": "https://libtv-res.liblib.art/upload-images/edae4a9ea8cc4cbb879c19588c81caca/302adf20372533f57a76a394526410f03ade112d.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/edae4a9ea8cc4cbb879c19588c81caca/9d70edaba351fee883ae245a356b1b986fbf6ba2.mp4",
+  "likes": 0,
+  "summary": "误入巨物仙境，寄托着我们的精神世界",
+  "publishedAt": "2026年11月25日 16:14",
+  "templateUuid": "35a8fc93f55c4983adf675178c381083",
+  "ownerUuid": "edae4a9ea8cc4cbb879c19588c81caca",
+  "tags": [
+   "风格美学",
+   "外部端"
+  ],
+  "tagCodes": [
+   "style_aesthetic",
+   "web"
+  ]
+ },
+ {
+  "title": "魔幻大东北",
+  "author": "155****7520",
+  "image": "https://libtv-res.liblib.art/upload-images/664fb505b441464db4d9992feebe85da/a2be651b9a59fd67ea8b9c44568985421820ae1c.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/664fb505b441464db4d9992feebe85da/bf28ec8dbb805dc21c237f0c2813f7c7484796dd.mp4",
+  "likes": 2,
+  "summary": "魔幻大东北毛茸茸系列",
+  "publishedAt": "2026年11月14日 08:46",
+  "templateUuid": "dcc6bd5360a94fae998008d34f60d886",
+  "ownerUuid": "664fb505b441464db4d9992feebe85da",
+  "tags": [
+   "双十一毛茸茸节AI创作大赛",
+   "赛道二：毛茸茸的奇妙世界",
+   "外部端",
+   "风格美学"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "web",
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "子弹时间",
+  "author": "海莉design",
+  "image": "https://libtv-res.liblib.art/upload-images/f0263efc7dc6467cb502da67f8789e90/e21633e6b4e222b92efe818baac6473bdcb7af88.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f0263efc7dc6467cb502da67f8789e90/fb4a68f73d4a9b09893c37f87863352fbbbe0189.mp4",
+  "likes": 2,
+  "summary": "本期带你使用 LibTV 深度动作捕捉功能，从零开始复刻电影级子弹时间效果！教程将完整演示从素材准备到视频生成的操作流程：首先准备人物、场景及动作参考视频，将素材导入画布，通过深度动作捕捉提取动作，再将处理后的素材与人物、场景进行连接，输入视频提示词完成生成。\n\n除此之外，还会介绍预设提示词功能，教你如何将常用提示词保存为预设，方便后续制作同类型视频时直接调用，减少重复输入，提高创作效率。最后还会演示视频比例、清晰度、时长、音频及生成数量等参数设置。\n\n从动作提取到最终成片，让你更高效地掌握 AI 子弹时间视频的制作流程，解锁更多创意视频玩法！",
+  "publishedAt": "2026年11月20日 17:35",
+  "templateUuid": "fcae46d8f04b47d8ae5e96a3b450f62f",
+  "ownerUuid": "f0263efc7dc6467cb502da67f8789e90",
+  "tags": [
+   "外部端",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "web",
+   "AI teaching"
+  ]
+ },
+ {
+  "title": "日系二次元",
+  "author": "挣钱养菜菜",
+  "image": "https://libtv-res.liblib.art/upload-images/f70ec94a6371474486993c583a4af4f2/fb72cd894ad9a37db08240a3b8962e1ece8e3476.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f70ec94a6371474486993c583a4af4f2/3fd35d8945e48ede2d180350b86bbf744da3e438.mp4",
+  "likes": 11,
+  "summary": "紫色很有韵味",
+  "publishedAt": "2026年10月23日 18:21",
+  "templateUuid": "9c581ae27b114198b777748a8c6674ad",
+  "ownerUuid": "f70ec94a6371474486993c583a4af4f2",
+  "tags": [
+   "概念设计"
+  ],
+  "tagCodes": [
+   "concept_design"
+  ]
+ },
+ {
+  "title": "SansanYe白模视频玩法详细攻略！",
+  "author": "SansanYe",
+  "image": "https://libtv-res.liblib.art/upload-images/7041f89cceb2c2473948986533f9d737/202d36bb82fef1dbc41a40f6220158bcdbfcab51.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/7041f89cceb2c2473948986533f9d737/d0360e4f5eb5e21fc88523128472373d6d82559d.mp4",
+  "likes": 289,
+  "summary": "七组电影复刻｜13秒｜Seedance2.5",
+  "publishedAt": "2026年10月21日 16:49",
+  "templateUuid": "1ba8d9f961af4a918023e0536578d64a",
+  "ownerUuid": "7041f89cceb2c2473948986533f9d737",
+  "tags": [
+   "教学教程",
+   "外部端"
+  ],
+  "tagCodes": [
+   "AI teaching",
+   "web"
+  ]
+ },
+ {
+  "title": "三分钟学会《非凡之爱》",
+  "author": "Zz",
+  "image": "https://libtv-res.liblib.art/upload-images/431590b021c143a0b10d6988d3c3a50c/51a9569a10dd9279a0f846d4a62c87c748dfe631.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/431590b021c143a0b10d6988d3c3a50c/989c42410b0477ad2c7e69f4f52338b5b92896d8.mp4",
+  "likes": 6,
+  "summary": "三分钟学会《非凡之爱》",
+  "publishedAt": "2026年11月25日 11:41",
+  "templateUuid": "524abcd41086484796b6de7d5d88a394",
+  "ownerUuid": "431590b021c143a0b10d6988d3c3a50c",
+  "tags": [
+   "教学教程",
+   "外部端",
+   "拿手好戏，现在开课！"
+  ],
+  "tagCodes": [
+   "AI teaching",
+   "web",
+   "t8014"
+  ]
+ },
+ {
+  "title": "蚂蚁搬家",
+  "author": "我叫涂布",
+  "image": "https://libtv-res.liblib.art/upload-images/085ab0a32fc941eca944bfc3a1f79947/9909d1a311971ceb4f1fb6e3a9795b62d7e76215.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/085ab0a32fc941eca944bfc3a1f79947/ff6b69fc2bb94e0623ae13cf3783be16037b974d.mp4",
+  "likes": 54,
+  "summary": "谁人忍住看一集蚂蚁搬家",
+  "publishedAt": "2026年11月12日 21:57",
+  "templateUuid": "ca7d564372284b6d9eb897ff8f90e8a3",
+  "ownerUuid": "085ab0a32fc941eca944bfc3a1f79947",
+  "tags": [
+   "短片剧集",
+   "双十一毛茸茸节AI创作大赛",
+   "赛道三：毛茸茸商品宇宙"
+  ],
+  "tagCodes": [
+   "short_series",
+   "test",
+   "test"
+  ]
+ },
+ {
+  "title": "岁岁年年",
+  "author": "嘟嘟小马达",
+  "image": "https://libtv-res.liblib.art/upload-images/b03c5936cc514825a2714545ce1fe7ba/ef90855a76488e5fb694ef06b4ede34730487357.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/b03c5936cc514825a2714545ce1fe7ba/beddf6c39587de4bff3a2fca7692019bd51d3736.mp4",
+  "likes": 25,
+  "summary": "学习中式审美",
+  "publishedAt": "2026年09月19日 14:44",
+  "templateUuid": "223b3cc216bd4fb3aaa4bab0ae2647f8",
+  "ownerUuid": "b03c5936cc514825a2714545ce1fe7ba",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "说谎会鲜花爆炸",
+  "author": "Keepai",
+  "image": "https://libtv-res.liblib.art/upload-images/d82e845875e242c2aa50c1e2452ff735/29f863712dad61abd17b668fa10821f00e9d4a5d.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/d82e845875e242c2aa50c1e2452ff735/5f07bf25d486b01bffe3fe66ba0db54e98068d61.mp4",
+  "likes": 3,
+  "summary": "这个世界需要保持真诚交流",
+  "publishedAt": "2026年09月27日 17:43",
+  "templateUuid": "d6b7155cfb7c4919be38b9a6eba02a29",
+  "ownerUuid": "d82e845875e242c2aa50c1e2452ff735",
+  "tags": [
+   "短片剧集",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "short_series",
+   "selected"
+  ]
+ },
+ {
+  "title": "练习",
+  "author": "Active",
+  "image": "https://libtv-res.liblib.art/upload-images/5d65d72418744775a86feb68872cd0f5/8d4eae8e711e3f424b1e631d04baaf829cd71930.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/5d65d72418744775a86feb68872cd0f5/ba4f2601d9f03d1397cb4b4211980883e139cd66.mp4",
+  "likes": 2,
+  "summary": "师傅教得好",
+  "publishedAt": "2026年11月10日 01:54",
+  "templateUuid": "af9aef58aea145bfaa1eb7f878b5b6e1",
+  "ownerUuid": "5d65d72418744775a86feb68872cd0f5",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "风格美学"
+  ],
+  "tagCodes": [
+   "test",
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "鞋Shoes",
+  "author": "虎山行AI创意工作室KIKI",
+  "image": "https://libtv-res.liblib.art/upload-images/4cd74271b2304a5aae0926139c5d71f6/7a1e0e80618788b38aec95fe3161b5376f3f54f3.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/4cd74271b2304a5aae0926139c5d71f6/d62cab3e93993e9c9eba11e60264495636f7d4fa.mp4",
+  "likes": 3,
+  "summary": "一个孩子从小长大，一双双鞋子记录着宝宝的成长轨迹，也记录着父母陪伴孩子的岁月。",
+  "publishedAt": "2026年09月29日 18:09",
+  "templateUuid": "4c810d0567ad409cbe92bc349fdebb68",
+  "ownerUuid": "4cd74271b2304a5aae0926139c5d71f6",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "AI婚礼微电影教程",
+  "author": "白杨Aries",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/bc3247d2adc6475ca8d0ea258550966f/1030795802_2ff77d2bf9434feab849b6e73d42b2c5.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/bc3247d2adc6475ca8d0ea258550966f/87204010d8cbfe59dd724c3a106a374f10bc87de.mp4",
+  "likes": 4,
+  "summary": "教程",
+  "publishedAt": "2026年11月23日 13:25",
+  "templateUuid": "034591261f9049ec995a235ca322c9a8",
+  "ownerUuid": "bc3247d2adc6475ca8d0ea258550966f",
+  "tags": [
+   "教学教程",
+   "外部端"
+  ],
+  "tagCodes": [
+   "AI teaching",
+   "web"
+  ]
+ },
+ {
+  "title": "起源——奶龙",
+  "author": "终焉观测者",
+  "image": "https://libtv-res.liblib.art/upload-images/9d89500abd0d4bce957e6d2b7f1b753e/4e30f78ca39027307a0e034e22f3802722905e89.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/9d89500abd0d4bce957e6d2b7f1b753e/64a75ad5007be33951715e69be1cd7741000a1e0.mp4",
+  "likes": 4,
+  "summary": "如果奶龙病毒传播",
+  "publishedAt": "2026年09月30日 14:41",
+  "templateUuid": "1a12f36100134f059fe4c61e06e3f468",
+  "ownerUuid": "9d89500abd0d4bce957e6d2b7f1b753e",
+  "tags": [
+   "短片剧集",
+   "meme"
+  ],
+  "tagCodes": [
+   "short_series",
+   "meme"
+  ]
+ },
+ {
+  "title": "高级感商业广告TVC 中高端抹茶❤小红书种草跨境电商带货港式食品饮料海外抖音华人社媒推广极限运动服配件服装鞋子童装男装女装服饰配饰家具家居新潮流电子数码中老年奶茶小件智能穿戴产品TIKTOK社交媒体杂志传播小商品MV大片",
+  "author": "力力力",
+  "image": "https://libtv-res.liblib.art/upload-images/67ea18c0253f47f6ab1cdb921bfaf16c/f07dff5f84d99552a058faba3cb5c1d14403e603.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/67ea18c0253f47f6ab1cdb921bfaf16c/108b4764f547df65fec4ab220bb65892de986309.mp4",
+  "likes": 8,
+  "summary": "适合小红书种草 跨境电商带货 海外华人社交媒体港式食品饮料小商品推广传播\n故事板规划分镜，大大减少废片率！",
+  "publishedAt": "2026年11月10日 01:27",
+  "templateUuid": "d1fcb6354802426994b5cc25948ec4b8",
+  "ownerUuid": "67ea18c0253f47f6ab1cdb921bfaf16c",
+  "tags": [
+   "创意TVC",
+   "产品展示",
+   "功能卖点",
+   "LibTV 宝藏画布发现计划"
+  ],
+  "tagCodes": [
+   "creative_tvc",
+   "product_show",
+   "feature_selling",
+   "test"
+  ]
+ },
+ {
+  "title": "《米家·智能电暖器》电商广告TVC案例｜附电商主图详情AI方案",
+  "author": "Dave",
+  "image": "https://libtv-res.liblib.art/upload-images/ea845bc2267c4c1aa6df5099a6da594c/00b7dbc1c02ffb93cc77e65ec4f4afc1818aae56.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/ea845bc2267c4c1aa6df5099a6da594c/5a4e34f8ecd1f8926963489f1dff961edc7eb3c8.mp4",
+  "likes": 95,
+  "summary": "黑胶、猫和暖意｜用AI做一支有生活感的广告\n\n一支米家电暖器的个人AIGC广告概念短片。\n蓝色沙发、转动的黑胶、窗外的雪，还有回家后陪在身边的猫。我想把这些生活里的小片刻，放进同一种温暖的氛围里。\n这次创作，最在意的是产品和生活之间的关系：\n镜头靠近时，能看见材质；\n音乐响起时，情绪可以慢慢松下来；\n产品出现时，也像这个家原本的一部分。\n\n个人非商业创作，探索AIGC在商业广告领域的应用；非小米／米家官方出品，非品牌委托或商业合作，仅作作品展示与创作交流。",
+  "publishedAt": "2026年10月12日 15:29",
+  "templateUuid": "7f2ef84568264d63a8a26ca628604e16",
+  "ownerUuid": "ea845bc2267c4c1aa6df5099a6da594c",
+  "tags": [
+   "产品展示",
+   "功能卖点"
+  ],
+  "tagCodes": [
+   "product_show",
+   "feature_selling"
+  ]
+ },
+ {
+  "title": "国风巨物古装美女仙侠视频",
+  "author": "HIRO虚拟数字人",
+  "image": "https://libtv-res.liblib.art/upload-images/850383fa3a8a46578e06fa525c433a41/22bb61b319933126fb1e0915aeca8498416f8332.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/850383fa3a8a46578e06fa525c433a41/5bd8f6b1e79a2f79a0b98bd62defbcf72f53dcfd.mp4",
+  "likes": 4,
+  "summary": "简单复刻全网爆火国风巨物古装美女仙侠视频",
+  "publishedAt": "2026年12月01日 14:31",
+  "templateUuid": "ea10a96210284493b7c33666d2d42667",
+  "ownerUuid": "850383fa3a8a46578e06fa525c433a41",
+  "tags": [
+   "拿手好戏，现在开课！",
+   "风格美学",
+   "外部端"
+  ],
+  "tagCodes": [
+   "t8014",
+   "style_aesthetic",
+   "web"
+  ]
+ },
+ {
+  "title": "300w播放大肥鱼梁圣顺拐舞画布公开",
+  "author": "鸟叔AIGC导演",
+  "image": "https://libtv-res.liblib.art/upload-images/ccf3fe1fc4dc4692821d31845430391c/f00007410d7a1741e79e1c8e8d6a4e6a5ad59f20.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/ccf3fe1fc4dc4692821d31845430391c/134ad5b034f72774f636cba80ee05e36d90de2f4.mp4",
+  "likes": 3,
+  "summary": "深度思考忘了看路",
+  "publishedAt": "2026年11月27日 00:05",
+  "templateUuid": "b1610a89ae4e4fe0989a5c78e955d1b6",
+  "ownerUuid": "ccf3fe1fc4dc4692821d31845430391c",
+  "tags": [
+   "meme",
+   "拿手好戏，现在开课！",
+   "外部端"
+  ],
+  "tagCodes": [
+   "meme",
+   "t8014",
+   "web"
+  ]
+ },
+ {
+  "title": "金榜题名",
+  "author": "海盗船长",
+  "image": "https://libtv-res.liblib.art/upload-images/d76ea8ceb0c147a888f9f40b0ce5f576/1366aa6135947039d0a22df8e92ced4710d0c67a.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/d76ea8ceb0c147a888f9f40b0ce5f576/64f5ebd5f065f5c7f1de94b985fe792939e705a5.mp4",
+  "likes": 58,
+  "summary": "第一视角感受状元郎",
+  "publishedAt": "2026年09月17日 12:28",
+  "templateUuid": "d927a3510fa54369a31c2f2c00dcdce9",
+  "ownerUuid": "d76ea8ceb0c147a888f9f40b0ce5f576",
+  "tags": [
+   "短片剧集",
+   "全网点赞30万+",
+   "社媒爆款",
+   "外部端"
+  ],
+  "tagCodes": [
+   "short_series",
+   "viral_likes_30w",
+   "social_viral",
+   "web"
+  ]
+ },
+ {
+  "title": "高中状元",
+  "author": "如见未来AI",
+  "image": "https://libtv-res.liblib.art/upload-images/4f16284d068d41f29f1ccef059c57e05/36e32873ac4c159761299ab50f39b8e0082578f7.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/4f16284d068d41f29f1ccef059c57e05/bbb1c7d746774587b22d647b4de9103bf6e166a5.mp4",
+  "likes": 26,
+  "summary": "高中状元",
+  "publishedAt": "2026年09月21日 07:43",
+  "templateUuid": "5e3d8fee120d41d0a751ec420152d26d",
+  "ownerUuid": "4f16284d068d41f29f1ccef059c57e05",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "古诗美学《雨霖铃》",
+  "author": "向北的北",
+  "image": "https://libtv-res.liblib.art/upload-images/17d498a890024617be5dcf22d280fe96/e9c500a1e90881fd6b32393b04889e546690de61.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/17d498a890024617be5dcf22d280fe96/65795bd1432f943a77853db62845c064c043c22a.mp4",
+  "likes": 16,
+  "summary": "寒蝉声声，长亭晚照。一阕雨霖铃写尽离别，千里烟波，晚风载着愁绪，此去经年，良辰好景，再难与共。",
+  "publishedAt": "2026年11月17日 14:38",
+  "templateUuid": "31237efa12174d50a5e04e6ab4eb0f83",
+  "ownerUuid": "17d498a890024617be5dcf22d280fe96",
+  "tags": [
+   "短片剧集",
+   "故事短片",
+   "外部端",
+   "LibTV 宝藏画布发现计划"
+  ],
+  "tagCodes": [
+   "short_series",
+   "story_video",
+   "web",
+   "test"
+  ]
+ },
+ {
+  "title": "杀人广告",
+  "author": "Ai枇杷的糖",
+  "image": "https://libtv-res.liblib.art/upload-images/675a64dc3bc84761a84c3b96244a58b9/upload-1796789367886-4sq3w252.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/675a64dc3bc84761a84c3b96244a58b9/upload-1796789358961-afy7181t.mp4",
+  "likes": 1,
+  "summary": "#LibTV手机出大片\n你越着急，广告就跳得越欢。你在台上接受的掌声越响，现实的讽刺就会越大！",
+  "publishedAt": "2026年12月09日 12:12",
+  "templateUuid": "2957b71a80bd467c8b0dc9fb33311982",
+  "ownerUuid": "675a64dc3bc84761a84c3b96244a58b9",
+  "tags": [
+   "手机出大片挑战赛",
+   "方向一｜影视短片：让想象发生，让故事成立",
+   "短片剧集",
+   "影视创作",
+   "App"
+  ],
+  "tagCodes": [
+   "t8256",
+   "t8257",
+   "short_series",
+   "film_creation",
+   "app"
+  ]
+ },
+ {
+  "title": "髓海之上：丑角 EP01",
+  "author": "蒙太神奇",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/e3babff6d1484ad1aa25b9bcd8e45640/977128290_33bc73619918404181b7c843f016b507.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/e3babff6d1484ad1aa25b9bcd8e45640/69e74f9902cd9d0769617747e48ebb6fcc2c5fa7.mp4",
+  "likes": 68,
+  "summary": "上城喝髓永生，下城抽干成海。铁做的头颅里，住着一个爱笑的哥哥。他走遍了不朽者的城，只为找到那个人",
+  "publishedAt": "2026年10月22日 16:17",
+  "templateUuid": "a4ccb810fe2948bcb5008812430237bc",
+  "ownerUuid": "e3babff6d1484ad1aa25b9bcd8e45640",
+  "tags": [
+   "短片剧集",
+   "一场戏的诞生 ",
+   "3. 盗梦空间",
+   "精选画布",
+   "全网点赞10万+"
+  ],
+  "tagCodes": [
+   "short_series",
+   "test",
+   "test",
+   "selected",
+   "viral_likes_10w"
+  ]
+ },
+ {
+  "title": "产品介绍——家具椅子",
+  "author": "密斯特道",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/e06f654d70404db3a843d1618fabc7ce/946352601_e06c14f6d52e47f8b72786730359215a.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/e06f654d70404db3a843d1618fabc7ce/dfddb928d50ccb55df9c041108bb8391d262758e.mp4",
+  "likes": 19,
+  "summary": "产品介绍——家具椅子",
+  "publishedAt": "2026年10月02日 00:42",
+  "templateUuid": "06e97c6c59f041118ea8a18e85e0d016",
+  "ownerUuid": "e06f654d70404db3a843d1618fabc7ce",
+  "tags": [
+   "创意TVC",
+   "产品展示"
+  ],
+  "tagCodes": [
+   "creative_tvc",
+   "product_show"
+  ]
+ },
+ {
+  "title": "猫咪卡点变装",
+  "author": "微信用户9c2414",
+  "image": "https://libtv-res.liblib.art/upload-images/1a3860bf767c470799c9b183d98c3a4c/bbfef0154b10948dc31667f07a82f15b6e78fceb.png",
+  "videoUrl": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/video/1a3860bf767c470799c9b183d98c3a4c/064f39009c9516ea4eb811623e773af9992a7ff7b03b9f85eb778bcfa998338c_1795770407-1047737769_lib_upscaled.mp4",
+  "likes": 6,
+  "summary": "猫咪卡点变装，一张画布轻松复刻",
+  "publishedAt": "2026年11月27日 17:33",
+  "templateUuid": "de8ff36e5310425397aaf4b352d23aed",
+  "ownerUuid": "1a3860bf767c470799c9b183d98c3a4c",
+  "tags": [
+   "才艺颜值",
+   "外部端"
+  ],
+  "tagCodes": [
+   "talent",
+   "web"
+  ]
+ },
+ {
+  "title": "巨型猫咪",
+  "author": "宋跑跑",
+  "image": "https://libtv-res.liblib.art/upload-images/7b3c7339633e4967be591b234d1146f0/2ecf79a6f2be7b77e059b9606c060c21312c4bc8.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/7b3c7339633e4967be591b234d1146f0/4a53010199371da1b99073fceeeb89a82f767331.mp4",
+  "likes": 6,
+  "summary": "123",
+  "publishedAt": "2026年11月12日 20:01",
+  "templateUuid": "ba90d61a7d984e36bf92959bb03a5486",
+  "ownerUuid": "7b3c7339633e4967be591b234d1146f0",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "婚礼短片",
+  "author": "Luke",
+  "image": "https://libtv-res.liblib.art/output/ac68bb6b-e0a7-45c1-b05b-397fb301471b/0/last_frame.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/8e62aa3f45d3482093778a1f456b034a/963b63ae018257e0189fb79cf61bf123edc150fb.MOV",
+  "likes": 3,
+  "summary": "婚礼短片",
+  "publishedAt": "2026年11月17日 13:28",
+  "templateUuid": "9369cab2d5104e7d9dfdd5e119c84497",
+  "ownerUuid": "8e62aa3f45d3482093778a1f456b034a",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "MV",
+   "外部端"
+  ],
+  "tagCodes": [
+   "test",
+   "mv",
+   "web"
+  ]
+ },
+ {
+  "title": "现代爱情故事",
+  "author": "原创飓风",
+  "image": "https://libtv-res.liblib.art/upload-images/10d98b5da9b4437abf7c9245d524019c/578162017451beeff6279543c12757fd3106ec02.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/10d98b5da9b4437abf7c9245d524019c/0d0d2ccd421ef4631a61dfa4fb699036e8b8388d.mp4",
+  "likes": 6,
+  "summary": "情侣间因为争吵结束五年的感情...五年后男人肠子悔青。",
+  "publishedAt": "2026年10月10日 06:08",
+  "templateUuid": "a2997b22f4984d2fa32bf975f43f8fb2",
+  "ownerUuid": "10d98b5da9b4437abf7c9245d524019c",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "猫咪骑士",
+  "author": "猫不见",
+  "image": "https://libtv-res.liblib.art/upload-images/4365669396174c29a5ca2c1ff8dc230d/abeace583a992584f478b7a667b73e65fb9fd7ba.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/4365669396174c29a5ca2c1ff8dc230d/4794f4c39e39968d7ce629676b0aa210fbdcfdea.mp4",
+  "likes": 113,
+  "summary": "奶猫的冲锋 堂吉柯德式的冲锋",
+  "publishedAt": "2026年10月13日 10:45",
+  "templateUuid": "a7059a8c9ca74cc6ad342786ca537e35",
+  "ownerUuid": "4365669396174c29a5ca2c1ff8dc230d",
+  "tags": [
+   "短片剧集",
+   "meme",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "short_series",
+   "meme",
+   "selected"
+  ]
+ },
+ {
+  "title": "古风少女田园生活",
+  "author": "Yus",
+  "image": "https://libtv-res.liblib.art/upload-images/ce100970e5ba46c2a531d6f866f5fdd0/666162efc052965315ce0dfe96444aad090c4f36.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/ce100970e5ba46c2a531d6f866f5fdd0/bb409c087a94540744763311723ae06a5fb49336.mp4",
+  "likes": 325,
+  "summary": "打桂花、蒸花糕、围坐分食 —— 这才是我想过的古风日常。",
+  "publishedAt": "2026年09月20日 03:20",
+  "templateUuid": "ed9fc88f94df4260894b92857b22ed03",
+  "ownerUuid": "ce100970e5ba46c2a531d6f866f5fdd0",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "女装穿搭换装变装",
+  "author": "136****0309",
+  "image": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/image/a9ef33149ad445d0b197f7c92ac6afc9/1051917076_0d6ef830922c43c4beb1404699d16c1b.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/a9ef33149ad445d0b197f7c92ac6afc9/1665a4e1e0c6ae0110acd4b5ae81bbf273962afd.mp4",
+  "likes": 4,
+  "summary": "七天反差变装",
+  "publishedAt": "2026年11月30日 16:00",
+  "templateUuid": "1013d99d75e548ea8bf7ffd5969c191e",
+  "ownerUuid": "a9ef33149ad445d0b197f7c92ac6afc9",
+  "tags": [
+   "拿手好戏，现在开课！",
+   "外部端",
+   "产品展示"
+  ],
+  "tagCodes": [
+   "t8014",
+   "web",
+   "product_show"
+  ]
+ },
+ {
+  "title": "FredTalk｜WorkBuddy+LibTV 爆款碰撞升格带货",
+  "author": "微信用户377e99",
+  "image": "https://libtv-res.liblib.art/upload-images/65926d56bd3249f49673e7389d4d0e6d/5af3e65a47dd5f1ee79a9f3c61c8fda791bd77f9.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/65926d56bd3249f49673e7389d4d0e6d/a9d906c0f0c2623e976d6f865ceb6648160ed619.mp4",
+  "likes": 3,
+  "summary": "FredTalk 266期开源画布：WorkBuddy联动LibTV完成逐帧拉片、12张分镜、3D-BOX空间预演、Kling 4.0成片与元素替换多品复用（咖啡/气泡水/防晒霜/香水），直接复制可换品跑通。",
+  "publishedAt": "2026年11月25日 00:42",
+  "templateUuid": "13bd89b1d4f24a768b2ab07f00a21fcb",
+  "ownerUuid": "65926d56bd3249f49673e7389d4d0e6d",
+  "tags": [
+   "产品展示",
+   "外部端"
+  ],
+  "tagCodes": [
+   "product_show",
+   "web"
+  ]
+ },
+ {
+  "title": "Ai星游记舞蹈复刻！",
+  "author": "27",
+  "image": "https://libtv-res.liblib.art/upload-images/a047c8faef514e778f6482c6080d369a/148f09594d85b4303194dcd7a0681a73f820f697.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/a047c8faef514e778f6482c6080d369a/e8074fa2a057a6bed9d9caf39e5ba869186c6cf1.mp4",
+  "likes": 11,
+  "summary": "Ai星游记舞蹈复刻！",
+  "publishedAt": "2026年11月22日 12:55",
+  "templateUuid": "19798f70f368432b9cb438efed66976d",
+  "ownerUuid": "a047c8faef514e778f6482c6080d369a",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "外部端",
+   "教学教程"
+  ],
+  "tagCodes": [
+   "test",
+   "web",
+   "AI teaching"
+  ]
+ },
+ {
+  "title": "KDA的神之八秒【大肥鱼版】",
+  "author": "鼠大",
+  "image": "https://libtv-res.liblib.art/upload-images/f00b8117c40641749ac7453e5f80654c/78a3e948832b4213091f65fa1c98361ed1d1196a.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/f00b8117c40641749ac7453e5f80654c/cae24af1898b35d21e99b3722792ec71a4509072.mp4",
+  "likes": 4,
+  "summary": "大肥鱼deepseek版 kad女团神之八秒",
+  "publishedAt": "2026年10月25日 13:20",
+  "templateUuid": "55693493c2ee496488d92b3a49aaa633",
+  "ownerUuid": "f00b8117c40641749ac7453e5f80654c",
+  "tags": [
+   "才艺颜值"
+  ],
+  "tagCodes": [
+   "talent"
+  ]
+ },
+ {
+  "title": "转身换装",
+  "author": "180****6076",
+  "image": "https://libtv-res.liblib.art/upload-images/dba55c10274447259dcaaf1dc09e32db/3dc17b710b1f0cb8141863d9596896ef92954145.png",
+  "videoUrl": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/video/dba55c10274447259dcaaf1dc09e32db/fe527d92fec9574ccc173cee94bfb98d16a52c7b7899e752ff68a32f0f20fc47_1795157349_lib_upscaled.mp4",
+  "likes": 1,
+  "summary": "转身换装换场景",
+  "publishedAt": "2026年11月20日 15:31",
+  "templateUuid": "29b8e1f9fbef40f492bac82485ad9055",
+  "ownerUuid": "dba55c10274447259dcaaf1dc09e32db",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "产品展示",
+   "外部端"
+  ],
+  "tagCodes": [
+   "test",
+   "product_show",
+   "web"
+  ]
+ },
+ {
+  "title": "【亭仔】AI海外带货视频｜多语种广告完整工作流",
+  "author": "亭仔的设计碎碎念",
+  "image": "https://libtv-res.liblib.art/upload-images/015eb68de886470791e14ad4cad46d3b/bce1c7d41b4c1c0b8b0e5e62650c273d8b874739.png",
+  "videoUrl": "https://libtv-res.liblib.art/sd-gen-save-img/genius_playground/video/015eb68de886470791e14ad4cad46d3b/e9dabfaa82af077cf0e891d954e89d9035c97400a7dcc4e1e86366e2107e6fd7.mp4",
+  "likes": 2,
+  "summary": "同一款人体工学椅，怎样制作不同模特、不同语言、不同场景和卖点的海外推广视频？这份画布整理了本次案例的素材、制作步骤、Skill、分镜与视频提示词，可以复制后对照操作。\n\n【四步制作流程】\n1. 产品图精修：上传多角度产品照片，调用「产品多角度棚拍精修图」Skill，补齐产品形态和关键细节。\n2. 原创角色：调用「原创AI角色捏脸」Skill，通过问答制作面部基准图与全身图，按需调整服装和细节。\n3. 场景设计：调用「口播场景设计」Skill，根据人物身份准备适合的产品演示环境。\n4. 视频生成：引用产品、角色与场景素材，明确目标人群、口播语言和核心卖点，先写分镜，再用Seedance 2.5生",
+  "publishedAt": "2026年11月16日 14:32",
+  "templateUuid": "3e36b5240e744660bbfe7bc77943a99c",
+  "ownerUuid": "015eb68de886470791e14ad4cad46d3b",
+  "tags": [
+   "LibTV 宝藏画布发现计划",
+   "产品展示",
+   "外部端"
+  ],
+  "tagCodes": [
+   "test",
+   "product_show",
+   "web"
+  ]
+ },
+ {
+  "title": "七老国战24",
+  "author": "凯凯王",
+  "image": "https://libtv-res.liblib.art/upload-images/a655aebfd83c431ebdc7568b4e80db4f/4573377a4554479a9c25b2e8453960d73b67cf8b.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/a655aebfd83c431ebdc7568b4e80db4f/be528691cfc23b45ec54e4b46d0a654edd64ccd0.mov",
+  "likes": 2,
+  "summary": "创作大类：动画漫画\n创作风格：2d风格\n影片主旨：这是个被阴霾与诡异彻底笼罩的时代，恰似一口密不透风的棺材，将整个时代困于其中。\n内忧外患如两条绞索，紧紧勒住这片古老大地的咽喉，国内外厉鬼在世间纵横肆虐，所到之处，哀嚎遍野，生灵涂炭。",
+  "publishedAt": "2026年10月02日 14:41",
+  "templateUuid": "b8d0b4efde2841ec8d0096a55ed2a60e",
+  "ownerUuid": "a655aebfd83c431ebdc7568b4e80db4f",
+  "tags": [
+   "动画短片"
+  ],
+  "tagCodes": [
+   "short_animation"
+  ]
+ },
+ {
+  "title": "《一张彩票》",
+  "author": "多乐呵",
+  "image": "https://libtv-res.liblib.art/upload-images/768ad5e2f19d47fa8b46e2b0e810f9db/818a2dd36d3b904cc50e356ea679639dfb96a32e.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/768ad5e2f19d47fa8b46e2b0e810f9db/0a95bb27f70a650d1043b3da0e5d22af2851ceee.mp4",
+  "likes": 2,
+  "summary": "男孩用整个青春教会了她一个道理，\n真正让你转运的不是彩票，\n是有人拼尽全力，\n偷偷想让你变好……",
+  "publishedAt": "2026年09月24日 09:47",
+  "templateUuid": "f9dc09228a4040308c751195e83fd8ae",
+  "ownerUuid": "768ad5e2f19d47fa8b46e2b0e810f9db",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "天界战舰！大敌当前！",
+  "author": "导演马玉俊",
+  "image": "https://libtv-res.liblib.art/upload-images/80ae6ccdc3be40e3aa1d71886fe88b6d/5fe5b8e98ef977725c1bd698a0239b95d43c894b.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/80ae6ccdc3be40e3aa1d71886fe88b6d/94d5a8b30f3e6bae587dc5754d58cb551d526976.mp4",
+  "likes": 3,
+  "summary": "天界战舰！大敌当前！",
+  "publishedAt": "2026年12月02日 15:00",
+  "templateUuid": "71e136a867e84860a1fe462e6e3076a8",
+  "ownerUuid": "80ae6ccdc3be40e3aa1d71886fe88b6d",
+  "tags": [
+   "手机出大片挑战赛",
+   "方向三｜创意美学概念片：你独特的视觉世界",
+   "外部端",
+   "App",
+   "概念设计",
+   "创意美学"
+  ],
+  "tagCodes": [
+   "t8256",
+   "t8259",
+   "web",
+   "app",
+   "concept_design",
+   "creative_aesthetics"
+  ]
+ },
+ {
+  "title": "AI婚礼微电影",
+  "author": "创梦星河AIGC",
+  "image": "https://libtv-res.liblib.art/upload-images/442032ee554140b9bfc464b6504f14c2/4d894c639248baa88098ae45708fafa026613d8c.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/442032ee554140b9bfc464b6504f14c2/b3cead7c012b9e42c779f4a8715fda3e85eee99a.mp4",
+  "likes": 11,
+  "summary": "画布包含多种风格，需要直接复制画布！",
+  "publishedAt": "2026年11月12日 10:30",
+  "templateUuid": "b3c2bd68aed04d59a955977f06aafb30",
+  "ownerUuid": "442032ee554140b9bfc464b6504f14c2",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "你今年，混好了吗",
+  "author": "躺平的蜗牛",
+  "image": "https://libtv-res.liblib.art/upload-images/2701c38fe3b241488680a3a4d0db2825/upload-1796783786106-azl5t3lt.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/2701c38fe3b241488680a3a4d0db2825/upload-1796783780559-z2z6xehz.mp4",
+  "likes": 8,
+  "summary": "130 秒竖屏剧情短片。牛头马面被改写成“春节返乡登记点”的值班员，故事从荒诞的登记程序，落回一顿沉默的年夜饭。全片在 LibTV 完成，脚本、角色、场景、分镜与成片画布公开。",
+  "publishedAt": "2026年12月09日 23:57",
+  "templateUuid": "1ba2781750aa4103be7bc636b8b62ab1",
+  "ownerUuid": "2701c38fe3b241488680a3a4d0db2825",
+  "tags": [
+   "短片剧集",
+   "影视创作",
+   "App",
+   "精选画布",
+   "LibTV × VOGUE 影像合伙人计划",
+   "单元三｜东方新叙"
+  ],
+  "tagCodes": [
+   "short_series",
+   "film_creation",
+   "app",
+   "selected",
+   "t8260",
+   "t8263"
+  ]
+ },
+ {
+  "title": "晨峰一号",
+  "author": "洛克",
+  "image": "https://libtv-res.liblib.art/upload-images/2b256fdf9d284c709f009193e8eafaf5/upload-1796379392956-3ymp1hai.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/2b256fdf9d284c709f009193e8eafaf5/upload-1796379388901-cm1toi17.mp4",
+  "likes": 0,
+  "summary": "早八人的 5A 级沉浸式景区——「晨峰一号」宣传片（虚构文旅）🚇\n零距离贴面问候、双脚离地悬浮奇观、百人同步摇摆，周一至周五早八点限免开放！\n人山人海皆风景，挤到深处自然醒，明天八点不见不散～",
+  "publishedAt": "2026年12月04日 18:17",
+  "templateUuid": "b5a94fb81e9449649cc2a72dcba1ea33",
+  "ownerUuid": "2b256fdf9d284c709f009193e8eafaf5",
+  "tags": [
+   "手机出大片挑战赛",
+   "方向二｜广告片：让创意抓住目光",
+   "文旅政媒",
+   "App",
+   "营销广告"
+  ],
+  "tagCodes": [
+   "t8256",
+   "t8258",
+   "culture_tourism",
+   "app",
+   "marketing_ads"
+  ]
+ },
+ {
+  "title": "万能猫咪",
+  "author": "Keepai",
+  "image": "https://libtv-res.liblib.art/upload-images/d82e845875e242c2aa50c1e2452ff735/2dc008d8f4dacb0acd2076f1f8075a07ae2063fb.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/d82e845875e242c2aa50c1e2452ff735/89319c8ce205d85922c379e6d9f3ff3001e34e2d.mp4",
+  "likes": 0,
+  "summary": "假如有一只万能猫咪",
+  "publishedAt": "2026年12月08日 13:51",
+  "templateUuid": "dd6dcade37804ec7bdfb66eecbdbfe74",
+  "ownerUuid": "d82e845875e242c2aa50c1e2452ff735",
+  "tags": [
+   "剧情演绎",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "drama",
+   "selected"
+  ]
+ },
+ {
+  "title": "带你回到2011年的校园",
+  "author": "joker",
+  "image": "https://libtv-res.liblib.art/upload-images/c1e065c4129a45e9bb136f526f6a4048/upload-1796635526905-xvbgu8w5.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/c1e065c4129a45e9bb136f526f6a4048/upload-1796635523651-h458ir46.mp4",
+  "likes": 22,
+  "summary": "回忆录",
+  "publishedAt": "2026年12月07日 17:27",
+  "templateUuid": "061ab7e07fdf4b69b165ab119f6c6188",
+  "ownerUuid": "c1e065c4129a45e9bb136f526f6a4048",
+  "tags": [
+   "手机出大片挑战赛",
+   "方向一｜影视短片：让想象发生，让故事成立",
+   "App",
+   "剧情演绎"
+  ],
+  "tagCodes": [
+   "t8256",
+   "t8257",
+   "app",
+   "drama"
+  ]
+ },
+ {
+  "title": "一帆HappyWan 深度测评",
+  "author": "视频生成师",
+  "image": "https://libtv-res.liblib.art/upload-images/d231ab5cc7c74edc9a3937a9369b845b/a891477f8354711a0a31766b15a003162adaf456.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/d231ab5cc7c74edc9a3937a9369b845b/4f06838e8657c435ab5ba1fc287a0ed4f49f7390.mp4",
+  "likes": 1,
+  "summary": "AI视频模型，你们真的可以不用这么卷！Magi-2刚发布了没几天，又一个能够直出45s视频，支持70个全模态参考，且据说实力并肩Seedance 2.5，但成本只有其三分之一的一款新模型，又上桌了！它就是——HappyWan！",
+  "publishedAt": "2026年12月08日 17:05",
+  "templateUuid": "6320f02b847844119bfff3af35020b96",
+  "ownerUuid": "d231ab5cc7c74edc9a3937a9369b845b",
+  "tags": [
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "short_series"
+  ]
+ },
+ {
+  "title": "妲己跳舞-爱乐之城",
+  "author": "青苹果",
+  "image": "https://libtv-res.liblib.art/upload-images/7c60fd65c04146039ee50bc461afa80d/4797a88ac77f4cf6ed04648a71d478b0ef888fdc.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/7c60fd65c04146039ee50bc461afa80d/a2adfd1bf049331777cc6a69b611f2dd3bb9a97b.mp4",
+  "likes": 0,
+  "summary": "妲己一套把你带走后 进入狐生上升期",
+  "publishedAt": "2026年12月07日 21:57",
+  "templateUuid": "78a5d8f4caf34697a055c9191bccf5f9",
+  "ownerUuid": "7c60fd65c04146039ee50bc461afa80d",
+  "tags": [
+   "经典衍生"
+  ],
+  "tagCodes": [
+   "classic_derivative"
+  ]
+ },
+ {
+  "title": "职场狂飙-老娘要下班",
+  "author": "阿兰拿铁",
+  "image": "https://libtv-res.liblib.art/upload-images/edeccc6165fd43bfbf1ca7e5df7654d1/817f856ebe5e1cf9da5868a52ecb8f35883e8266.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/edeccc6165fd43bfbf1ca7e5df7654d1/b21d5e2dbdfd7b74eb38a1d83a771afc7ce71bae.mov",
+  "likes": 1,
+  "summary": "《职场狂飙》是一部以GTA开放世界游戏为灵感创作的AI职场讽刺喜剧短片。故事讲述一名互联网大厂女员工在下班时遭遇无效加班、领导画饼与职场PUA，最终开启五星怨气模式，在同事助攻下完成反向考核，成功打卡下班。作品通过第三人称游戏视角、荒诞喜剧与HUD交互设计，将打工人的职场困境转化为一场充满解压感的虚拟游戏冒险。",
+  "publishedAt": "2026年12月02日 14:52",
+  "templateUuid": "238a284b0b154f1da44bc09b576784df",
+  "ownerUuid": "edeccc6165fd43bfbf1ca7e5df7654d1",
+  "tags": [
+   "LibTV × VOGUE 影像合伙人计划",
+   "单元二｜风格入镜",
+   "外部端",
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "t8260",
+   "t8262",
+   "web",
+   "short_series"
+  ]
+ },
+ {
+  "title": "雪王惊魂",
+  "author": "MuuK臭臭泥",
+  "image": "https://libtv-res.liblib.art/upload-images/337a7edab0174a2aad794accf72727d3/617c1fef9e7d745435b1f7e2686871b8d904ca72.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/337a7edab0174a2aad794accf72727d3/26aa08d785ff21ee43ddc54396780b365f0423d1.mp4",
+  "likes": 4,
+  "summary": "马拉松B探险博主不会梦到杀威棒判官雪王？！",
+  "publishedAt": "2026年10月20日 14:02",
+  "templateUuid": "8d244ff829db467fa7a3e2672c3500ea",
+  "ownerUuid": "337a7edab0174a2aad794accf72727d3",
+  "tags": [
+   "百变雪王杯AI创意大赛",
+   "2. 雪王百变脑洞",
+   "短片剧集",
+   "创意TVC",
+   "营销广告",
+   "外部端"
+  ],
+  "tagCodes": [
+   "test",
+   "test",
+   "short_series",
+   "creative_tvc",
+   "marketing_ads",
+   "web"
+  ]
+ },
+ {
+  "title": "中式巨构：云阙千重",
+  "author": "木木木亘",
+  "image": "https://libtv-res.liblib.art/upload-images/8d5ade1f022c453089e473c7e39dbb35/47bce0a8f8dcdebf456497fff1405431d0146628.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/8d5ade1f022c453089e473c7e39dbb35/1e096b6a05b8aceb60651f2fec4a3d679399dad7.mp4",
+  "likes": 0,
+  "summary": "不敢高声语，恐惊天上人",
+  "publishedAt": "2026年12月10日 13:31",
+  "templateUuid": "ae1f11c04dfa4b68856696a7150f01be",
+  "ownerUuid": "8d5ade1f022c453089e473c7e39dbb35",
+  "tags": [
+   "LibTV × VOGUE 影像合伙人计划",
+   "单元三｜东方新叙",
+   "风格美学"
+  ],
+  "tagCodes": [
+   "t8260",
+   "t8263",
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "户外冲锋衣短片",
+  "author": "JY同学",
+  "image": "https://libtv-res.liblib.art/upload-images/4bdc3a976b7845849e71e246d46c7f53/b4ee16ff318e408bc749ea077f1763f818acb2c3.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/4bdc3a976b7845849e71e246d46c7f53/621e18b226d033a0f5a6895b1585992efadf14df.mp4",
+  "likes": 11,
+  "summary": "在雾林山谷场景中，演绎户外服饰的山野氛围感。",
+  "publishedAt": "2026年09月12日 03:03",
+  "templateUuid": "ddd6d89834eb4bb0ae88ffd6aaa135ea",
+  "ownerUuid": "4bdc3a976b7845849e71e246d46c7f53",
+  "tags": [
+   "产品展示",
+   "创意TVC"
+  ],
+  "tagCodes": [
+   "product_show",
+   "creative_tvc"
+  ]
+ },
+ {
+  "title": "Happy Wan实现了我想要的大片质感",
+  "author": "磊落",
+  "image": "https://libtv-res.liblib.art/upload-images/780f889677b6434ba3341c25f6e8a610/33a6c723c5e52efc0950cf4a1e2dc047bfae5654.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/780f889677b6434ba3341c25f6e8a610/fbcc3912ea091c27ec136bc63f61e4aa6e687834.mp4",
+  "likes": 1,
+  "summary": "Happy Wan实现了我想要的大片质感",
+  "publishedAt": "2026年12月08日 20:32",
+  "templateUuid": "79f2351885a94850afdc6d75914dacbe",
+  "ownerUuid": "780f889677b6434ba3341c25f6e8a610",
+  "tags": [
+   "风格美学"
+  ],
+  "tagCodes": [
+   "style_aesthetic"
+  ]
+ },
+ {
+  "title": "魔幻大东北丨东北的朋友，这是真的吗",
+  "author": "Dacine大新",
+  "image": "https://libtv-res.liblib.art/upload-images/4ce4300619e940e7b6f780a1ad0cbd09/079c78da961424a1ba5c061fe5793a31d37d206f.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/4ce4300619e940e7b6f780a1ad0cbd09/370bdac9989a55bff690232fb33ea9ad40ec98dd.mp4",
+  "likes": 3,
+  "summary": "一群从别处来的大家伙跑到东北，被当地人的日常治服：水怪被撂回冰窟窿，飞碟翻过来炖酸菜，大块头搓成了巴掌大，响指打不响被套上手闷子，锤子在这儿是压酸菜缸的，外星人被拎上炕，来收人的被一瓶黄桃罐头打发了。以上录像今日解密，东北的朋友，请继续保密。",
+  "publishedAt": "2026年11月02日 17:51",
+  "templateUuid": "308a6b4884dd4b1f8555c0c612f77b43",
+  "ownerUuid": "4ce4300619e940e7b6f780a1ad0cbd09",
+  "tags": [
+   "精选画布",
+   "短片剧集"
+  ],
+  "tagCodes": [
+   "selected",
+   "short_series"
+  ]
+ },
+ {
+  "title": "当物价贬值万倍",
+  "author": "Keepai",
+  "image": "https://libtv-res.liblib.art/upload-images/d82e845875e242c2aa50c1e2452ff735/b165005e2f9d1a8d7e112e6fd38e09093a9b8cc8.png",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/d82e845875e242c2aa50c1e2452ff735/5e9e76e32d357b5f19992731e0bdc8773e05606c.mp4",
+  "likes": 3,
+  "summary": "小爽片",
+  "publishedAt": "2026年10月03日 18:02",
+  "templateUuid": "b494ad5772eb44dca6d5991f4f95770d",
+  "ownerUuid": "d82e845875e242c2aa50c1e2452ff735",
+  "tags": [
+   "精选画布",
+   "剧情演绎"
+  ],
+  "tagCodes": [
+   "selected",
+   "drama"
+  ]
+ },
+ {
+  "title": "这届考研对手不太对劲",
+  "author": "Dacine大新",
+  "image": "https://libtv-res.liblib.art/upload-images/4ce4300619e940e7b6f780a1ad0cbd09/4014965ea235199a1ab4b539d8241cf29d5ab8c7.jpg",
+  "videoUrl": "https://libtv-res.liblib.art/upload-images/4ce4300619e940e7b6f780a1ad0cbd09/926741bbf7a033fe48cb805e0fe2b6beae20cdc0.mp4",
+  "likes": 0,
+  "summary": "考研倒计时里的一张对手图鉴：13 个离谱又真实的考研狠人，每人一句狠话、一个狠动作。请选择你的考研对手，评论区补一个你见过最狠的。",
+  "publishedAt": "2026年11月18日 11:10",
+  "templateUuid": "5e9da8a173414632bf64256642e17cdc",
+  "ownerUuid": "4ce4300619e940e7b6f780a1ad0cbd09",
+  "tags": [
+   "剧情演绎",
+   "外部端",
+   "精选画布"
+  ],
+  "tagCodes": [
+   "drama",
+   "web",
+   "selected"
   ]
  }
 ];

@@ -104,13 +104,30 @@ const filePicker = document.querySelector('#file-picker');
 const backupPicker = document.querySelector('#backup-picker');
 const attachmentTray = document.querySelector('#attachments');
 let activeFilter = 'all';
+function communityEntryToWork(item) {
+  const tags = (item.tags || []).map((tag) => tag.tagLabel || tag).filter(Boolean);
+  const tagCodes = (item.tags || []).map((tag) => tag.code || "").filter(Boolean);
+  return {
+    title: item.name || item.title || '未命名作品',
+    author: item.nickname || item.author || 'LibTV 创作者',
+    image: item.coverUrl || item.image || '',
+    videoUrl: item.finalOutput || item.videoUrl || '',
+    likes: Number(item.likeCount ?? item.likes) || 0,
+    summary: (item.description || item.summary || '').slice(0, 300),
+    publishedAt: item.publishAt || item.createAt || item.publishedAt || '',
+    tags, tagCodes,
+    category: tagCodes.includes('short_series') ? 'short' : 'video',
+    communityFeed: true,
+  };
+}
+
 (() => {
   const seen = new Set(works.map((work) => `${work.title}|${work.author}`));
   (window.LIBTV_COMMUNITY_FEED || []).forEach((entry) => {
     const key = `${entry.title}|${entry.author}`;
     if (seen.has(key)) return;
     seen.add(key);
-    works.push({ ...entry, category: entry.tagCodes?.includes('short_series') ? 'short' : 'video', communityFeed: true });
+    works.push(entry.tagCodes ? { ...entry, category: entry.tagCodes.includes('short_series') ? 'short' : 'video', communityFeed: true } : communityEntryToWork(entry));
   });
 })();
 
@@ -2480,6 +2497,30 @@ document.querySelectorAll('[data-filter]').forEach((button) => button.addEventLi
 }));
 
 search.addEventListener('input', renderWorks);
+document.querySelector('#refresh-feed')?.addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/community/feed?page=1');
+    if (!response.ok) throw new Error('feed unavailable');
+    const payload = await response.json();
+    const existing = new Set(works.map((work) => `${work.title}|${work.author}`));
+    let added = 0;
+    (payload.items || []).forEach((item) => {
+      const work = communityEntryToWork(item);
+      const key = `${work.title}|${work.author}`;
+      if (existing.has(key)) return;
+      existing.add(key);
+      works.unshift(work);
+      added += 1;
+    });
+    visibleCount = 20;
+    renderWorks();
+    showToast(added ? `已刷新精选，新增 ${added} 条公开作品。` : '精选已是最新。');
+  } catch {
+    showToast('实时刷新需要本地 server.app；当前显示离线快照。');
+  } finally { button.disabled = false; }
+});
 document.querySelector('#showcase-sort')?.addEventListener('change', (event) => {
   activeSort = event.target.value;
   visibleCount = 20;

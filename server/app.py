@@ -17,7 +17,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STATIC = ROOT / "replica" / "libtv-replica"
@@ -458,6 +458,11 @@ class StudioHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
             return
+        if path == "/api/community/feed":
+            from .community import fetch_feed_page
+            query = parse_qs(urlparse(self.path).query)
+            page = int(query.get("page", ["1"])[0])
+            return self._json(200, fetch_feed_page(page))
         if path == "/api/providers":
             from .providers import provider_status
             return self._json(200, provider_status())
@@ -601,7 +606,6 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._json(500, {"ok": False, "error": type(e).__name__})
 
     def _upload_artifact(self):
-        from urllib.parse import parse_qs
         query = parse_qs(urlparse(self.path).query)
         raw_name = Path((query.get("name") or [""])[0]).name
         suffix = Path(raw_name).suffix.lower()
