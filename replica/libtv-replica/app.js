@@ -1929,7 +1929,12 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   outlet.querySelectorAll('[data-activity-id]').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); navigatePublicPage('activity-detail', true, Number(button.dataset.activityId)); }));
   outlet.querySelectorAll('.activity-card').forEach((card) => {
     card.style.cursor = 'pointer';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
     card.addEventListener('click', () => card.querySelector('[data-activity-id]')?.click());
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.querySelector('[data-activity-id]')?.click(); }
+    });
   });
   outlet.querySelectorAll('[data-tutorial-id]').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); navigatePublicPage('academy-article', true, null, button.dataset.tutorialId); }));
   outlet.querySelectorAll('.tutorial-card').forEach((card) => {
@@ -1954,6 +1959,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
     showToast(button.dataset.courseTab === 'mine' ? '我的课程需要登录授权后查看。' : button.dataset.courseTab === 'highlights' ? '显示 LibTV 亮点功能。' : '当前显示公开课程广场。');
   }));
   if (canonical === 'academy') setupAcademyTools(outlet);
+  if (canonical === 'activity') setupActivityTools(outlet);
   if (canonical === '3d-box') setup3DPrevis(outlet);
   if (canonical === 'plugin') setupPluginCenter(outlet);
   if (canonical === 'desktop') setupDesktopCenter(outlet);
@@ -2054,6 +2060,37 @@ function setupDesktopCenter(root) {
       }));
     } catch (error) { if (error.name !== 'AbortError') showToast('目录读取失败，请检查浏览器授权。'); }
   });
+}
+
+function setupActivityTools(root) {
+  const search = root.querySelector('#activity-search');
+  const status = root.querySelector('#activity-status');
+  const cards = [...root.querySelectorAll('.activity-card')];
+  if (!search || !status) return;
+  const apply = () => {
+    const query = search.value.trim().toLowerCase();
+    const state = status.value;
+    let visible = 0;
+    cards.forEach((card) => {
+      const statusText = card.querySelector('.activity-art span')?.textContent || '';
+      const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+      const matchesStatus = state === 'all' || statusText.includes(state);
+      card.hidden = !(matchesQuery && matchesStatus);
+      if (!card.hidden) visible += 1;
+    });
+    let empty = root.querySelector('.activity-filter-empty');
+    if (!visible) {
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'academy-empty activity-filter-empty';
+        empty.textContent = '没有匹配的活动。';
+        root.querySelector('.activity-grid')?.after(empty);
+      }
+      empty.hidden = false;
+    } else if (empty) empty.hidden = true;
+  };
+  search.addEventListener('input', apply);
+  status.addEventListener('change', apply);
 }
 
 function setupAcademyTools(root) {
@@ -2161,7 +2198,7 @@ function setupAcademyTools(root) {
 
 function renderPublicPage(page, data) {
   const back = '<button class="public-back" data-public-back>‹ <span>返回首页</span></button>';
-  if (page === 'activity') return `${back}<section class="public-hero"><span class="public-eyebrow">LIBTV COMMUNITY</span><h1>${data.title}</h1><p>${data.subtitle}</p></section><div class="activity-grid">${data.cards.map(([title,status,description],index) => `<article class="activity-card"><div class="activity-art"><img src="assets/campaign-${String(index+1).padStart(2,'0')}.webp" alt="${escapeHTML(title)}" loading="lazy" /><span>${escapeHTML(status)}</span></div><div class="activity-copy"><h2>${escapeHTML(title)}</h2><p>${escapeHTML(description)}</p><button data-activity-id="${activityIds[index]}">查看活动 <b>↗</b></button></div></article>`).join('')}</div>`;
+  if (page === 'activity') return `${back}<section class="public-hero"><span class="public-eyebrow">LIBTV COMMUNITY</span><h1>${data.title}</h1><p>${data.subtitle}</p></section><div class="activity-tools"><input id="activity-search" type="search" placeholder="搜索活动名称或奖励" aria-label="搜索活动" /><select id="activity-status" aria-label="活动状态"><option value="all">全部状态</option><option value="预报名">预报名</option><option value="进行中">进行中</option><option value="评审中">评审中</option><option value="已颁奖">已颁奖</option></select></div><div class="activity-grid">${data.cards.map(([title,status,description],index) => `<article class="activity-card"><div class="activity-art"><img src="assets/campaign-${String(index+1).padStart(2,'0')}.webp" alt="${escapeHTML(title)}" loading="lazy" /><span>${escapeHTML(status)}</span></div><div class="activity-copy"><h2>${escapeHTML(title)}</h2><p>${escapeHTML(description)}</p><button data-activity-id="${activityIds[index]}">查看活动 <b>↗</b></button></div></article>`).join('')}</div>`;
   if (page === 'academy') {
     const articles = window.LIBTV_ACADEMY_ARTICLES || [];
     return `${back}<section class="public-hero"><span class="public-eyebrow">LIBTV ACADEMY</span><h1>${data.title}</h1><p>${data.subtitle}</p></section><div class="academy-course"><div class="academy-course-art"><img src="assets/feature-01.webp" alt="LibTV 的第一门 AI 课" /></div><div class="academy-course-copy"><span class="public-eyebrow">官方课程</span><h2>${escapeHTML(data.course)}</h2><p>${escapeHTML(data.courseDescription)}</p><strong>¥39 起</strong><button data-public-action="login-required">立即购买</button></div></div><div class="public-tabs"><button class="selected" data-course-tab="square">课程广场</button><button data-course-tab="mine">我的课程</button></div><div class="tutorial-grid">${articles.map((article,index) => `<article class="tutorial-card"><img src="assets/tutorial-${String(index+1).padStart(2,'0')}.webp" alt="${escapeHTML(article.title)}" loading="lazy" /><div><small>阅读 ${Number(article.readingMinutes) || 0} min</small><h3>${escapeHTML(article.title)}</h3><p>${escapeHTML(article.summary || '')}</p><button data-tutorial-id="${escapeHTML(article.articleId)}">阅读教程 ↗</button></div></article>`).join('')}</div>`;
