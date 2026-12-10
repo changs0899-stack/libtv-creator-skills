@@ -29,6 +29,26 @@
       '查看作品': 'View work', '官方活动页 ↗': 'Official event ↗', '刷新': 'Refresh',
       '创建 TTS 任务': 'Create TTS task', '暂无任务': 'No tasks', '前端错误日志': 'Client errors',
       '技能中心': 'Skill center', '导入 SKILL.md': 'Import SKILL.md', '导出技能备份': 'Export skills',
+      'AI Editor 导入': 'Import AI Editor', 'AI Editor 导出': 'Export AI Editor',
+      '使用 Chrome / Edge 的目录授权读取当前会话中的视频、图片和音频；文件不会上传。': 'Authorize a folder in Chrome / Edge to read videos, images and audio for this session; files stay local.',
+      '保存机位': 'Save camera', '俯仰 Pitch': 'Pitch', '导出机位 JSON': 'Export camera JSON',
+      '本地 / NAS 素材读取': 'Local / NAS media access', '本地 Agent 连接': 'Local agent connection',
+      '本地保存 · 无需模型': 'Saved locally · no model required', '机位 Yaw': 'Camera yaw',
+      '检测本机 AI Editor 桥接与技能目录；官方插件授权和市场安装仍需 LibTV 账号。': 'Check the local AI Editor bridge and skill catalog; official plugin authorization and marketplace installation still require a LibTV account.',
+      '角色 A': 'Actor A', '角色 X': 'Actor X', '轻量机位预演': 'Lightweight camera previs',
+      '选择本地素材目录': 'Choose media folder', '重新检测': 'Check again', '镜头': 'Lens',
+      'AI Editor：未连接（文件导入/导出仍可用）': 'AI Editor: disconnected (file import/export still available)',
+      'AI Editor：需启动本地 server.app': 'AI Editor: start local server.app',
+      'AI Editor 导入': 'Import AI Editor', 'AI Editor 导出': 'Export AI Editor',
+      '使用 Chrome / Edge 的目录授权读取当前会话中的视频、图片和音频；文件不会上传。': 'Authorize a folder in Chrome / Edge to read videos, images and audio for this session; files stay local.',
+      '保存机位': 'Save camera', '俯仰 Pitch': 'Pitch', '导出机位 JSON': 'Export camera JSON',
+      '本地 / NAS 素材读取': 'Local / NAS media access', '本地 Agent 连接': 'Local agent connection',
+      '本地保存 · 无需模型': 'Saved locally · no model required', '机位 Yaw': 'Camera yaw',
+      '检测本机 AI Editor 桥接与技能目录；官方插件授权和市场安装仍需 LibTV 账号。': 'Check the local AI Editor bridge and skill catalog; official plugin authorization and marketplace installation still require a LibTV account.',
+      '角色 A': 'Actor A', '角色 X': 'Actor X', '轻量机位预演': 'Lightweight camera previs',
+      '选择本地素材目录': 'Choose media folder', '重新检测': 'Check again', '镜头': 'Lens',
+      'AI Editor：未连接（文件导入/导出仍可用）': 'AI Editor: disconnected (file import/export still available)',
+      'AI Editor：需启动本地 server.app': 'AI Editor: start local server.app',
     },
     th: {
       '创作': 'สร้าง', '项目': 'โปรเจกต์', '资产': 'ทรัพย์สิน', '插件': 'ปลั๊กอิน', '社区': 'ชุมชน', '任务中心': 'งาน', '一体化制作台': 'สตูดิโอ',
@@ -55,6 +75,16 @@
       '查看作品': 'ดูผลงาน', '官方活动页 ↗': 'กิจกรรมทางการ ↗', '刷新': 'รีเฟรช',
       '创建 TTS 任务': 'สร้างงาน TTS', '暂无任务': 'ยังไม่มีงาน', '前端错误日志': 'ข้อผิดพลาดฝั่งเว็บ',
       '技能中心': 'ศูนย์สกิล', '导入 SKILL.md': 'นำเข้า SKILL.md', '导出技能备份': 'ส่งออกข้อมูลสกิล',
+      'AI Editor 导入': 'นำเข้า AI Editor', 'AI Editor 导出': 'ส่งออก AI Editor',
+      '使用 Chrome / Edge 的目录授权读取当前会话中的视频、图片和音频；文件不会上传。': 'อนุญาตโฟลเดอร์ใน Chrome / Edge เพื่ออ่านวิดีโอ รูปภาพ และเสียงในเซสชันนี้ ไฟล์จะไม่ถูกอัปโหลด',
+      '保存机位': 'บันทึกมุมกล้อง', '俯仰 Pitch': 'พิตช์', '导出机位 JSON': 'ส่งออก JSON มุมกล้อง',
+      '本地 / NAS 素材读取': 'อ่านสื่อในเครื่อง / NAS', '本地 Agent 连接': 'การเชื่อมต่อเอเจนต์ในเครื่อง',
+      '本地保存 · 无需模型': 'บันทึกในเครื่อง · ไม่ต้องใช้โมเดล', '机位 Yaw': 'ยอว์กล้อง',
+      '检测本机 AI Editor 桥接与技能目录；官方插件授权和市场安装仍需 LibTV 账号。': 'ตรวจสอบบริดจ์ AI Editor และแคตตาล็อกสกิลในเครื่อง การอนุญาตปลั๊กอินทางการและการติดตั้งจากตลาดยังต้องใช้บัญชี LibTV',
+      '角色 A': 'นักแสดง A', '角色 X': 'ตำแหน่งนักแสดง X', '轻量机位预演': 'พรีวิวมุมกล้องแบบเบา',
+      '选择本地素材目录': 'เลือกโฟลเดอร์สื่อ', '重新检测': 'ตรวจอีกครั้ง', '镜头': 'เลนส์',
+      'AI Editor：未连接（文件导入/导出仍可用）': 'AI Editor: ไม่เชื่อมต่อ (ยังนำเข้า/ส่งออกไฟล์ได้)',
+      'AI Editor：需启动本地 server.app': 'AI Editor: โปรดเริ่ม server.app ในเครื่อง',
     },
   };
   const PLACEHOLDERS = {
@@ -78,6 +108,13 @@
   const CJK = /[㐀-鿿]/;
   const EDGE = /^([^\p{L}\p{N}「《“"(（]*)([\s\S]*?)([\s↗›»→…]*)$/u;
   const SEPARATORS = [' · ', '｜', ' | ', '丨'];
+  const REGEX = {
+    en: [[/^AI Editor：已连接 · (\d+) tools$/, 'AI Editor connected · $1 tools']],
+    th: [[/^AI Editor：已连接 · (\d+) tools$/, 'AI Editor เชื่อมต่อแล้ว · $1 เครื่องมือ']],
+  };
+  Object.entries(REGEX).forEach(([code, rules]) => {
+    PATTERNS[code] = [...(PATTERNS[code] || []), ...rules];
+  });
   const originals = new WeakMap();
   const attrOriginals = new WeakMap();
   let lang = localStorage.getItem('libtv-replica:lang') || 'zh';
