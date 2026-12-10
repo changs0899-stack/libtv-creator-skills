@@ -1931,7 +1931,11 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
     card.style.cursor = 'pointer';
     card.addEventListener('click', () => card.querySelector('[data-activity-id]')?.click());
   });
-  outlet.querySelectorAll('[data-tutorial-id]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy-article', true, null, button.dataset.tutorialId)));
+  outlet.querySelectorAll('[data-tutorial-id]').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); navigatePublicPage('academy-article', true, null, button.dataset.tutorialId); }));
+  outlet.querySelectorAll('.tutorial-card').forEach((card) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => card.querySelector('[data-tutorial-id]')?.click());
+  });
   outlet.querySelectorAll('[data-award-video]').forEach((button) => button.addEventListener('click', () => openVideoDialog(button.dataset.awardTitle, button.dataset.awardVideo, button.dataset.awardCover)));
   outlet.querySelector('[data-event-back]')?.addEventListener('click', () => navigatePublicPage('challenge'));
   outlet.querySelectorAll('[data-article-back]').forEach((button) => button.addEventListener('click', () => navigatePublicPage('academy', false, null, null, true)));
