@@ -138,6 +138,7 @@
       [/^跟练 (\d+)\/6$/, 'Practice $1/6'],
       [/^版本 (.+)$/, 'Version $1'],
       [/^下载 (.+) 版$/, 'Download $1'],
+      [/^(\d+) 个 · ([\d.]+) MB（IndexedDB）$/, '$1 items · $2 MB (IndexedDB)'],
     ],
     th: [
       [/^AI Editor：已连接 · (\d+) tools$/, 'AI Editor เชื่อมต่อแล้ว · $1 เครื่องมือ'],
@@ -145,6 +146,7 @@
       [/^跟练 (\d+)\/6$/, 'ฝึก $1/6'],
       [/^版本 (.+)$/, 'เวอร์ชัน $1'],
       [/^下载 (.+) 版$/, 'ดาวน์โหลด $1'],
+      [/^(\d+) 个 · ([\d.]+) MB（IndexedDB）$/, '$1 รายการ · $2 MB (IndexedDB)'],
     ],
   };
   Object.entries(REGEX).forEach(([code, rules]) => {
