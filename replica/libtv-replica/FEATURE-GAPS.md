@@ -71,6 +71,10 @@
 
 - 每镜新增硬切/淡入淡出，渲染计划和统一 JSON 保留 transition；FFmpeg 对时长 ≥0.6s 的片段添加 0.2s 首尾 fade。测试增至 53 项。
 
+## 2026-12-11 移动弹窗回归
+
+- 新增 `scripts/mobile_dialog_audit.py`：390px 下检查导演台、素材库和命令面板，三者均无越界元素，`docScrollWidth=390`，报告见 `mobile-audit/dialog-report.json`。
+
 ## 2026-12-11 移动端回归
 
 - 390px 审计覆盖首页、活动列表/详情、学院/文章、插件、桌面、移动、3D、版本更新共 10 个路由，全部 `scrollWidth=390`，无整页横向溢出；更新卡片横滑与 3D 网格裁切属于容器内行为。已更新截图和 responsive-report。

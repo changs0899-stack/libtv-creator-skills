@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-11T12:57:37.596787+00:00",
+  "viewport": "390x844",
+  "dialogs": {
+    "director": {
+      "docScrollWidth": 390,
+      "dialog": {
+        "x": 14,
+        "width": 362,
+        "scrollWidth": 360,
+        "clientWidth": 360
+      },
+      "offenders": []
+    },
+    "assets": {
+      "docScrollWidth": 390,
+      "dialog": {
+        "x": 9,
+        "width": 372,
+        "scrollWidth": 370,
+        "clientWidth": 370
+      },
+      "offenders": []
+    },
+    "command": {
+      "docScrollWidth": 390,
+      "dialog": {
+        "x": 9,
+        "width": 372,
+        "scrollWidth": 370,
+        "clientWidth": 370
+      },
+      "offenders": []
+    }
+  },
+  "ok": true
+}
