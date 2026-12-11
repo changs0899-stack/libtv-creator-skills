@@ -2435,7 +2435,7 @@ function setupAcademyTools(root) {
   const cards = [...grid.querySelectorAll('.tutorial-card')];
   cards.forEach((card, index) => {
     const article = articles[index] || {};
-    const haystack = [article.title, article.summary, ...(article.tags || [])].join(' ').toLowerCase();
+    const haystack = [article.title, article.summary, ...(article.tags || []), article.contentMd || ''].join(' ').toLowerCase();
     card.dataset.search = haystack;
     card.dataset.tags = (article.tags || []).join('|');
     if (readAcademyProgress()[article.articleId]?.done) {
