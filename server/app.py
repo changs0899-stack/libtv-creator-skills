@@ -458,6 +458,9 @@ class StudioHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
             return
+        if path == "/api/desktop/releases":
+            from .desktop import fetch_release_manifest
+            return self._json(200, fetch_release_manifest())
         if path == "/api/community/feed":
             from .community import fetch_feed_page
             query = parse_qs(urlparse(self.path).query)

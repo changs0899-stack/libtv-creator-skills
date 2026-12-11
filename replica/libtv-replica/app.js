@@ -2239,6 +2239,22 @@ function setupDesktopCenter(root) {
   const panel = document.createElement('section');
   panel.className = 'desktop-local-panel';
   panel.innerHTML = `<h2>本地 / NAS 素材读取</h2><p>使用 Chrome / Edge 的目录授权读取当前会话中的视频、图片和音频；文件不会上传。</p><button class="primary-action" data-pick-directory>选择本地素材目录</button><div class="desktop-file-list"></div>`;
+  const releasePanel = document.createElement('section');
+  releasePanel.className = 'desktop-release-panel';
+  root.appendChild(releasePanel);
+  const renderReleases = (manifest) => {
+    const targets = manifest?.targets || [];
+    releasePanel.innerHTML = `<h2>官方稳定版安装包</h2><p>版本 ${escapeHTML(targets[0]?.release?.version || '1.1.0')} · 直接从 LibTV 官方 CDN 下载；SHA-256 可用于校验安装包。</p><div class="desktop-release-grid">${targets.map((target) => {
+      const release = target.release || {};
+      const download = release.download || {};
+      const platform = target.platform === 'windows' ? 'Windows' : 'macOS';
+      const arch = target.architecture === 'arm64' ? 'Apple Silicon' : target.architecture === 'x64' ? (target.platform === 'windows' ? 'x64' : 'Intel') : target.architecture;
+      const mb = Number(download.sizeBytes || 0) / 1024 / 1024;
+      return `<article><strong>${platform} ${arch}</strong><span>v${escapeHTML(release.version || '')}${mb ? ` · ${mb.toFixed(0)} MB` : ''}</span><a class="primary-action" href="${escapeHTML(download.url || '')}" target="_blank" rel="noopener noreferrer">下载 ${platform} 版</a><details><summary>SHA-256</summary><code>${escapeHTML(download.sha256 || '')}</code></details></article>`;
+    }).join('')}</div>`;
+  };
+  renderReleases(window.LIBTV_DESKTOP_RELEASES);
+  fetch('/api/desktop/releases').then((response) => response.ok ? response.json() : null).then((manifest) => { if (manifest?.targets?.length) renderReleases(manifest); }).catch(() => {});
   root.appendChild(panel);
   panel.querySelector('[data-pick-directory]').addEventListener('click', async () => {
     if (!window.showDirectoryPicker) { showToast('当前浏览器不支持目录选择，请使用 Chrome 或 Edge。'); return; }

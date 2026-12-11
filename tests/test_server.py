@@ -34,6 +34,13 @@ class StudioServerTests(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode("utf-8"), e.headers.get("Content-Type", "")
 
+    def test_desktop_release_proxy(self):
+        from unittest.mock import patch
+        with patch("server.desktop.fetch_release_manifest", return_value={"targets": [{"platform": "windows"}]}):
+            status, body, _ = self.request("/api/desktop/releases")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["targets"][0]["platform"], "windows")
+
     def test_community_feed_proxy(self):
         from unittest.mock import patch
         with patch("server.community.fetch_feed_page", return_value={"page": 1, "items": [{"name": "Work"}]}):
