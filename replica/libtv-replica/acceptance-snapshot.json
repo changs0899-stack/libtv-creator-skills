@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-11T18:54:15.387659+00:00",
+  "publicContent": {
+    "communityFeedWorks": 524,
+    "activityRuleDocuments": 20,
+    "academyArticles": 15,
+    "skills": 16,
+    "desktopInstallers": 3
+  },
+  "localWorkflow": [
+    "projects/search/duplicate/version-restore",
+    "assets/indexeddb/search/batch-attach/task-artifact-save",
+    "tasks/filter/notifications/provider-registry",
+    "storyboard/review/camera/trim/speed/look/ken-burns/transition",
+    "ffmpeg/subtitles/narration-bgm/render-versions",
+    "ai-editor-file-roundtrip",
+    "publish-kit/metrics/csv/package"
+  ],
+  "externalPending": [
+    "LibTV OAuth/cloud account and official marketplace",
+    "payment, invoicing and order fulfillment",
+    "paid image/video providers or local model execution",
+    "content moderation provider",
+    "platform analytics OAuth and auto publishing",
+    "live AI Editor MCP state sync (file bridge available)"
+  ],
+  "ok": true
+}

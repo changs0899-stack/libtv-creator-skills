@@ -91,6 +91,10 @@
 
 - 新增 `Ctrl/Cmd+K` 全局命令面板，可搜索并跳转项目、素材、任务、技能、通知、历史、3D、插件、桌面、活动、学院和精选；实测 12 个命令及中文过滤。
 
+## 2026-12-12 验收快照
+
+- 新增 `scripts/acceptance_snapshot.py` 和 `acceptance-snapshot.json`：524 条 Feed、20 份活动规则、15 篇学院文章、16 个技能、3 个桌面安装包均达到预期；同时列出本地工作流范围和外部待开通项。
+
 ## 2026-12-12 AI Editor 往返
 
 - AI Editor 导出新增 durationSec、景别、运镜和 `libtvSettings`，保留入点、变速、转场、调色、Ken Burns、机位、审阅和媒体引用；顶层 metadata.libtv 保留字幕样式与音量。反向导入恢复这些字段，往返单元测试通过，全部 58 项测试通过。
