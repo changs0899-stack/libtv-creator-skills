@@ -94,6 +94,7 @@
 ## 2026-12-12 站点索引
 
 - 新增 `scripts/generate_sitemap.py`、`sitemap.xml` 和 `robots.txt`：共 43 个 URL，覆盖 8 个主路由、20 个活动和 15 篇学院文章；XML 解析校验通过。
+- 线上 Pages 实测：`/robots.txt` 200 `text/plain`，`/sitemap.xml` 200 `application/xml` 且包含 43 个 URL。
 
 ## 2026-12-12 路由 SEO
 
