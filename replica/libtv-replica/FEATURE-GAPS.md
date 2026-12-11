@@ -91,6 +91,10 @@
 
 - 新增 `Ctrl/Cmd+K` 全局命令面板，可搜索并跳转项目、素材、任务、技能、通知、历史、3D、插件、桌面、活动、学院和精选；实测 12 个命令及中文过滤。
 
+## 2026-12-12 可访问性
+
+- 增加全局 `:focus-visible` 青色焦点环；`prefers-reduced-motion: reduce` 下关闭平滑滚动并将动画/过渡降至 0.01ms。实测系统减少动画时 `scroll-behavior=auto`。
+
 ## 2026-12-12 站点图标
 
 - 新增品牌 SVG favicon 并接入全部路由；本地请求返回 200 `image/svg+xml`。
