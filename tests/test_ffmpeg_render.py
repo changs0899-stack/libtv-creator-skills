@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from server.ffmpeg_render import segment_command
+from server.ffmpeg_render import segment_command, subtitle_filter
 from server.render import build_render_plan
 
 
@@ -18,6 +18,12 @@ class FFmpegCommandTests(unittest.TestCase):
         self.assertIn("libx264", cmd)
         self.assertIn("yuv420p", cmd)
         self.assertEqual(cmd[-1], "out.mp4")
+
+    def test_subtitle_style_filter(self):
+        text = subtitle_filter({"subtitleStyle": {"fontSize": 28, "position": "top", "outline": 3}})
+        self.assertIn("FontSize=28", text)
+        self.assertIn("Alignment=8", text)
+        self.assertIn("Outline=3", text)
 
     def test_color_look_filter(self):
         shot = {"kind": "image", "localPath": "a.png", "durationSec": 3, "look": "cinematic",

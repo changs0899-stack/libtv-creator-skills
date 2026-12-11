@@ -86,6 +86,16 @@ def audio_mix_command(ffmpeg: str, video: Path, tracks: list[dict], duration: fl
     return command
 
 
+def subtitle_filter(project: dict) -> str:
+    style = project.get("subtitleStyle") or {}
+    size = max(12, min(56, int(style.get("fontSize") or 20)))
+    alignment = 8 if style.get("position") == "top" else 2
+    outline = max(0, min(6, int(style.get("outline") or 2)))
+    margin = 36 if alignment == 2 else 24
+    return (f"subtitles=subtitles.srt:force_style='FontSize={size},Alignment={alignment},"
+            f"Outline={outline},MarginV={margin}'")
+
+
 def render_project(project: dict, artifacts_dir: Path, work_dir: Path, output_path: Path,
                    ffmpeg_path: str = "", allow_unapproved: bool = False) -> dict:
     plan = build_render_plan(project, artifacts_dir)
@@ -119,7 +129,7 @@ def render_project(project: dict, artifacts_dir: Path, work_dir: Path, output_pa
         (work_dir / "subtitles.srt").write_text(srt, encoding="utf-8")
         subtitled = work_dir / "subtitled.mp4"
         run_command([
-            ffmpeg, "-y", "-i", current, "-vf", "subtitles=subtitles.srt",
+            ffmpeg, "-y", "-i", current, "-vf", subtitle_filter(project),
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(subtitled),
         ], cwd=work_dir)
