@@ -2106,6 +2106,20 @@ function renderAcademyArticle(articleId) {
     </article>`;
 }
 
+function updatePageMeta(title, description) {
+  const fullTitle = title && !String(title).startsWith('LibTV') ? `${title} · LibTV` : (title || 'LibTV - 专业视频创作工具');
+  document.title = fullTitle;
+  const set = (selector, attribute, value) => {
+    const element = document.querySelector(selector);
+    if (element && value) element.setAttribute(attribute, value);
+  };
+  set('meta[name="description"]', 'content', description);
+  set('meta[property="og:title"]', 'content', fullTitle);
+  set('meta[property="og:description"]', 'content', description);
+  set('meta[name="twitter:title"]', 'content', fullTitle);
+  set('meta[name="twitter:description"]', 'content', description);
+}
+
 function navigatePublicPage(page, push = true, activityId = null, academyArticleId = null, replace = false) {
   const routes = { home: '/', activity: '/activity', academy: '/academy', challenge: '/activity', plugin: '/plugin', plugins: '/plugin', desktop: '/desktop', mobile: '/mobile', updates: '/feature-updates', 'feature-updates': '/feature-updates', '3d': '/3d-box', '3d-box': '/3d-box' };
   const canonical = page === 'challenge' ? 'activity' : page === 'plugins' ? 'plugin' : page === 'updates' ? 'feature-updates' : page === '3d' ? '3d-box' : page;
@@ -2122,9 +2136,21 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   outlet.hidden = home;
   document.querySelector('#launch-overlay')?.classList.add('dismissed');
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === canonical || ((canonical === 'activity' || canonical === 'activity-detail') && button.dataset.view === 'challenge') || (canonical === 'academy-article' && button.dataset.view === 'academy') || (canonical === 'plugin' && button.dataset.view === 'plugins')));
-  if (home) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (home) { updatePageMeta('LibTV - 专业视频创作工具', 'LibTV 公开页面与一体化 AI 影视制作工作台复刻：活动、学院、精选、分镜、素材、任务和本地渲染。'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const pageData = publicPages[canonical] || publicPages.home;
   outlet.innerHTML = canonical === 'activity-detail' ? renderActivityDetail(activityId) : canonical === 'academy-article' ? renderAcademyArticle(academyArticleId) : renderPublicPage(canonical, pageData);
+  let metaTitle = pageData?.title || 'LibTV';
+  let metaDescription = pageData?.subtitle || 'LibTV 公开活动与创作内容。';
+  if (canonical === 'activity-detail') {
+    const activityIndex = activityIds.indexOf(Number(activityId));
+    metaTitle = publicPages.activity.cards[activityIndex]?.[0] || '活动详情';
+    metaDescription = publicPages.activity.cards[activityIndex]?.[2] || 'LibTV 活动规则、作品与获奖信息。';
+  } else if (canonical === 'academy-article') {
+    const article = window.LIBTV_ACADEMY_ARTICLES?.find((item) => item.articleId === academyArticleId);
+    metaTitle = article?.title || '学院教程';
+    metaDescription = article?.summary || 'LibTV 公开学院教程。';
+  }
+  updatePageMeta(metaTitle, metaDescription);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   outlet.querySelectorAll('[data-public-action="login-required"]').forEach((button) => button.addEventListener('click', openLogin));
   outlet.querySelectorAll('[data-public-action="download-not-installed"]').forEach((button) => button.addEventListener('click', () => showToast('本地复刻不提供原站安装包下载。')));
