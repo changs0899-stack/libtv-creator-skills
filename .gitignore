@@ -14,6 +14,7 @@ token.json
 server/data/
 *secret*
 *credential*
+!scripts/scan_public_secrets.py
 
 # Generated media stays out of the code repository.
 *.mp4
