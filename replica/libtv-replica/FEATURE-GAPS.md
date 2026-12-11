@@ -91,6 +91,10 @@
 
 - 新增 `Ctrl/Cmd+K` 全局命令面板，可搜索并跳转项目、素材、任务、技能、通知、历史、3D、插件、桌面、活动、学院和精选；实测 12 个命令及中文过滤。
 
+## 2026-12-12 站点索引
+
+- 新增 `scripts/generate_sitemap.py`、`sitemap.xml` 和 `robots.txt`：共 43 个 URL，覆盖 8 个主路由、20 个活动和 15 篇学院文章；XML 解析校验通过。
+
 ## 2026-12-12 路由 SEO
 
 - 新增 description、Open Graph、Twitter 卡片及路由动态标题；活动详情和学院文章使用各自标题/摘要，首页恢复默认值。修复详情页 pageData 为空导致的初始化异常，`/activity/77` 标题实测正确且无 pageerror。
