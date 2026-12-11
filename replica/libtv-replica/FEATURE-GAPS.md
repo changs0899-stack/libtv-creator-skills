@@ -111,7 +111,7 @@
 
 ## 2026-12-12 分享卡片
 
-- 增加默认 `og:image` 与 `twitter:image`，使用公开活动封面；图片请求返回 200 `image/webp`。
+- 增加默认 `og:image` 与 `twitter:image`，使用公开活动封面；图片请求返回 200 `image/webp`。活动详情使用对应 campaign 封面，学院文章使用文章 cover，返回首页恢复默认图；实测 `/activity/77` 指向 `campaign-03.webp`。
 
 ## 2026-12-12 无效深链
 
