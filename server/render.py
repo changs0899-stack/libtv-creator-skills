@@ -64,10 +64,14 @@ def audio_tracks(project: dict) -> list[dict]:
     narration = project.get("narrationUrl") or project.get("audioUrl") or ""
     if narration:
         tracks.append({"role": "narration", "url": narration,
-                       "volume": float(project.get("narrationVolume") or project.get("audioVolume") or 1.0)})
+                       "volume": float(project.get("narrationVolume") or project.get("audioVolume") or 1.0),
+                       "fadeIn": float(project.get("narrationFadeIn") or 0),
+                       "fadeOut": float(project.get("narrationFadeOut") or 0)})
     if project.get("soundtrackUrl"):
         tracks.append({"role": "bgm", "url": project["soundtrackUrl"],
-                       "volume": float(project.get("bgmVolume") or 0.35)})
+                       "volume": float(project.get("bgmVolume") or project.get("musicVolume") or 0.35),
+                       "fadeIn": float(project.get("musicFadeIn") or 0),
+                       "fadeOut": float(project.get("musicFadeOut") or 0)})
     return tracks
 
 

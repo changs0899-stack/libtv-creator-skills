@@ -130,7 +130,8 @@ def export_project(unified_path: str | Path, out_dir: str | Path) -> dict:
 
     source_metadata = project.get("metadata") or {}
     libtv_metadata = {}
-    for key in ("subtitleStyle", "narrationVolume", "musicVolume", "audioUrl"):
+    for key in ("subtitleStyle", "narrationVolume", "musicVolume", "audioUrl",
+                "narrationFadeIn", "narrationFadeOut", "musicFadeIn", "musicFadeOut"):
         value = project.get(key, source_metadata.get(key))
         if value is not None:
             libtv_metadata[key] = value

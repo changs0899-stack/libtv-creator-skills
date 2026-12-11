@@ -91,8 +91,15 @@ def audio_mix_command(ffmpeg: str, video: Path, tracks: list[dict], duration: fl
     labels = {}
     for i, track in enumerate(tracks, start=1):
         label = f"a{i}"
+        fade_filters = []
+        if float(track.get("fadeIn") or 0) > 0:
+            fade_filters.append(f"afade=t=in:st=0:d={float(track['fadeIn']):.3f}")
+        if float(track.get("fadeOut") or 0) > 0:
+            fade_start = max(0.0, duration - float(track["fadeOut"]))
+            fade_filters.append(f"afade=t=out:st={fade_start:.3f}:d={float(track['fadeOut']):.3f}")
+        fades = ("," + ",".join(fade_filters)) if fade_filters else ""
         parts.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,"
-                     f"volume={track['volume']},apad,atrim=0:{duration}[{label}]")
+                     f"volume={track['volume']}{fades},apad,atrim=0:{duration}[{label}]")
         labels[track["role"]] = label
     if "narration" in labels and "bgm" in labels:
         parts.append(f"[{labels['narration']}]asplit=2[nar][key]")

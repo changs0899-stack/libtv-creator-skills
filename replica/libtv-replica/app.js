@@ -259,7 +259,9 @@ function toUnifiedProject(project) {
       fps: 30, recipe: 'local_ffmpeg',
     },
     skillsUsed: ['libtv-ai-video', 'storyboard-prompt-builder', 'batch-storyboard-video', 'continuity-refilm'],
-    metadata: { source: 'libtv-replica', createdAt: project.createdAt, updatedAt: project.updatedAt, audioUrl: project.audioUrl || '', subtitleStyle: project.subtitleStyle || {}, narrationVolume: project.narrationVolume ?? 1, musicVolume: project.musicVolume ?? 0.25 },
+    metadata: { source: 'libtv-replica', createdAt: project.createdAt, updatedAt: project.updatedAt, audioUrl: project.audioUrl || '', subtitleStyle: project.subtitleStyle || {}, narrationVolume: project.narrationVolume ?? 1, musicVolume: project.musicVolume ?? 0.25,
+      narrationFadeIn: project.narrationFadeIn ?? 0, narrationFadeOut: project.narrationFadeOut ?? 0,
+      musicFadeIn: project.musicFadeIn ?? 0, musicFadeOut: project.musicFadeOut ?? 0 },
   };
 }
 
@@ -581,7 +583,7 @@ function openProject(id) {
       <label class="field-label">创作描述<textarea name="prompt" rows="5" placeholder="写下创作想法">${escapeHTML(project.prompt)}</textarea></label>
       <label class="field-label">旁白地址<span class="inline-upload"><input name="audioUrl" value="${escapeHTML(project.narrationUrl || project.audioUrl || '')}" placeholder="/api/artifacts/narration.wav" /><button class="secondary-action" type="button" data-upload-audio="audioUrl">上传</button></span></label>
       <label class="field-label">BGM 地址（自动压低于旁白）<span class="inline-upload"><input name="soundtrackUrl" value="${escapeHTML(project.soundtrackUrl || '')}" placeholder="/api/artifacts/bgm.mp3" /><button class="secondary-action" type="button" data-upload-audio="soundtrackUrl">上传</button></span></label>
-      <div class="project-volume-settings"><label class="field-label">旁白音量<input name="narrationVolume" type="number" min="0" max="2" step="0.1" value="${Number(project.narrationVolume) || 1}" /></label><label class="field-label">BGM 音量<input name="musicVolume" type="number" min="0" max="1" step="0.05" value="${Number(project.musicVolume) || 0.25}" /></label></div>
+      <div class="project-volume-settings"><label class="field-label">旁白音量<input name="narrationVolume" type="number" min="0" max="2" step="0.1" value="${Number(project.narrationVolume) || 1}" /></label><label class="field-label">BGM 音量<input name="musicVolume" type="number" min="0" max="1" step="0.05" value="${Number(project.musicVolume) || 0.25}" /></label><label class="field-label">旁白淡入（秒）<input name="narrationFadeIn" type="number" min="0" max="10" step="0.1" value="${Number(project.narrationFadeIn) || 0}" /></label><label class="field-label">旁白淡出（秒）<input name="narrationFadeOut" type="number" min="0" max="10" step="0.1" value="${Number(project.narrationFadeOut) || 0}" /></label><label class="field-label">BGM 淡入（秒）<input name="musicFadeIn" type="number" min="0" max="10" step="0.1" value="${Number(project.musicFadeIn) || 0}" /></label><label class="field-label">BGM 淡出（秒）<input name="musicFadeOut" type="number" min="0" max="10" step="0.1" value="${Number(project.musicFadeOut) || 0}" /></label></div>
       <label class="field-label">画幅比例<select name="aspectRatio"><option value="9:16" ${project.aspectRatio === '9:16' ? 'selected' : ''}>9:16 · 竖屏短视频</option><option value="16:9" ${project.aspectRatio === '16:9' ? 'selected' : ''}>16:9 · 横屏视频</option><option value="1:1" ${project.aspectRatio === '1:1' ? 'selected' : ''}>1:1 · 方形画面</option><option value="4:5" ${project.aspectRatio === '4:5' ? 'selected' : ''}>4:5 · 竖版海报</option></select></label>
       <div class="project-subtitle-settings"><label class="field-label">字幕位置<select name="subtitlePosition"><option value="bottom" ${(project.subtitleStyle?.position || 'bottom') === 'bottom' ? 'selected' : ''}>底部</option><option value="top" ${project.subtitleStyle?.position === 'top' ? 'selected' : ''}>顶部</option></select></label><label class="field-label">字幕字号<input name="subtitleSize" type="number" min="12" max="56" value="${Number(project.subtitleStyle?.fontSize) || 20}" /></label><label class="field-label">描边粗细<input name="subtitleOutline" type="number" min="0" max="6" value="${Number(project.subtitleStyle?.outline) || 2}" /></label></div>
       <div class="project-facts"><span>模式：${project.mode === 'chat' ? '对话创作' : '画布创作'}</span><span>模型：${escapeHTML(project.model)}</span><span>镜头：${project.storyboard?.length || 0}</span><span>状态：${escapeHTML(project.status)}</span></div>
@@ -589,9 +591,12 @@ function openProject(id) {
       <div class="dialog-actions spread"><button class="danger-action" type="button" data-delete-project="${escapeHTML(project.id)}">删除项目</button><div><button class="secondary-action" type="button" data-project-versions>版本历史</button><button class="secondary-action" type="button" data-ai-export>AI Editor 导出</button><button class="secondary-action" type="button" data-delivery="${escapeHTML(project.id)}">交付检查</button><button class="secondary-action" type="button" data-publish-kit="${escapeHTML(project.id)}">发布包</button><button class="secondary-action" type="button" data-export-unified>导出 project.json</button><button class="secondary-action" type="button" data-load-project="${escapeHTML(project.id)}">载入创作区</button><button class="primary-action" type="submit">保存</button></div></div>
     </form>`, () => {
     const form = dialogContent.querySelector('[data-project-form]');
-    form.querySelectorAll('[name="narrationVolume"],[name="musicVolume"]').forEach((field) => field.addEventListener('change', () => {
+    form.querySelectorAll('[name="narrationVolume"],[name="musicVolume"],[name="narrationFadeIn"],[name="narrationFadeOut"],[name="musicFadeIn"],[name="musicFadeOut"]').forEach((field) => field.addEventListener('change', () => {
       project.narrationVolume = Math.min(2, Math.max(0, Number(form.elements.narrationVolume.value) || 1));
       project.musicVolume = Math.min(1, Math.max(0, Number(form.elements.musicVolume.value) || 0.25));
+      ['narrationFadeIn', 'narrationFadeOut', 'musicFadeIn', 'musicFadeOut'].forEach((key) => {
+        project[key] = Math.min(10, Math.max(0, Number(form.elements[key].value) || 0));
+      });
       project.updatedAt = new Date().toISOString();
       saveProjects();
     }));
@@ -837,6 +842,8 @@ function unifiedToLocalProject(data) {
     subtitleStyle: data.metadata?.subtitleStyle || data.subtitleStyle || {},
     narrationVolume: Number(data.metadata?.narrationVolume ?? data.narrationVolume ?? 1),
     musicVolume: Number(data.metadata?.musicVolume ?? data.musicVolume ?? 0.25),
+    narrationFadeIn: Number(data.metadata?.narrationFadeIn ?? 0), narrationFadeOut: Number(data.metadata?.narrationFadeOut ?? 0),
+    musicFadeIn: Number(data.metadata?.musicFadeIn ?? 0), musicFadeOut: Number(data.metadata?.musicFadeOut ?? 0),
     storyboard: (data.shots || []).map((shot, index) => ({
       id: shot.id || newId(), scene: shot.sceneId || `段落 ${index + 1}`,
       visual: shot.visual || shot.imagePrompt || '', shotSize: shot.shotSize || '',

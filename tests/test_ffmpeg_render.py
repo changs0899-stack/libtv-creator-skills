@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from server.ffmpeg_render import segment_command, subtitle_filter
+from server.ffmpeg_render import audio_mix_command, segment_command, subtitle_filter
 from server.render import build_render_plan
 
 
@@ -27,6 +27,13 @@ class FFmpegCommandTests(unittest.TestCase):
         self.assertIn("zoompan=", vf)
         self.assertIn("d=60", vf)
         self.assertNotIn("-loop", cmd)
+
+    def test_audio_fade_filters(self):
+        tracks = [{"role": "narration", "localPath": "a.wav", "volume": 1.0, "fadeIn": 0.2, "fadeOut": 0.3}]
+        cmd = audio_mix_command("ffmpeg", Path("video.mp4"), tracks, 3.0, Path("out.mp4"))
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertIn("afade=t=in:st=0:d=0.200", graph)
+        self.assertIn("afade=t=out:st=2.700:d=0.300", graph)
 
     def test_subtitle_style_filter(self):
         text = subtitle_filter({"subtitleStyle": {"fontSize": 28, "position": "top", "outline": 3}})
