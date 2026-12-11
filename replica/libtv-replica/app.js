@@ -1698,10 +1698,21 @@ function openAuthorWorks(author) {
   showDialog(`作者 · ${author}`, `
     <div class="author-panel">
       <div class="author-profile"><span class="author-avatar">${escapeHTML(author.slice(0, 1))}</span><div><h3>${escapeHTML(author)}</h3><p>${list.length} 个公开作品 · ${totalLikes.toLocaleString()} 点赞</p></div></div>
-      <div class="author-grid">${list.slice(0, 12).map((work) => `
-        <article><img src="${escapeHTML(work.image)}" alt="${escapeHTML(work.title)}" loading="lazy" /><h4>${escapeHTML(work.title)}</h4><span>${Number(work.likes).toLocaleString()} 点赞</span><button data-author-work="${escapeHTML(work.title)}">查看作品</button></article>`).join('')}</div>
-      ${list.length > 12 ? `<p class="author-more">另有 ${list.length - 12} 个作品，可在精选搜索中查看。</p>` : ''}
+      <input class="academy-search author-work-search" type="search" placeholder="搜索作者作品" aria-label="搜索作者作品" />
+      <div class="author-grid">${list.map((work) => `
+        <article data-author-search="${escapeHTML(`${work.title} ${(work.tags || []).join(' ')} ${work.summary || ''}`.toLowerCase())}"><img src="${escapeHTML(work.image)}" alt="${escapeHTML(work.title)}" loading="lazy" /><h4>${escapeHTML(work.title)}</h4><span>${Number(work.likes).toLocaleString()} 点赞</span><button data-author-work="${escapeHTML(work.title)}">查看作品</button></article>`).join('')}</div>
+      <div class="academy-empty author-empty" hidden>没有匹配的作品。</div>
     </div>`, () => {
+    const search = dialogContent.querySelector('.author-work-search');
+    search?.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      dialogContent.querySelectorAll('[data-author-search]').forEach((card) => {
+        card.hidden = Boolean(query) && !card.dataset.authorSearch.includes(query);
+        if (!card.hidden) visible += 1;
+      });
+      dialogContent.querySelector('.author-empty').hidden = visible > 0;
+    });
     dialogContent.querySelectorAll('[data-author-work]').forEach((button) => button.addEventListener('click', () => openWorkDetails(button.dataset.authorWork)));
   });
 }
