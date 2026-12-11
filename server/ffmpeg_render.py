@@ -22,6 +22,8 @@ def segment_command(ffmpeg: str, shot: dict, output: Path, fps: int) -> list[str
     source = shot["localPath"]
     video_filter = shot["videoFilter"]
     duration = float(shot["durationSec"])
+    if shot["kind"] == "video" and abs(float(shot.get("speed") or 1.0) - 1.0) > 0.001:
+        video_filter += f",setpts=PTS/{float(shot['speed']):.3f}"
     if shot.get("transition") == "fade" and duration >= 0.6:
         fade_out_start = max(0.0, duration - 0.2)
         video_filter += f",fade=t=in:st=0:d=0.2,fade=t=out:st={fade_out_start}:d=0.2"

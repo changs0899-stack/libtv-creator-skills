@@ -224,6 +224,7 @@ function toUnifiedProject(project) {
     durationSec: Math.min(30, Math.max(0.5, Number(shot.seconds) || 3)),
     trimStart: Math.max(0, Number(shot.trimStart) || 0),
     transition: shot.transition || 'cut',
+    speed: Math.min(4, Math.max(0.25, Number(shot.speed) || 1)),
     shotSize: shot.shotSize || '',
     cameraMove: shot.movement || '',
     visual: shot.visual || '',
@@ -793,9 +794,9 @@ function csvCell(value) {
 }
 
 function projectToCSV(project) {
-  const header = ['shot', 'scene', 'durationSec', 'trimStart', 'transition', 'shotSize', 'cameraMove', 'visual', 'dialogueOrNote', 'imagePrompt', 'videoPrompt', 'status', 'cameraLens', 'cameraYaw', 'cameraPitch'];
+  const header = ['shot', 'scene', 'durationSec', 'trimStart', 'speed', 'transition', 'shotSize', 'cameraMove', 'visual', 'dialogueOrNote', 'imagePrompt', 'videoPrompt', 'status', 'cameraLens', 'cameraYaw', 'cameraPitch'];
   const rows = (project.storyboard || []).map((shot, index) => [
-    index + 1, shot.scene || '', shot.seconds || 3, shot.trimStart || 0, shot.transition || 'cut', shot.shotSize || '', shot.movement || '',
+    index + 1, shot.scene || '', shot.seconds || 3, shot.trimStart || 0, shot.speed || 1, shot.transition || 'cut', shot.shotSize || '', shot.movement || '',
     shot.visual || '', shot.note || '', shot.imagePrompt || shot.visual || '',
     shot.videoPrompt || '', shot.reviewStatus || shot.status || 'draft',
     shot.cameraPreset?.lens || '', shot.cameraPreset?.yaw ?? '', shot.cameraPreset?.pitch ?? '',
@@ -819,6 +820,7 @@ function unifiedToLocalProject(data) {
       movement: shot.cameraMove || '', seconds: Number(shot.durationSec) || 3,
       trimStart: Number(shot.trimStart) || 0,
       transition: shot.transition || 'cut',
+      speed: Math.min(4, Math.max(0.25, Number(shot.speed) || 1)),
       cameraPreset: shot.cameraPreset || null,
       note: shot.sfx || '', imagePrompt: shot.imagePrompt || '', videoPrompt: shot.videoPrompt || '',
       generatedImage: shot.generatedImage || '', imageUrl: shot.imageUrl || shot.generatedImage || '',
@@ -954,7 +956,7 @@ function openDirectorBoard(id) {
         <label class="field-label">画面描述<textarea data-shot-index="${index}" data-shot-field="visual" rows="3" placeholder="主体、动作、环境、光线">${escapeHTML(shot.visual || '')}</textarea></label>
         <div class="shot-specs"><label class="field-label">素材入点（秒）<input data-shot-index="${index}" data-shot-field="trimStart" type="number" min="0" step="0.1" value="${Number(shot.trimStart) || 0}" /></label><label class="field-label">景别<select data-shot-index="${index}" data-shot-field="shotSize">${['大远景', '远景', '全景', '中景', '近景', '特写'].map((option) => `<option ${shot.shotSize === option ? 'selected' : ''}>${option}</option>`).join('')}</select></label><label class="field-label">时长（秒）<input data-shot-index="${index}" data-shot-field="seconds" type="number" min="1" max="30" value="${Math.min(30, Math.max(1, Number(shot.seconds) || 1))}" /></label></div>
         <label class="field-label">运镜<input data-shot-index="${index}" data-shot-field="movement" maxlength="80" value="${escapeHTML(shot.movement || '')}" placeholder="固定、推近、跟拍…" /></label>
-        <label class="field-label">转场<select data-shot-index="${index}" data-shot-field="transition"><option value="cut" ${(shot.transition || 'cut') === 'cut' ? 'selected' : ''}>硬切</option><option value="fade" ${shot.transition === 'fade' ? 'selected' : ''}>淡入淡出</option></select></label>
+        <label class="field-label">速度<input data-shot-index="${index}" data-shot-field="speed" type="number" min="0.25" max="4" step="0.25" value="${Number(shot.speed) || 1}" /></label><label class="field-label">转场<select data-shot-index="${index}" data-shot-field="transition"><option value="cut" ${(shot.transition || 'cut') === 'cut' ? 'selected' : ''}>硬切</option><option value="fade" ${shot.transition === 'fade' ? 'selected' : ''}>淡入淡出</option></select></label>
         <button class="secondary-action shot-camera-apply" type="button" data-apply-camera="${index}">${shot.cameraPreset ? `3D 已关联 · ${escapeHTML(shot.cameraPreset.lens)} · 点击更换` : '应用 3D 机位'}</button>
         <label class="field-label">参考素材<select data-shot-index="${index}" data-shot-field="assetId"><option value="">不关联素材</option>${shot.assetId && !attachedAssets.some((asset) => asset.id === shot.assetId) ? '<option value="" disabled>原素材不在此浏览器</option>' : ''}${assetOptions.replace(`value="${escapeHTML(shot.assetId || '')}"`, `value="${escapeHTML(shot.assetId || '')}" selected`)}</select></label>
         <label class="field-label">台词 / 旁白 / 字幕<input data-shot-index="${index}" data-shot-field="note" maxlength="160" value="${escapeHTML(shot.note || '')}" placeholder="填写后可导出 SRT；也可写制作备注" /></label>
@@ -978,7 +980,7 @@ function openDirectorBoard(id) {
       field.addEventListener('input', () => {
         const index = Number(field.dataset.shotIndex);
         const name = field.dataset.shotField;
-        project.storyboard[index][name] = name === 'seconds' ? Math.min(30, Math.max(1, Number(field.value) || 1)) : name === 'trimStart' ? Math.max(0, Number(field.value) || 0) : field.value;
+        project.storyboard[index][name] = name === 'seconds' ? Math.min(30, Math.max(1, Number(field.value) || 1)) : name === 'trimStart' ? Math.max(0, Number(field.value) || 0) : name === 'speed' ? Math.min(4, Math.max(0.25, Number(field.value) || 1)) : field.value;
         if (name === 'seconds') {
           field.value = String(project.storyboard[index].seconds);
           field.closest('.shot-card').querySelector('.shot-card-title span').textContent = `${project.storyboard[index].seconds} 秒`;

@@ -92,6 +92,7 @@ def build_render_plan(project: dict, artifacts_dir: Path, fps: int = 30) -> dict
             "durationSec": duration,
             "trimStart": max(0.0, float(shot.get("trimStart") or 0)),
             "transition": shot.get("transition") or "cut",
+            "speed": max(0.25, min(4.0, float(shot.get("speed") or 1.0))),
             "approved": shot.get("reviewStatus") == "approved",
             "reviewStatus": shot.get("reviewStatus") or "draft",
             "output": f"segments/shot-{index:03d}.mp4",
