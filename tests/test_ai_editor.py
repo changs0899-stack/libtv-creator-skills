@@ -21,7 +21,12 @@ class AIEditorExportTests(unittest.TestCase):
                     "visual": "Ming opens the door", "imagePrompt": "door scene",
                     "videoPrompt": "slow push", "referenceIds": ["c1"],
                     "dialogue": [{"speaker": "Ming", "text": "Hello"}],
+                    "trimStart": 2.5, "transition": "fade", "speed": 1.5,
+                    "look": "cinematic", "kenBurns": "zoom_in",
+                    "cameraPreset": {"lens": "35mm", "yaw": 25},
+                    "reviewStatus": "approved",
                 }],
+                "metadata": {"subtitleStyle": {"fontSize": 24, "position": "top"}, "musicVolume": 0.2},
             }
             src = root / "project.json"
             src.write_text(json.dumps(unified), encoding="utf-8")
@@ -38,6 +43,16 @@ class AIEditorExportTests(unittest.TestCase):
             self.assertEqual(roundtrip["title"], "Test Film")
             self.assertEqual(len(roundtrip["shots"]), 1)
             self.assertIn("door scene", roundtrip["shots"][0]["imagePrompt"])
+            shot = roundtrip["shots"][0]
+            self.assertEqual(shot["trimStart"], 2.5)
+            self.assertEqual(shot["transition"], "fade")
+            self.assertEqual(shot["speed"], 1.5)
+            self.assertEqual(shot["look"], "cinematic")
+            self.assertEqual(shot["kenBurns"], "zoom_in")
+            self.assertEqual(shot["cameraPreset"]["lens"], "35mm")
+            self.assertEqual(shot["reviewStatus"], "approved")
+            self.assertEqual(roundtrip["metadata"]["subtitleStyle"]["fontSize"], 24)
+            self.assertEqual(roundtrip["metadata"]["musicVolume"], 0.2)
 
 
 if __name__ == "__main__":

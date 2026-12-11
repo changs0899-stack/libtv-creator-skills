@@ -15,19 +15,31 @@ def from_editor_project(data: dict) -> dict:
     """Convert AI Editor v2 project.json back to the unified contract."""
     bible = data.get("storyBible") or {}
     shots = []
+    editor_metadata = ((data.get("metadata") or {}).get("libtv") or {})
     for record in (data.get("projectHub") or {}).get("shotPrompts") or []:
         index = int(record.get("shot") or len(shots) + 1)
         dialogue = record.get("voiceoverText") or ""
+        settings = record.get("libtvSettings") or {}
         shots.append({
             "id": f"ai-editor-{index}", "index": index,
-            "durationSec": float(record.get("durationSec") or 3),
+            "durationSec": float(settings.get("durationSec") or record.get("durationSec") or 3),
             "shotSize": record.get("cameraAngle") or "",
             "cameraMove": record.get("cameraMovement") or record.get("motionPrompt") or "",
             "visual": record.get("description") or "",
             "imagePrompt": record.get("prompt") or "",
             "videoPrompt": record.get("motionPrompt") or "",
             "dialogue": [{"text": dialogue}] if dialogue else [],
-            "sfx": dialogue, "status": "draft",
+            "sfx": dialogue, "status": settings.get("reviewStatus") or "draft",
+            "reviewStatus": settings.get("reviewStatus") or "draft",
+            "reviewNote": settings.get("reviewNote") or "",
+            "trimStart": settings.get("trimStart") or 0,
+            "transition": settings.get("transition") or "cut",
+            "speed": settings.get("speed") or 1,
+            "look": settings.get("look") or "none",
+            "kenBurns": settings.get("kenBurns") or "none",
+            "cameraPreset": settings.get("cameraPreset"),
+            "generatedImage": settings.get("generatedImage") or "",
+            "generatedVideo": settings.get("generatedVideo") or "",
             "referenceIds": record.get("characters") or [],
             "assetIds": [],
         })
@@ -45,7 +57,7 @@ def from_editor_project(data: dict) -> dict:
         "locations": [], "props": [], "shots": shots,
         "assets": [], "generationJobs": [], "timeline": {"tracks": [], "fps": 30},
         "export": {"recipe": "ai_editor", "fps": 30},
-        "metadata": {"source": "ai-editor-v2", "savedAt": data.get("savedAt")},
+        "metadata": {"source": "ai-editor-v2", "savedAt": data.get("savedAt"), **editor_metadata},
     }
 
 
@@ -86,6 +98,10 @@ def export_project(unified_path: str | Path, out_dir: str | Path) -> dict:
         visual = shot.get("visual") or shot.get("imagePrompt") or ""
         prompt = shot.get("imagePrompt") or visual
         motion = shot.get("videoPrompt") or ""
+        settings = {key: shot[key] for key in (
+            "durationSec", "trimStart", "transition", "speed", "look", "kenBurns",
+            "cameraPreset", "reviewStatus", "reviewNote", "generatedImage", "generatedVideo",
+        ) if key in shot}
         shot_records.append({
             "shot": int(shot.get("index") or len(shot_records) + 1),
             "prompt": prompt,
@@ -94,6 +110,10 @@ def export_project(unified_path: str | Path, out_dir: str | Path) -> dict:
             "environment": environment,
             "motionPrompt": motion,
             "voiceoverText": voiceover,
+            "durationSec": shot.get("durationSec") or 3,
+            "cameraAngle": shot.get("shotSize") or "",
+            "cameraMovement": shot.get("cameraMove") or "",
+            "libtvSettings": settings,
         })
         script_lines.append(
             f"镜头 {shot.get('index')}｜{shot.get('durationSec', 5)}s｜"
@@ -107,6 +127,13 @@ def export_project(unified_path: str | Path, out_dir: str | Path) -> dict:
         f"画幅：{project.get('aspectRatio', '9:16')}；风格：{project.get('style', 'cinematic')}。"
         "保持角色脸型、发型、服装、道具与场景方向一致；每个镜头只执行一个主要动作。"
     )
+
+    source_metadata = project.get("metadata") or {}
+    libtv_metadata = {}
+    for key in ("subtitleStyle", "narrationVolume", "musicVolume", "audioUrl"):
+        value = project.get(key, source_metadata.get(key))
+        if value is not None:
+            libtv_metadata[key] = value
 
     project_file = {
         "version": 2,
@@ -134,6 +161,7 @@ def export_project(unified_path: str | Path, out_dir: str | Path) -> dict:
             "exportedFrom": "unified-project-v1",
             "locations": locations,
             "props": props,
+            "libtv": libtv_metadata,
         },
     }
     (out / "project.json").write_text(json.dumps(project_file, ensure_ascii=False, indent=2), encoding="utf-8")
