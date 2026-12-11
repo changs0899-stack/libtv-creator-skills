@@ -2122,7 +2122,8 @@ function updatePageMeta(title, description) {
 
 function navigatePublicPage(page, push = true, activityId = null, academyArticleId = null, replace = false) {
   const routes = { home: '/', activity: '/activity', academy: '/academy', challenge: '/activity', plugin: '/plugin', plugins: '/plugin', desktop: '/desktop', mobile: '/mobile', updates: '/feature-updates', 'feature-updates': '/feature-updates', '3d': '/3d-box', '3d-box': '/3d-box' };
-  const canonical = page === 'challenge' ? 'activity' : page === 'plugins' ? 'plugin' : page === 'updates' ? 'feature-updates' : page === '3d' ? '3d-box' : page;
+  const knownPage = ['activity-detail', 'academy-article'].includes(page) || Object.hasOwn(routes, page);
+  const canonical = !knownPage ? 'not-found' : page === 'challenge' ? 'activity' : page === 'plugins' ? 'plugin' : page === 'updates' ? 'feature-updates' : page === '3d' ? '3d-box' : page;
   const path = page === 'activity-detail' ? '/activity/' + activityId : page === 'academy-article' ? '/academy/article/' + academyArticleId : routes[page] || '/';
   const currentPath = currentAppPath();
   if (push && currentPath !== path) history.pushState({ page: canonical }, '', appUrl(path));
@@ -2130,7 +2131,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   const main = document.querySelector('main');
   let outlet = document.querySelector('#public-page');
   if (!outlet) { outlet = document.createElement('main'); outlet.id = 'public-page'; outlet.className = 'public-page'; document.body.insertBefore(outlet, document.querySelector('.red-packet')); }
-  const home = canonical === 'home' || path === '/';
+  const home = canonical === 'home' || (knownPage && path === '/');
   document.body.classList.toggle('public-route', !home);
   main.hidden = !home;
   outlet.hidden = home;
@@ -2138,9 +2139,11 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === canonical || ((canonical === 'activity' || canonical === 'activity-detail') && button.dataset.view === 'challenge') || (canonical === 'academy-article' && button.dataset.view === 'academy') || (canonical === 'plugin' && button.dataset.view === 'plugins')));
   if (home) { updatePageMeta('LibTV - 专业视频创作工具', 'LibTV 公开页面与一体化 AI 影视制作工作台复刻：活动、学院、精选、分镜、素材、任务和本地渲染。'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const pageData = publicPages[canonical] || publicPages.home;
-  outlet.innerHTML = canonical === 'activity-detail' ? renderActivityDetail(activityId) : canonical === 'academy-article' ? renderAcademyArticle(academyArticleId) : renderPublicPage(canonical, pageData);
-  let metaTitle = pageData?.title || 'LibTV';
-  let metaDescription = pageData?.subtitle || 'LibTV 公开活动与创作内容。';
+  outlet.innerHTML = canonical === 'not-found'
+    ? '<section class="not-found-panel"><span>404</span><h1>页面不存在</h1><p>地址可能已变更，或该公开页面尚未收录。</p><button class="primary-action" data-not-found-home>返回首页</button></section>'
+    : canonical === 'activity-detail' ? renderActivityDetail(activityId) : canonical === 'academy-article' ? renderAcademyArticle(academyArticleId) : renderPublicPage(canonical, pageData);
+  let metaTitle = canonical === 'not-found' ? '页面不存在 · 404' : (pageData?.title || 'LibTV');
+  let metaDescription = canonical === 'not-found' ? '页面不存在或地址已变更。' : (pageData?.subtitle || 'LibTV 公开活动与创作内容。');
   if (canonical === 'activity-detail') {
     const activityIndex = activityIds.indexOf(Number(activityId));
     metaTitle = publicPages.activity.cards[activityIndex]?.[0] || '活动详情';
@@ -2152,6 +2155,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   }
   updatePageMeta(metaTitle, metaDescription);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  outlet.querySelector('[data-not-found-home]')?.addEventListener('click', () => navigatePublicPage('home'));
   outlet.querySelectorAll('[data-public-action="login-required"]').forEach((button) => button.addEventListener('click', openLogin));
   outlet.querySelectorAll('[data-public-action="download-not-installed"]').forEach((button) => button.addEventListener('click', () => showToast('本地复刻不提供原站安装包下载。')));
   outlet.querySelectorAll('[data-activity-id]').forEach((button) => button.addEventListener('click', (event) => { event.stopPropagation(); navigatePublicPage('activity-detail', true, Number(button.dataset.activityId)); }));
@@ -3082,7 +3086,7 @@ window.addEventListener('popstate', () => {
   const academyArticleRoute = routePath.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
   if (eventRoute) navigatePublicPage('activity-detail', false, Number(eventRoute[1]));
   else if (academyArticleRoute) navigatePublicPage('academy-article', false, null, academyArticleRoute[1]);
-  else navigatePublicPage(reverse[routePath] || 'home', false);
+  else navigatePublicPage(reverse[routePath] || routePath, false);
 });
 
 if (readStore(storageKeys.promo, false)) document.querySelector('.promo').remove();
@@ -3096,7 +3100,7 @@ if (initialAppPath !== '/') {
   const academyArticleRoute = initialAppPath.match(/^\/academy\/article\/([a-f0-9]{32})$/i);
   if (eventRoute) navigatePublicPage('activity-detail', false, Number(eventRoute[1]));
   else if (academyArticleRoute) navigatePublicPage('academy-article', false, null, academyArticleRoute[1]);
-  else if (initialRoute) navigatePublicPage(initialRoute, false);
+  else navigatePublicPage(initialRoute || initialAppPath, false);
 }
 renderWorks();
 loadStoredAssets();
