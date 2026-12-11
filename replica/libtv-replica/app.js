@@ -3085,6 +3085,22 @@ function openCommandPalette() {
       dialogContent.querySelectorAll('[data-command-index]').forEach((button) => { button.hidden = Boolean(query) && !button.textContent.toLowerCase().includes(query); });
     };
     input.addEventListener('input', filter);
+    dialogContent.addEventListener('keydown', (event) => {
+      if (event.isComposing || !['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) return;
+      const visible = [...dialogContent.querySelectorAll('[data-command-index]')].filter((button) => !button.hidden);
+      if (!visible.length) return;
+      const currentIndex = visible.indexOf(document.activeElement);
+      if (event.key === 'Enter' && document.activeElement === input) {
+        event.preventDefault();
+        visible[0].click();
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        visible[(currentIndex + 1) % visible.length].focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        visible[(currentIndex <= 0 ? visible.length : currentIndex) - 1].focus();
+      }
+    });
     input.focus();
     dialogContent.querySelectorAll('[data-command-index]').forEach((button) => button.addEventListener('click', () => {
       const command = commands[Number(button.dataset.commandIndex)];
