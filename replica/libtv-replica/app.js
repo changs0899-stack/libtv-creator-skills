@@ -2138,6 +2138,7 @@ function navigatePublicPage(page, push = true, activityId = null, academyArticle
   if (canonical === '3d-box') setup3DPrevis(outlet);
   if (canonical === 'plugin') setupPluginCenter(outlet);
   if (canonical === 'desktop') setupDesktopCenter(outlet);
+  if (canonical === 'mobile') setupMobileStatus(outlet);
   outlet.querySelector('[data-public-back]')?.addEventListener('click', () => navigatePublicPage('home'));
   outlet.querySelectorAll('[data-agent-choice]').forEach((button) => button.addEventListener('click', () => {
     outlet.querySelectorAll('[data-agent-choice]').forEach((item) => item.classList.toggle('selected', item === button));
@@ -2231,6 +2232,15 @@ function setupPluginCenter(root) {
   };
   panel.querySelector('[data-plugin-check]').addEventListener('click', check);
   check();
+}
+
+function setupMobileStatus(root) {
+  if (root.dataset.mobileStatusReady === '1') return;
+  root.dataset.mobileStatusReady = '1';
+  const panel = document.createElement('section');
+  panel.className = 'plugin-local-panel mobile-status-panel';
+  panel.innerHTML = '<h2>移动下载状态</h2><p>2026-12-11 核验：官方 /mobile 公开页返回 404，首页入口未提供可核验的安装包或二维码。本页保留此前公开产品介绍，不生成虚构下载码。</p><a class="secondary-action" href="https://www.liblib.tv/" target="_blank" rel="noopener noreferrer">前往官方首页核对 ↗</a>';
+  root.appendChild(panel);
 }
 
 function setupDesktopCenter(root) {
