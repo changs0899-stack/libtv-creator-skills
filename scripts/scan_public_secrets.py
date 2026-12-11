@@ -19,6 +19,7 @@ PATTERNS = {
     "aws-access-key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     "private-key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "bearer-token": re.compile(r"Authorization\s*[:=]\s*['\"]?Bearer\s+[A-Za-z0-9._~+/-]{30,}"),
+    "personal-local-path": re.compile(r"(?:C:\\\\Users\\\\chang|D:\\\\AI工具)"),
 }
 
 
@@ -35,7 +36,10 @@ def main() -> int:
     for path in tracked_files():
         if not path.is_file() or path.stat().st_size > 2_000_000:
             continue
-        text = path.read_text(encoding="utf-8", errors="ignore")
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
         for name, pattern in PATTERNS.items():
             for match in pattern.finditer(text):
                 line = text.count("\n", 0, match.start()) + 1

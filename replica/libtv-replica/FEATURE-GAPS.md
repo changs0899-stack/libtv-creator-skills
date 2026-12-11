@@ -93,7 +93,8 @@
 
 ## 2026-12-11 公开仓库安全
 
-- 新增 `scripts/scan_public_secrets.py` 并接入 CI：扫描 FAL/OpenAI/GitHub/AWS token、私钥和长 Bearer；本地当前结果 `public secret scan: clean`。超过 2MB 的二进制和媒体跳过内容正则检查。
+- 新增 `scripts/scan_public_secrets.py` 并接入 CI：扫描 FAL/OpenAI/GitHub/AWS token、私钥、长 Bearer 和本机个人路径；本地当前结果 `public secret scan: clean`。超过 2MB 的二进制、非 UTF-8 媒体和数据库跳过内容正则检查。
+- 已将 3 个公开样例/证据文件中的 `C:\Users\chang` 与 `D:\AI工具\DeepSeek文档` 替换为 `[LOCAL_USER]` / `[LOCAL_ROOT]`，JSON 解析验证通过；运行数据库和媒体只进入私有 runtime 仓库。
 
 ## 2026-12-11 音量控制
 
