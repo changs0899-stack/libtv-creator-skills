@@ -94,6 +94,7 @@
 ## 2026-12-12 AI Editor 往返
 
 - AI Editor 导出新增 durationSec、景别、运镜和 `libtvSettings`，保留入点、变速、转场、调色、Ken Burns、机位、审阅和媒体引用；顶层 metadata.libtv 保留字幕样式与音量。反向导入恢复这些字段，往返单元测试通过，全部 58 项测试通过。
+- 2026-12-12 复测：`/api/health` 正常返回 653 tools，但 `project_get_overview` 120 秒仍超时；因此不宣称实时双向同步。真实《门在身后》文件导入仍为 4 镜，文件桥接可用。
 
 ## 2026-12-12 作者作品
 
