@@ -109,6 +109,10 @@
 
 - `Ctrl/Cmd+K` 面板支持 ArrowDown/ArrowUp 循环聚焦命令，输入框内 Enter 执行首个匹配；实测聚焦并打开“我的项目”。
 
+## 2026-12-12 无效深链
+
+- 实测 `/activity/999` 显示“未找到该活动”和返回按钮；无效学院文章显示“未找到该教程”，两者均无 pageerror，教程错误页在 390px 下无横向溢出。
+
 ## 2026-12-12 音频淡化
 
 - 旁白和 BGM 分别支持 0–10 秒淡入/淡出，参数进入 FFmpeg afade、统一 JSON 和 AI Editor metadata；修复界面 `musicVolume` 与后端 `bgmVolume` 的兼容。新增滤镜测试，后端共 59 项通过。
