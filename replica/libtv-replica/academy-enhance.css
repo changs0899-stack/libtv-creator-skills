@@ -24,6 +24,20 @@
 .render-versions{margin:14px 0}.render-versions h3{font-size:14px}.render-versions article{display:flex;gap:9px;align-items:center;padding:8px 10px;border-bottom:1px solid #ffffff0d}.render-versions article>div{flex:1}.render-versions strong{display:block;font-size:11px}.render-versions small{color:#777;font-size:9px}.render-versions a,.render-versions button{min-height:28px;font-size:10px;display:inline-flex;align-items:center;padding:0 9px}
 .delivery-score{display:flex;align-items:baseline;gap:8px;margin:8px 0 16px}.delivery-score strong{font-size:42px;color:#08c5e8}.delivery-score span{color:#888;font-size:12px}.delivery-checks{display:grid;gap:8px}.delivery-checks p{display:flex;gap:9px;align-items:center;margin:0;color:#aaa;font-size:12px}.delivery-checks p small{margin-left:auto;color:#777}.delivery-checks .ok{color:#63e6be}.delivery-blockers{margin-top:16px;padding:13px;border:1px solid #e5c76b33;border-radius:10px;background:#2a2418}.delivery-blockers h3{margin:0 0 8px;font-size:13px;color:#e5c76b}.delivery-blockers ul{margin:0;padding-left:18px;color:#c8b98a;font-size:11px;line-height:1.8}.delivery-ready{margin-top:15px;color:#63e6be;font-size:12px}.delivery-report .dialog-actions{margin-top:18px}
 .publish-metrics{border-top:1px solid #ffffff12;padding-top:14px}.publish-metrics h3{margin:0 0 10px;font-size:14px}.publish-metrics h3 small{color:#777;font-size:10px;font-weight:400}.metric-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.metric-cards span{padding:9px;border-radius:9px;background:#191919;color:#888;font-size:10px}.metric-cards b{display:block;color:#08c5e8;font-size:15px;margin-top:3px}.metric-form{display:grid;grid-template-columns:130px repeat(4,1fr) auto;gap:6px;margin:10px 0}.metric-form input,.metric-form select{height:32px;min-width:0;padding:0 8px;border:1px solid #ffffff16;border-radius:8px;background:#151515;color:#ddd;font-size:10px}.publish-metrics table{width:100%;border-collapse:collapse;font-size:10px;color:#aaa}.publish-metrics th,.publish-metrics td{padding:7px;border-bottom:1px solid #ffffff0d;text-align:left}.publish-metrics [data-export-metrics],.publish-metrics [data-import-metrics]{min-height:30px;font-size:10px}.metric-file-actions{display:flex;gap:7px;margin-top:10px}@media(max-width:760px){.metric-form{grid-template-columns:1fr 1fr}.publish-metrics{overflow-x:auto}}
+@media(min-width:761px) and (max-width:1100px){
+  .sidebar{display:none!important}
+  .topbar{left:0!important;width:100%!important;padding:0 18px!important;gap:14px}
+  .mobile-brand{display:flex}
+  .main-nav{display:none}
+  .promo{overflow:hidden;padding-left:12px;justify-content:flex-start}
+  .promo>span:nth-child(2){display:none}
+  .top-actions{margin-left:auto}
+  .model-row{flex-wrap:wrap}
+  .updates-grid{max-width:100%;overflow-x:auto}
+  .top-pill{display:none}
+  main,body.public-route #public-page{margin-left:0!important;width:100%!important;max-width:100vw}
+  body.public-route #public-page{padding-left:20px!important;padding-right:20px!important}
+}
 @media(min-width:1101px){
   #top{padding-left:20px;padding-right:20px}
   .gallery{columns:4 240px;column-gap:16px}
