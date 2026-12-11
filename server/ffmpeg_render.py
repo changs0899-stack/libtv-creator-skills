@@ -18,10 +18,20 @@ def find_ffmpeg(explicit: str = "") -> str:
     return candidate
 
 
+LOOK_FILTERS = {
+    "cinematic": "eq=contrast=1.08:saturation=0.92",
+    "warm": "colorbalance=rs=.08:gs=.02:bs=-.06",
+    "cool": "colorbalance=rs=-.05:gs=.02:bs=.08",
+    "mono": "hue=s=0",
+}
+
+
 def segment_command(ffmpeg: str, shot: dict, output: Path, fps: int) -> list[str]:
     source = shot["localPath"]
     video_filter = shot["videoFilter"]
     duration = float(shot["durationSec"])
+    if LOOK_FILTERS.get(shot.get("look")):
+        video_filter += "," + LOOK_FILTERS[shot["look"]]
     if shot["kind"] == "video" and abs(float(shot.get("speed") or 1.0) - 1.0) > 0.001:
         video_filter += f",setpts=PTS/{float(shot['speed']):.3f}"
     if shot.get("transition") == "fade" and duration >= 0.6:
