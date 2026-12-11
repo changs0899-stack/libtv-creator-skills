@@ -378,6 +378,45 @@ textarea.inp{height:auto;padding:10px 12px;resize:vertical;min-height:96px;line-
 .main.home .topbar:not(.solid){background:linear-gradient(rgba(10,10,10,.55),transparent);border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .main.home .reel{margin-top:-80px}
 @media (max-width:820px){.topbar{padding:0 16px}}
+
+/* LibTV-style agent + new canvas in hero */
+.reelin.c{text-align:center;display:flex;flex-direction:column;align-items:center}
+.reelin.c .disp{font-size:clamp(30px,3.4vw,50px);margin:16px 0 20px}
+.reelin.c .seg{margin-bottom:18px;background:rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.newc.glass{width:100%;max-width:1060px;height:150px;margin:0 0 22px;background:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/14px 14px,rgba(22,22,22,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:#fff;font-weight:600;font-size:14px}
+.reelin.c .agentwrap{width:100%;max-width:900px;margin:0;overflow:visible}
+.reelin.c .agentwrap:before{border-radius:18px}
+.agentwrap{isolation:isolate}
+.agentwrap:before{z-index:-1}
+.agentwrap{clip-path:inset(0 round 18px)}
+.agentbox{position:relative;width:100%;max-width:900px}
+.inwrap{position:relative;flex:1;min-width:0;text-align:left}
+.inwrap input{width:100%;background:none;border:0;outline:0;font-size:15px;color:#fff;position:relative;z-index:1}
+.fph{position:absolute;left:0;top:50%;transform:translateY(-50%);color:#8A8A8A;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;pointer-events:none}
+.fph kbd,.achip kbd,.slash kbd,.search kbd{font-family:Inter;font-size:11px;border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:0 6px;line-height:18px;color:#CFCFCF;background:rgba(255,255,255,.06);display:inline-block}
+.inwrap.has .fph{display:none}
+.row0{display:flex;gap:6px;flex-wrap:wrap}
+.refchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 4px;border-radius:8px;background:rgba(255,255,255,.08);font-size:12px}
+.refchip img{width:24px;height:24px;border-radius:5px;object-fit:cover}
+.refchip.sk{padding-left:8px;color:var(--mint)}
+.refchip button{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:5px;color:#AAA}.refchip button:hover{background:rgba(255,255,255,.1);color:#fff}
+.refchip svg.i{width:14px;height:14px}
+.slash{display:none;position:absolute;left:12px;right:12px;bottom:calc(100% + 8px);background:#1C1C1C;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.6);z-index:20;text-align:left;animation:pop .18s ease-out}
+.slash.on{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.slash button{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:13px;text-align:left}
+.slash button span{flex:1}
+.slash button:hover,.slash button.hl{background:#2A2A2A}
+.tile.model b{font-family:Inter;font-weight:700;letter-spacing:-.01em}
+.tile .tg{max-width:calc(100% - 56px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift{position:fixed;right:20px;bottom:20px;z-index:55;width:250px;border-radius:16px;overflow:hidden;background:#1C1C1C;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.55);animation:pop .3s ease-out}
+.gift .gimg{height:120px;position:relative}
+.gift .gb{padding:12px 14px 14px}
+.gift b{display:block;font-size:15px;line-height:1.45}
+.gift .amt{color:var(--mint);font-family:Inter;font-weight:800}
+.gift .btn{width:100%;margin-top:10px}
+.gift .gx{position:absolute;right:8px;top:8px;z-index:2;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:#fff}
+.gift .gx svg.i{width:14px;height:14px}
+@media (max-width:820px){.gift{bottom:76px;right:12px;width:220px}.fph{font-size:12.5px}.slash.on{grid-template-columns:1fr}.newc.glass{height:110px}}
 /* canvas */
 .cv{position:fixed;inset:0;z-index:20;background:#111111;display:grid;grid-template-columns:220px 1fr 320px;grid-template-rows:56px 1fr 124px;grid-template-areas:"top top top" "lib vp prop" "lib tl prop"}
 .cv .top{grid-area:top;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.06);background:#141414}
@@ -522,7 +561,7 @@ chat_ph:['คุยกับ Agent เช่น “อยากทำคลิ�
 chat_hi:['สวัสดีครับ เล่าไอเดียมาได้เลย ผมจะวางแผนบท ช็อต เสียง และเพลงให้ แล้วเปิดเป็นแคนวาสให้คุณแก้ต่อ','Hi! Tell me your idea. I will plan the script, shots, voice and music, then open it as a canvas you can edit.','你好！说说你的想法，我会规划剧本、镜头、配音和音乐，再生成一张画布给你继续改。'],
 open_plan:['เปิดแผนในแคนวาส','Open plan in canvas','在画布中打开方案'],
 challenge_tag:['ชาเลนจ์ครีเอเตอร์','Creator challenge','创作者挑战赛'],banner_t:['ชาเลนจ์คลิปสงกรานต์ 2570','Songkran 2570 clip challenge','2570 宋干节短视频挑战赛'],banner_s:['ส่งผลงานได้ถึง 30 เมษายน · มีเทมเพลตเทศกาลพร้อมใช้','Submit by 30 April · festival templates ready','4 月 30 日截止 · 节日模板可直接用'],
-q1:['วิดีโอ AI แบบเร็ว','Fast AI video','极速 AI 视频'],q2:['วิดีโอคุณภาพสูง','HQ video','高清视频'],q3:['พากย์เสียงไทย','Thai voice-over','泰语配音'],q4:['สร้างตัวละคร','Character','创建角色'],q5:['สร้างภาพ','Image','生成图片'],q6:['เสียงและเพลง','Sound & music','声音与音乐'],q7:['เขียนบท','Script','写剧本'],q8:['ตัดต่อและซับไทย','Edit & Thai subs','剪辑与泰文字幕'],
+q1:['วิดีโอ AI แบบเร็ว','Fast AI video','极速 AI 视频'],q2:['วิดีโอคุณภาพสูง','HQ video','高清视频'],q3:['พากย์เสียงไทย','Thai voice-over','泰语配音'],q4:['สร้างตัวละคร','Character','创建角色'],q5:['สร้างภาพ','Image generation','图片生成'],q6:['เสียงและเพลง','Sound & music','声音与音乐'],q7:['สร้างบท','Script generation','剧本生成'],qv:['สร้างวิดีโอ','Video generation','视频生成'],qa:['สร้างเสียง','Audio generation','音频生成'],q8:['ตัวตัดต่อ','Editor','剪辑器'],
 save:['ประหยัด','Saver','省积分'],dialect:['สำเนียงถิ่น','Dialects','方言'],
 thai_t:['สร้างด้วยกลิ่นอายไทย','Made with a Thai touch','泰味创作'],thai_s:['เทมเพลตเทศกาล เสียงพากย์สำเนียงถิ่น และฟอนต์ไทย พร้อมใช้บนแคนวาส','Festival templates, regional voices and Thai fonts, ready on the canvas','节日模板、地方口音配音和泰文字体，画布里直接用'],
 see_all:['ดูทั้งหมด','See all','查看全部'],featured:['ผลงานคัดสรร','Featured work','作品精选'],search_ph:['ค้นหาผลงาน','Search work','搜索作品'],
@@ -534,7 +573,11 @@ nodes:['โหนด','nodes','个节点'],updated:['แก้ไขล่าส
 pricing:['แพ็กเกจและราคา','Plans & pricing','会员与价格'],monthly:['รายเดือน','Monthly','月付'],yearly:['รายปี ลด 20%','Yearly −20%','年付 8 折'],
 account:['บัญชีและเครดิต','Account & credits','账户与积分'],logout:['ออกจากระบบ','Log out','退出登录'],
 export_:['ส่งออก','Export','导出'],share_:['แชร์','Share','分享'],
-me_:['ฉัน','Me','我的'],hero_ey:['เทมเพลตสงกรานต์ 2570 พร้อมใช้แล้ว','Songkran 2570 templates are live','2570 宋干节模板已上线'],hero_1:['เล่าเรื่อง<span class="nw">เป็นภาษาไทย</span>','Tell it in Thai,','用泰语讲故事，'],hero_2:['<span class="nw">ได้หนังสั้นทั้งเรื่อง</span>','get a whole short film','直接生成整部短片'],hero_lead:['บท ตัวละคร ช็อต เสียงพากย์ และเพลง <span class="nw">ครบจบในแคนวาสเดียว</span>','Script, characters, shots, voice and music, all in one canvas','剧本、角色、镜头、配音和音乐，一张画布全部搞定'],kick_thai:['Thai culture','Thai culture','泰国文化'],kick_feed:['Featured','Featured','精选'],preview:['ดูตัวอย่าง','Preview','预览'],attach:['แนบภาพ','Attach','上传参考图'],notif:['การแจ้งเตือน','Notifications','通知'],no_notif:['ยังไม่มีการแจ้งเตือน','No notifications yet','暂无通知'],plan_:['แพ็กเกจ','Plan','方案'],dup:['ทำสำเนา','Duplicate','复制'],proto:['ต้นแบบ: ไม่มีการตัดเงินหรือสร้างไฟล์จริง','Prototype: no real charge or file is made','原型：不会真实扣款或生成文件'],
+me_:['ฉัน','Me','我的'],hero_ey:['เทมเพลตสงกรานต์ 2570 พร้อมใช้แล้ว','Songkran 2570 templates are live','2570 宋干节模板已上线'],hero_1:['เล่าเรื่อง<span class="nw">เป็นภาษาไทย</span>','Tell it in Thai,','用泰语讲故事，'],hero_2:['<span class="nw">ได้หนังสั้นทั้งเรื่อง</span>','get a whole short film','直接生成整部短片'],hero_lead:['บท ตัวละคร ช็อต เสียงพากย์ และเพลง <span class="nw">ครบจบในแคนวาสเดียว</span>','Script, characters, shots, voice and music, all in one canvas','剧本、角色、镜头、配音和音乐，一张画布全部搞定'],kick_thai:['Thai culture','Thai culture','泰国文化'],kick_feed:['Featured','Featured','精选'],preview:['ดูตัวอย่าง','Preview','预览'],attach:['แนบภาพ','Attach','上传参考图'],notif:['การแจ้งเตือน','Notifications','通知'],no_notif:['ยังไม่มีการแจ้งเตือน','No notifications yet','暂无通知'],plan_:['แพ็กเกจ','Plan','方案'],dup:['ทำสำเนา','Duplicate','复制'],ag_ph:['อธิบายไอเดีย อัปโหลดภาพอ้างอิง หรือพิมพ์ <kbd>/</kbd> เพื่อเรียกใช้สกิล ให้ Agent ช่วยเริ่มสร้างบนแคนวาส','Describe an idea, upload a reference image or type <kbd>/</kbd> to use a skill — the Agent starts the canvas for you','描述想法、上传参考图或输入 <kbd>/</kbd> 调用技能，让 Agent 帮你开始画布创作'],
+ch_ph:['คุยกับ Agent อัปโหลดภาพอ้างอิง หรือพิมพ์ <kbd>/</kbd> เพื่อเรียกใช้สกิล','Chat with the Agent, upload a reference or type <kbd>/</kbd> for skills','和 Agent 对话，上传参考图或输入 <kbd>/</kbd> 调用技能'],
+new_canvas2:['สร้างงานบนแคนวาสใหม่','New canvas creation','新建画布创作'],ref:['ภาพอ้างอิง','Reference','参考图'],skill:['สกิล','Skill','技能'],
+gift_t:['ของขวัญผู้ใช้ใหม่ เวลาจำกัด','New-user gift, limited time','新人限时红包'],gift_s:['สมัครวันนี้รับทันที','Sign up and get','注册立领'],gift_b:['สมัครผู้ใช้ใหม่','Create account','注册新用户'],
+proto:['ต้นแบบ: ไม่มีการตัดเงินหรือสร้างไฟล์จริง','Prototype: no real charge or file is made','原型：不会真实扣款或生成文件'],
 };
 const t=k=>{const v=L[k];return v?(v[LI[S.lang]]??v[0]):k};
 const T3=a=>Array.isArray(a)?(a[LI[S.lang]]??a[0]):a;
@@ -598,7 +641,9 @@ const FEED=[
  {t:'ตลาดน้ำยามเช้า',du:'1:00',en:'Morning vlog',sc:'market',s:'วล็อกตลาดน้ำ 60 วินาที',c:'travel',r:'16:9',lk:670,seed:2},
  {t:'คืนพระจันทร์เต็มดวง',du:'2:05',en:'Romance short',sc:'river',s:'ละครสั้น คืนพระจันทร์เต็มดวงริมแม่น้ำ',c:'drama',r:'16:9',lk:1340,seed:3},
 ];
-const QUICK=[['q1','bolt','video','save',['720p · 5–10 วิ','720p · 5–10s','720p · 5–10 秒']],['q2','hd','video','',['สูงสุด 4K · 10 วิ','Up to 4K · 10s','最高 4K · 10 秒']],['q3','mic','voice','dialect',['4 สำเนียง ชาย/หญิง','4 accents, male/female','4 种口音 男/女声']],['q4','user','char','',['หน้าเหมือนกันทุกช็อต','Same face in every shot','每个镜头同一张脸']],['q5','img','image','',['สูงสุด 4K · 3 สไตล์','Up to 4K · 3 styles','最高 4K · 3 种风格']],['q6','music','music','',['เพลง 15–60 วิ','Tracks 15–60s','15–60 秒配乐']],['q7','text','text','',['บท 3 ฉากอัตโนมัติ','Auto 3-scene script','自动 3 场剧本']],['q8','sub','video','new_',['ซับไทยตัดคำถูกต้อง','Accurate Thai subtitles','泰文字幕精准断词']]];
+const MODELS=[{id:'flash',n:'beymo Motion Flash',bars:1,badge:['1.6 เครดิต/วิ','1.6 cr/s','1.6 积分/秒'],cps:1.6},{id:'m2',n:'beymo Motion 2',badge:['ใหม่ · 2.4/วิ','New · 2.4/s','首发 · 2.4/秒'],cps:2.4,star:1},{id:'cine',n:'Siam Cine 1',badge:['4K','4K','4K'],cps:4.8,cine:1}];
+const QUICK=[['m:flash','bolt','video','',['720p · 5–10 วิ','720p · 5–10s','720p · 5–10 秒']],['m:m2','star','video','',['1080p · หน้าเหมือนทุกช็อต','1080p · consistent faces','1080p · 角色一致']],['m:cine','hd','video','',['สูงสุด 4K · 10 วิ','Up to 4K · 10s','最高 4K · 10 秒']],['qv','video','video','',['ข้อความ/ภาพ → วิดีโอ','Text/image → video','文/图生视频']],['q5','img','image','',['สูงสุด 4K · 3 สไตล์','Up to 4K · 3 styles','最高 4K · 3 种风格']],['qa','mic','voice','dialect',['พากย์ 4 สำเนียง · เพลง','4 accents · music','4 种口音 · 配乐']],['q7','text','text','',['บท 3 ฉากอัตโนมัติ','Auto 3-scene script','自动 3 场剧本']],['q8','sub','video','new_',['ตัดต่อ + ซับไทยอัตโนมัติ','Edit + auto Thai subs','剪辑 + 泰文字幕']]];
+const SKILLS=[['script','text',['เขียนบทจากไอเดีย','Script from idea','想法写剧本']],['board','grid',['แตกบทเป็นสตอรีบอร์ด','Script to storyboard','剧本拆分镜']],['char','user',['สร้างตัวละครหน้าคงที่','Consistent character','一致角色']],['voice','mic',['พากย์เสียงสำเนียงถิ่น','Regional voice-over','地方口音配音']],['subs','sub',['ซับไทยอัตโนมัติ','Auto Thai subtitles','泰文自动字幕']],['fest','flag',['เทมเพลตเทศกาลไทย','Thai festival template','泰国节日模板']]];
 
 // ---------- state ----------
 const LS='beymo-proto-v1';
@@ -634,8 +679,8 @@ function buildProject(name,prompt,dial,seed){
  const edges=[e(sc,ch),e(sc,bg),e(ch,v1),e(ch,v2),e(ch,v3),e(bg,v1),e(bg,v2),e(bg,v3),e(sc,vo)];
  return {id:uid(),name,updated:Date.now(),seed:seed??Math.floor(Math.random()*10),nodes,edges,view:{x:90,y:300,k:.72}};
 }
-function defOpts(type){return {text:{len:'30s'},char:{style:'สมจริง'},image:{ratio:'9:16',style:'สมจริง'},video:{ratio:'9:16',dur:5,res:'1080p'},voice:{dial:0,gender:'หญิง'},music:{mood:'สนุก',len:30}}[type]||{}}
-function cost(n){const b=NT[n.type].cost;if(n.type==='video')return b*(n.opts.dur===10?2:1)*(n.opts.res==='4K'?2:1);return b}
+function defOpts(type){return {text:{len:'30s'},char:{style:'สมจริง'},image:{ratio:'9:16',style:'สมจริง'},video:{model:'m2',ratio:'9:16',dur:5,res:'1080p'},voice:{dial:0,gender:'หญิง'},music:{mood:'สนุก',len:30}}[type]||{}}
+function cost(n){const b=NT[n.type].cost;if(n.type==='video'){const M=MODELS.find(m=>m.id===(n.opts.model||'m2'));return Math.round(M.cps*n.opts.dur*(n.opts.res==='4K'&&!M.cine?2:1))}return b}
 const proj=id=>S.projects.find(p=>p.id===id);
 const fmt=n=>n.toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -655,7 +700,7 @@ function render(){
  const app=$('#app');
  if(U.route==='canvas'){app.innerHTML=canvasView()+mobileCanvas()+modalHtml()+cookieHtml();bindCanvas();return}
  const mm=$('.main'),keep=mm&&U._r===U.route?mm.scrollTop:0;
- app.innerHTML=(S.promo?promoHtml():'')+`<div class="shell">${sideHtml()}<main class="main ${U.route==='home'?'home':''}"><div class="topbar" id="topbar">${topRight()}</div><div class="wrap">${page()}${footHtml()}</div></main></div>`+mtabHtml()+modalHtml()+cookieHtml();
+ app.innerHTML=(S.promo?promoHtml():'')+`<div class="shell">${sideHtml()}<main class="main ${U.route==='home'?'home':''}"><div class="topbar" id="topbar">${topRight()}</div><div class="wrap">${page()}${footHtml()}</div></main></div>`+mtabHtml()+modalHtml()+giftHtml()+cookieHtml();
  reveal();tickCountdown();const m2=$('.main');if(m2){const tb=$('#topbar');const f=()=>tb&&tb.classList.toggle('solid',m2.scrollTop>40);m2.addEventListener('scroll',f,{passive:true});setTimeout(f,0)}if(m2&&keep)m2.scrollTop=keep;U._r=U.route;
 }
 function promoHtml(){return `<div class="promo"><span>${S.lang==='th'?'ต้อนรับปีใหม่ 2570 · สมัครแพ็กเกจรายปีวันนี้ รับเครดิตเพิ่ม 20%':S.lang==='en'?'New Year 2027 · Get 20% extra credits on yearly plans':'2027 新年 · 今天开通年付会员，积分多送 20%'}</span><span class="cd" id="cd"></span><button class="pbtn" data-act="go" data-to="/pricing">${S.lang==='th'?'รับสิทธิ์':S.lang==='en'?'Claim':'领取'}</button><button class="x" data-act="closePromo" aria-label="close">${ic('x')}</button></div>`}
@@ -700,20 +745,23 @@ function homePage(){
  const chips=`<div class="row2"><button class="achip" data-act="toast" data-k="${esc(t('proto'))}">${ic('img')}${t('attach')}</button><button class="achip" data-act="agR">${ic('fit')}${R[A.r]}</button><button class="achip" data-act="agD">${ic('clock')}${D[A.d]} ${S.lang==='th'?'วิ':S.lang==='en'?'s':'秒'}</button><button class="achip" data-act="agV">${ic('mic')}${T3(DIAL[A.v])}</button><button class="send" data-act="${U.homeTab==='chat'?'chatSend':'agentGo'}" aria-label="send">${ic('up')}</button></div>`;
  const isChat=U.homeTab==='chat';
  const msgs=[{r:'a',h:esc(t('chat_hi'))},...S.chat];
+ const extra=`${U.ref?`<span class="refchip"><img src="${U.ref}" alt="">${t('ref')}<button data-act="refDel" aria-label="remove">${ic('x')}</button></span>`:''}${U.skill?`<span class="refchip sk">${ic(SKILLS.find(x=>x[0]===U.skill)[1])}${T3(SKILLS.find(x=>x[0]===U.skill)[2])}<button data-act="skillDel" aria-label="remove">${ic('x')}</button></span>`:''}`;
+ const box=`<div class="agentbox"><div class="agentwrap"><div class="agent">${extra?`<div class="row0">${extra}</div>`:''}<div class="row1"><span class="dot"></span><div class="inwrap"><input id="${isChat?'chatIn':'agentIn'}" autocomplete="off" data-enter="${isChat?'chatSend':'agentGo'}" aria-label="${esc(t(isChat?'chat_ph':'agent_ph'))}"><div class="fph">${t(isChat?'ch_ph':'ag_ph')}</div></div><button class="send" data-act="${isChat?'chatSend':'agentGo'}" aria-label="send">${ic('up')}</button></div>
+ <div class="row2"><label class="achip">${ic('img')}${t('attach')}<input type="file" accept="image/*" id="refUp" hidden></label><button class="achip" data-act="slashOpen">${ic('bolt')}<kbd>/</kbd> ${t('skill')}</button><button class="achip" data-act="agR">${ic('fit')}${R[A.r]}</button><button class="achip" data-act="agD">${ic('clock')}${D[A.d]} ${S.lang==='th'?'วิ':S.lang==='en'?'s':'秒'}</button><button class="achip" data-act="agV">${ic('mic')}${T3(DIAL[A.v])}</button></div>
+ </div></div><div class="slash" id="slash">${SKILLS.map(x=>`<button data-act="skillPick" data-k="${x[0]}">${ic(x[1])}<span>${T3(x[2])}</span><kbd>/${x[0]}</kbd></button>`).join('')}</div></div>`;
  let h=`<section class="reel"><div class="reelbg">${REEL.map((r,i)=>`<img class="${i===ri?'on':''}" src="img/${r[0]}.jpg" alt="">`).join('')}</div><div class="reelshade"></div>
- <div class="reelin"><button class="eyebrow" data-act="go" data-to="/festivals"><b>${t('new_')}</b>${t('hero_ey')} →</button>
- <h1 class="disp">${t('hero_1')}<br><em>${t('hero_2')}</em></h1><p class="lead">${t('hero_lead')}</p>
- ${isChat?`<div class="chat" id="chatBox">${msgs.map(m=>`<div class="msg ${m.r}">${m.h}</div>`).join('')}</div>`:''}
- <div class="agentwrap"><div class="agent">${tabs}<div class="row1"><span class="dot"></span><input id="${isChat?'chatIn':'agentIn'}" placeholder="${esc(t(isChat?'chat_ph':'agent_ph'))}" data-enter="${isChat?'chatSend':'agentGo'}"></div>${chips}</div></div>
- <div class="ctas"><button class="btn wh lg" data-act="newProject">${ic('plus')}${t('new_canvas')}</button><button class="btn ghost lg" data-act="go" data-to="/featured">${t('featured')} →</button></div></div>
- <div class="reelcap"><span>${L3('ตัวอย่างภาพจาก beymo','Made with beymo · sample','beymo 示例画面')}</span><b id="rcap">${REEL[ri][1]}</b><div class="rbars">${REEL.map((r,i)=>`<i class="${i===ri?'on':''}"></i>`).join('')}</div></div></section>
- <div class="specs rv"><div><b>4K</b><span>${L3('ความละเอียดสูงสุด','Max resolution','最高分辨率')}</span></div><div><b>4</b><span>${L3('สำเนียงเสียงพากย์ไทย','Thai voice accents','种泰语配音口音')}</span></div><div><b>9:16 · 16:9</b><span>${L3('ทุกแพลตฟอร์มโซเชียล','Every social format','覆盖各社交平台')}</span></div><div><b>${L3('ซับไทย','Thai subs','泰文字幕')}</b><span>${L3('ตัดคำอัตโนมัติ','Auto word-breaking','自动断词')}</span></div></div>`;
+ <div class="reelin c"><button class="eyebrow" data-act="go" data-to="/festivals"><b>${t('new_')}</b>${t('hero_ey')} →</button>
+ <h1 class="disp">${t('hero_1')} <em>${t('hero_2')}</em></h1>
+ <div class="center"><div class="seg"><button class="${!isChat?'on':''}" data-act="homeTab" data-k="canvas">${t('tab_canvas')}</button><button class="${isChat?'on':''}" data-act="homeTab" data-k="chat">${t('tab_chat')}</button></div></div>
+ ${isChat?`<div class="chat" id="chatBox">${msgs.map(m=>`<div class="msg ${m.r}">${m.h}</div>`).join('')}</div>`:`<button class="newc glass" data-act="newProject"><span class="plus">${ic('plus')}</span><span>${t('new_canvas2')}</span></button>`}
+ ${box}</div>
+ <div class="reelcap"><span>${L3('ตัวอย่างภาพจาก beymo','Made with beymo · sample','beymo 示例画面')}</span><b id="rcap">${REEL[ri][1]}</b><div class="rbars">${REEL.map((r,i)=>`<i class="${i===ri?'on':''}"></i>`).join('')}</div></div></section>`;
  window.__REEL=REEL;
  const sc='<div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.3) 45%,rgba(0,0,0,.82))"></div>';
- const SL=[['/challenge','water',3,t('challenge_tag'),t('banner_t'),t('banner_s')],['/festivals','stage',1,S.lang==='th'?'ฟีเจอร์ใหม่':S.lang==='en'?'New feature':'新功能',S.lang==='th'?'พากย์เสียง 4 สำเนียงไทย':S.lang==='en'?'Voice-over in 4 Thai accents':'4 种泰国口音配音',S.lang==='th'?'กลาง อีสาน คำเมือง ใต้ · ฟังตัวอย่างได้บนแคนวาส':S.lang==='en'?'Central, Isan, Northern, Southern · preview on the canvas':'中部、东北、北部、南部 · 画布里试听'],['/festivals','river',4,t('nav_fest'),S.lang==='th'?'ปฏิทินคอนเทนต์ทั้งปี':S.lang==='en'?'A full year of content moments':'全年内容日历',S.lang==='th'?'เทมเพลตพร้อมใช้ทุกเทศกาล ตั้งแต่ตรุษจีนถึงเคาต์ดาวน์':S.lang==='en'?'Ready templates from Chinese New Year to countdown':'从春节到跨年，每个节日都有模板']];
+ const SL=[['/academy','rain',2,L3('คลาสมาสเตอร์ AI','AI masterclass','AI 大师公开课'),L3('เล่านิทานเรื่องเก่าใหม่ ให้มีสไตล์ด้วย AI','Retell a classic tale with real style','寓言新编，AI 如何做出风格'),L3('คลาสฟรีจาก beymo อะคาเดมี · ดูได้ทันที','Free class from beymo Academy','beymo 学院免费公开课')],['/challenge','water',3,t('challenge_tag'),t('banner_t'),t('banner_s')],['/festivals','stage',1,S.lang==='th'?'ฟีเจอร์ใหม่':S.lang==='en'?'New feature':'新功能',S.lang==='th'?'พากย์เสียง 4 สำเนียงไทย':S.lang==='en'?'Voice-over in 4 Thai accents':'4 种泰国口音配音',S.lang==='th'?'กลาง อีสาน คำเมือง ใต้ · ฟังตัวอย่างได้บนแคนวาส':S.lang==='en'?'Central, Isan, Northern, Southern · preview on the canvas':'中部、东北、北部、南部 · 画布里试听'],['/festivals','river',4,t('nav_fest'),S.lang==='th'?'ปฏิทินคอนเทนต์ทั้งปี':S.lang==='en'?'A full year of content moments':'全年内容日历',S.lang==='th'?'เทมเพลตพร้อมใช้ทุกเทศกาล ตั้งแต่ตรุษจีนถึงเคาต์ดาวน์':S.lang==='en'?'Ready templates from Chinese New Year to countdown':'从春节到跨年，每个节日都有模板']];
  const sl=U.slide||0;
  h+=`<div class="hero2 rv"><div class="bslides">${SL.map((x,i)=>`<button class="banner ${i===sl?'on':''}" data-act="go" data-to="${x[0]}">${art(x[2],sc,x[1])}<span class="chip">${x[3]}</span><h2>${x[4]}</h2><p>${x[5]}</p></button>`).join('')}<div class="bdots">${SL.map((x,i)=>`<button class="${i===sl?'on':''}" data-act="slide" data-k="${i}" aria-label="slide ${i+1}"></button>`).join('')}</div></div>
- <div class="tiles">${QUICK.map((q,i)=>`<button class="tile" style="--ac:${NT[q[2]].color}" data-act="quick" data-k="${i}"><span class="tico">${ic(q[1])}</span>${q[3]?`<span class="tg">${t(q[3])}</span>`:''}<span><b>${t(q[0])}</b><small>${T3(q[4])}</small></span></button>`).join('')}</div></div>`;
+ <div class="tiles">${QUICK.map((q,i)=>{const M=q[0].startsWith('m:')?MODELS.find(m=>m.id===q[0].slice(2)):null;return `<button class="tile ${M?'model':''}" style="--ac:${M?(M.cine?'#F7C873':M.star?'#FF6B4A':'#3DDBB0'):NT[q[2]].color}" data-act="quick" data-k="${i}"><span class="tico">${ic(q[1])}</span>${M?`<span class="tg">${T3(M.badge)}</span>`:q[3]?`<span class="tg">${t(q[3])}</span>`:''}<span><b>${M?M.n:t(q[0])}</b><small>${T3(q[4])}</small></span></button>`}).join('')}</div></div>`;
  h+=thaiSection();
  h+=feedSection();
  return h;
@@ -774,7 +822,7 @@ function ulines(){document.querySelectorAll('.tabs').forEach(tb=>{const on=tb.qu
 window.addEventListener('resize',ulines);
 function reveal(){ulines();const els=document.querySelectorAll('.rv:not(.in)');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:$('.main'),threshold:.08});els.forEach(e=>io.observe(e));setTimeout(()=>els.forEach(e=>e.classList.add('in')),1800)}
 function setSlide(i){U.slide=i;document.querySelectorAll('.bslides .banner').forEach((b,k)=>b.classList.toggle('on',k===i));document.querySelectorAll('.bdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}
-setInterval(()=>{if(U.route==='home'&&!U.modal&&document.querySelector('.bslides'))setSlide(((U.slide||0)+1)%3)},5500);
+setInterval(()=>{if(U.route==='home'&&!U.modal&&document.querySelector('.bslides'))setSlide(((U.slide||0)+1)%4)},5500);
 setInterval(()=>{const imgs=document.querySelectorAll('.reelbg img');if(!imgs.length||U.modal)return;U.reel=((U.reel||0)+1)%imgs.length;imgs.forEach((im,i)=>im.classList.toggle('on',i===U.reel));document.querySelectorAll('.rbars i').forEach((b,i)=>{b.classList.remove('on');if(i===U.reel){void b.offsetWidth;b.classList.add('on')}});const c=$('#rcap');if(c&&window.__REEL)c.textContent=window.__REEL[U.reel][1]},6000);
 // ---------- canvas ----------
 function canvasView(){
@@ -810,7 +858,7 @@ function drawProp(){
  const d=NT[n.type];const ins=p.edges.filter(e=>e.b===n.id).map(e=>p.nodes.find(x=>x.id===e.a)).filter(Boolean);
  const seg=(key,vals,lab)=>`<h4>${lab}</h4><div class="opts">${vals.map(v=>{const val=Array.isArray(v)?v[0]:v;const txt=Array.isArray(v)?v[1]:v;return `<button class="${n.opts[key]===val?'on':''}" data-act="opt" data-k="${key}" data-v="${val}">${txt}</button>`}).join('')}</div>`;
  let o='';
- if(n.type==='video'){o+=seg('ratio',['9:16','16:9','1:1'],S.lang==='th'?'สัดส่วน':S.lang==='en'?'Ratio':'比例')+seg('dur',[[5,'5 วิ'],[10,'10 วิ']],S.lang==='th'?'ความยาว':S.lang==='en'?'Length':'时长')+seg('res',['720p','1080p','4K'],S.lang==='th'?'ความละเอียด':S.lang==='en'?'Resolution':'分辨率')}
+ if(n.type==='video'){o+=seg('model',MODELS.map(m=>[m.id,m.n.replace('beymo ','')]),S.lang==='th'?'โมเดล':S.lang==='en'?'Model':'模型')+seg('ratio',['9:16','16:9','1:1'],S.lang==='th'?'สัดส่วน':S.lang==='en'?'Ratio':'比例')+seg('dur',[[5,'5 วิ'],[10,'10 วิ']],S.lang==='th'?'ความยาว':S.lang==='en'?'Length':'时长')+seg('res',['720p','1080p','4K'],S.lang==='th'?'ความละเอียด':S.lang==='en'?'Resolution':'分辨率')}
  if(n.type==='image')o+=seg('ratio',['9:16','16:9','1:1'],S.lang==='th'?'สัดส่วน':S.lang==='en'?'Ratio':'比例')+seg('style',['สมจริง','อนิเมะ','ภาพวาด'],S.lang==='th'?'สไตล์':S.lang==='en'?'Style':'风格');
  if(n.type==='char')o+=seg('style',['สมจริง','อนิเมะ','3D'],S.lang==='th'?'สไตล์':S.lang==='en'?'Style':'风格');
  if(n.type==='voice')o+=seg('dial',DIAL.map((x,i)=>[i,T3(x)]),S.lang==='th'?'สำเนียง':S.lang==='en'?'Accent':'口音')+seg('gender',['หญิง','ชาย'],S.lang==='th'?'เสียง':S.lang==='en'?'Voice':'声音');
@@ -857,7 +905,9 @@ document.addEventListener('input',e=>{const p=U.route==='canvas'&&proj(U.pid);if
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&$('#feedQ')){e.preventDefault();$('#feedQ').focus();return}
  if(U.route==='canvas'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'&&U.sel){e.preventDefault();act('dupNode',{dataset:{}});return}
- if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.enter){e.preventDefault();act(e.target.dataset.enter,e.target);return}
+ if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.enter&&!($('#slash')&&$('#slash').classList.contains('on'))){e.preventDefault();act(e.target.dataset.enter,e.target);return}
+ if(e.key==='Escape'){const sl=$('#slash');if(sl&&sl.classList.contains('on')){sl.classList.remove('on');return}}
+ if(e.key==='Enter'&&(e.target.id==='agentIn'||e.target.id==='chatIn')){const sl=$('#slash');if(sl&&sl.classList.contains('on')){e.preventDefault();const b=[...sl.querySelectorAll('button')].find(x=>x.style.display!=='none');if(b)act('skillPick',b);return}}
  if(e.key==='Escape'&&U.modal){U.modal=null;render();return}
  if(U.route==='canvas'&&(e.key==='Delete'||e.key==='Backspace')&&U.sel&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){delNode()}
 });
@@ -909,17 +959,19 @@ function modalHtml(){const m=U.modal;if(!m)return '';let b='';const L3=(a,b2,c)=
  if(m.k==='submit'){b=`<h3>${L3('เลือกโปรเจกต์ที่จะส่ง','Choose a project to submit','选择投稿项目')}</h3><div class="sum">${S.projects.map(p=>`<div><span>${esc(p.name)}</span><button class="btn sm" data-act="submitP">${L3('ส่ง','Submit','投稿')}</button></div>`).join('')||L3('ยังไม่มีโปรเจกต์','No projects yet','还没有项目')}</div><div class="mrow"><button class="btn" data-act="close">${L3('ปิด','Close','关闭')}</button></div>`}
  return `<div class="mask" data-act="maskClose"><div class="modal ${m.k==='feed'?'wide':''}" role="dialog"><button class="icob x" data-act="close" aria-label="close">${ic('x')}</button>${b}</div></div>`}
 function qrCells(s=3){let h='';for(let i=0;i<169;i++){const r=Math.floor(i/13),c=i%13;const finder=(r<4&&c<4)||(r<4&&c>8)||(r>8&&c<4);const on=finder?!(r%4===1&&c%4===1||((r===1||r===2)&&(c===1||c===2||c===10||c===11))||((r===10||r===11)&&(c===1||c===2))):((i*s*7+r*c)%3===0);h+=`<i class="${on?'':'o'}"></i>`}return h}
+function giftHtml(){if(S.logged||S.giftX||U.route==='canvas')return '';return `<div class="gift" style="${S.cookie?'':'bottom:120px'}"><button class="gx" data-act="giftX" aria-label="close">${ic('x')}</button><div class="gimg">${art(0,'<div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(28,28,28,1))"></div>','water')}</div><div class="gb"><b>${t('gift_t')}</b><b>${t('gift_s')} <span class="amt">100</span> ${t('credits')}</b><button class="btn wh" data-act="login">${ic('back').replace('<svg','<svg style="transform:rotate(180deg)"')}${t('gift_b')}</button></div></div>`}
 function cookieHtml(){if(S.cookie)return '';const L3=(a,b2,c)=>S.lang==='th'?a:S.lang==='en'?b2:c;return `<div class="cookie"><p>${L3('เราใช้คุกกี้เพื่อให้เว็บไซต์ทำงานได้และปรับปรุงประสบการณ์ของคุณ ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) คุณเลือกได้ว่าจะอนุญาตคุกกี้ประเภทใด','We use cookies to run the site and improve your experience. Under Thailand\'s PDPA you choose which cookies to allow.','我们使用 Cookie 维持网站运行并改善体验。根据泰国 PDPA，你可以选择允许哪些 Cookie。')}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="ckOpen">${L3('ตั้งค่า','Settings','设置')}</button><button class="btn sm" data-act="ckNec">${L3('เฉพาะที่จำเป็น','Necessary only','仅必要')}</button><button class="btn sm pri" data-act="ckAll">${L3('ยอมรับทั้งหมด','Accept all','全部接受')}</button></div></div>`}
 
 // ---------- actions ----------
 function needLogin(next){if(S.logged)return false;U.modal={k:'login',step:1,next};render();return true}
 function openProject(p){S.projects.unshift(p);save();go('/canvas/'+p.id)}
 function fromTemplate(id,name){const x=TPL.find(t=>t.id===id);const p=buildProject(name||T3(x.n)+(S.lang==='th'?' · คลิปสั้น':S.lang==='en'?' · short clip':' · 短视频'),x.p,x.dial,x.seed);openProject(p);toast(S.lang==='th'?'เปิดเทมเพลตแล้ว แก้พรอมต์แล้วกดสร้างได้เลย':S.lang==='en'?'Template opened. Edit prompts, then generate.':'模板已打开，改好提示词就能生成')}
-function fromIdea(txt){const name=txt.length>34?txt.slice(0,34)+'…':txt;const A=U.ag||{r:0,d:1,v:U.dial||0};const p=buildProject(name,txt,A.v);p.nodes.forEach(n=>{if(n.type==='video'||n.type==='image')n.opts.ratio=['9:16','16:9','1:1'][A.r];if(n.type==='music')n.opts.len=[15,30,60][A.d];if(n.type==='text')n.opts.len=['15s','30s','60s'][A.d]});openProject(p);toast(S.lang==='th'?'Agent จัดโหนดบท ตัวละคร ฉาก 3 ช็อต เสียง และเพลงให้แล้ว':S.lang==='en'?'The Agent laid out script, character, scene, 3 shots, voice and music':'Agent 已搭好剧本、角色、场景、3 个镜头、配音和音乐')}
+function fromIdea(txt){const name=txt.length>34?txt.slice(0,34)+'…':txt;const A=U.ag||{r:0,d:1,v:U.dial||0};const p=buildProject(name,txt,A.v);if(U.ref){p.nodes.forEach(n=>{if(n.type==='char'||n.type==='image'){n.prompt+=' · '+t('ref');n.ref=U.ref}})}if(U.skill==='script'){p.nodes=p.nodes.filter(n=>n.type==='text');p.edges=[]}if(U.skill==='voice'){p.nodes=p.nodes.filter(n=>n.type==='text'||n.type==='voice');p.edges=p.edges.filter(e=>p.nodes.some(n=>n.id===e.a)&&p.nodes.some(n=>n.id===e.b))}U.skill=null;U.ref=null;p.nodes.forEach(n=>{if(n.type==='video'||n.type==='image')n.opts.ratio=['9:16','16:9','1:1'][A.r];if(n.type==='music')n.opts.len=[15,30,60][A.d];if(n.type==='text')n.opts.len=['15s','30s','60s'][A.d]});openProject(p);toast(S.lang==='th'?'Agent จัดโหนดบท ตัวละคร ฉาก 3 ช็อต เสียง และเพลงให้แล้ว':S.lang==='en'?'The Agent laid out script, character, scene, 3 shots, voice and music':'Agent 已搭好剧本、角色、场景、3 个镜头、配音和音乐')}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(U.menu&&!e.target.closest('.dd')&&!(el&&el.dataset.act==='menu')){U.menu=null;if(!el){render();return}}if(!el)return;if(el.dataset.act==='maskClose'&&e.target!==el)return;act(el.dataset.act,el)});
-document.addEventListener('input',e=>{if(e.target.id==='feedQ'){U.q=e.target.value;const g=$('#feedGrid');if(g){const tmp=document.createElement('div');tmp.innerHTML=feedSection();g.innerHTML=tmp.querySelector('#feedGrid').innerHTML}}
+document.addEventListener('input',e=>{if(e.target.id==='agentIn'||e.target.id==='chatIn'){const v=e.target.value;e.target.parentNode.classList.toggle('has',!!v);const sl=$('#slash');if(sl){const m=/(^|\s)\/(\S*)$/.exec(v);sl.classList.toggle('on',!!m);if(m){const q=m[2].toLowerCase();sl.querySelectorAll('button').forEach(b=>{b.style.display=!q||b.dataset.k.startsWith(q)||b.textContent.toLowerCase().includes(q)?'':'none'})}}}
+ if(e.target.id==='feedQ'){U.q=e.target.value;const g=$('#feedGrid');if(g){const tmp=document.createElement('div');tmp.innerHTML=feedSection();g.innerHTML=tmp.querySelector('#feedGrid').innerHTML}}
  if(e.target.dataset.otp!=null&&e.target.value){const nx=document.querySelector(`[data-otp="${+e.target.dataset.otp+1}"]`);if(nx)nx.focus()}});
-document.addEventListener('change',e=>{if(e.target.id==='upl'&&e.target.files[0]){const f=e.target.files[0];const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=240/Math.max(img.width,img.height);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.assets.unshift({k:'upload',n:f.name,src:c.toDataURL('image/jpeg',.8)});U.assetTab='upload';save();render();toast(S.lang==='th'?'อัปโหลดแล้ว':S.lang==='en'?'Uploaded':'已上传')};img.src=r.result};r.readAsDataURL(f)}});
+document.addEventListener('change',e=>{if(e.target.id==='refUp'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const sc=96/Math.max(im.width,im.height);c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const inp=$('#agentIn')||$('#chatIn');const keep=inp?inp.value:'';U.ref=c.toDataURL('image/jpeg',.8);render();const i2=$('#agentIn')||$('#chatIn');if(i2){i2.value=keep;i2.parentNode.classList.toggle('has',!!keep)}};im.src=r.result};r.readAsDataURL(e.target.files[0]);return}if(e.target.id==='upl'&&e.target.files[0]){const f=e.target.files[0];const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=240/Math.max(img.width,img.height);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.assets.unshift({k:'upload',n:f.name,src:c.toDataURL('image/jpeg',.8)});U.assetTab='upload';save();render();toast(S.lang==='th'?'อัปโหลดแล้ว':S.lang==='en'?'Uploaded':'已上传')};img.src=r.result};r.readAsDataURL(f)}});
 function act(a,el){const k=el&&el.dataset?el.dataset.k:null;const p=U.route==='canvas'?proj(U.pid):null;const L3=(x,y,z)=>S.lang==='th'?x:S.lang==='en'?y:z;
  switch(a){
  case 'go':U.modal=null;U.menu=null;if(('#'+el.dataset.to)===location.hash){render();break}go(el.dataset.to);break;
@@ -930,13 +982,18 @@ function act(a,el){const k=el&&el.dataset?el.dataset.k:null;const p=U.route==='c
  case 'agentGo':{const v=($('#agentIn')||{}).value?.trim();if(!v){toast(L3('พิมพ์ไอเดียก่อนนะ','Type an idea first','先输入想法'));return}fromIdea(v);break}
  case 'chatSend':{const inp=$('#chatIn');const v=inp&&inp.value.trim();if(!v)return;S.chat.push({r:'u',h:esc(v)});const id=uid();S.pend=S.pend||{};S.pend[id]=v;save();render();setTimeout(()=>{S.chat.push({r:'a',h:`${L3('เข้าใจแล้ว วางแผนให้ 4 ขั้น:','Got it. Here is a 4-step plan:','明白了，方案分 4 步：')}<ol><li>${L3('เขียนบท 3 ฉาก','Write a 3-scene script','写 3 场剧本')}</li><li>${L3('สร้างตัวละครหลักและฉาก','Create the main character and scene','生成主角和场景')}</li><li>${L3('สร้างวิดีโอ 3 ช็อต แนวตั้ง 9:16','Generate 3 vertical 9:16 shots','生成 3 个 9:16 竖版镜头')}</li><li>${L3('พากย์เสียงและใส่เพลง','Add voice-over and music','配音并加音乐')}</li></ol>${L3('ใช้ประมาณ 48 เครดิต','About 48 credits','约 48 积分')}<div style="margin-top:10px"><button class="btn sm pri" data-act="chatOpen" data-k="${id}">${t('open_plan')}</button></div>`});save();if(U.route==='home'&&U.homeTab==='chat'){render();const c=$('#chatIn');c&&c.focus()}},700);break}
  case 'chatOpen':{const v=(S.pend||{})[k]||'';fromIdea(v||'คลิปสั้น 30 วินาที');break}
- case 'quick':{const q=QUICK[k];const p2={id:uid(),name:t(q[0]),updated:Date.now(),seed:Math.floor(Math.random()*10),nodes:[],edges:[],view:{x:260,y:200,k:1}};const n={id:uid(),type:q[2],x:0,y:0,title:t(q[0]),prompt:'',status:'idle',progress:0,queue:0,seed:2,opts:defOpts(q[2])};if(k==1)n.opts.res='4K';if(k==0)n.opts.res='720p';if(k==2)n.opts.dial=U.dial;p2.nodes.push(n);S.projects.unshift(p2);save();go('/canvas/'+p2.id);setTimeout(()=>select(n.id),30);break}
+ case 'quick':{const q=QUICK[k];const M=q[0].startsWith('m:')?MODELS.find(m=>m.id===q[0].slice(2)):null;const p2={id:uid(),name:M?M.n:t(q[0]),updated:Date.now(),seed:Math.floor(Math.random()*10),nodes:[],edges:[],view:{x:260,y:200,k:1}};const n={id:uid(),type:q[2],x:0,y:0,title:M?M.n:t(q[0]),prompt:'',status:'idle',progress:0,queue:0,seed:2,opts:defOpts(q[2])};if(M){n.opts.model=M.id;n.opts.res=M.id==='flash'?'720p':M.id==='cine'?'4K':'1080p'}if(q[2]==='voice')n.opts.dial=U.dial;p2.nodes.push(n);S.projects.unshift(p2);save();go('/canvas/'+p2.id);setTimeout(()=>select(n.id),30);break}
  case 'tpl':fromTemplate(k,el.dataset.name?el.dataset.name+(S.lang==='th'?' · คลิปสั้น':S.lang==='en'?' · short clip':' · 短视频'):null);break;
  case 'tplHere':{const x=TPL.find(t=>t.id===k);const b=buildProject('',x.p,x.dial);const ox=Math.max(0,...p.nodes.map(n=>n.x))+400;b.nodes.forEach(n=>{n.x+=ox;n.title=T3(x.n)+' · '+n.title});p.nodes.push(...b.nodes);p.edges.push(...b.edges);save();drawNodes();fitView();toast(L3('เพิ่มเทมเพลตลงแคนวาสแล้ว','Template added to canvas','模板已加入画布'));break}
  case 'agR':U.ag.r=(U.ag.r+1)%3;render();break;
  case 'agD':U.ag.d=(U.ag.d+1)%3;render();break;
  case 'agV':U.ag.v=(U.ag.v+1)%4;render();break;
  case 'menu':U.menu=U.menu===k?null:k;if(k==='notif'){S.seenN=1;save()}render();break;
+ case 'giftX':S.giftX=1;save();render();break;
+ case 'refDel':U.ref=null;render();break;
+ case 'skillDel':U.skill=null;render();break;
+ case 'slashOpen':{const sl=$('#slash');if(sl){sl.classList.toggle('on');0}break}
+ case 'skillPick':{U.skill=k;const inp=$('#agentIn')||$('#chatIn');const keep=inp?inp.value.replace(/\/\S*$/,''):'';render();const i2=$('#agentIn')||$('#chatIn');if(i2){i2.value=keep;i2.focus();i2.parentNode.classList.toggle('has',!!keep)}break}
  case 'slide':setSlide(+k);break;
  case 'dial':U.dial=+k;if(U.ag)U.ag.v=+k;U.playing=+k;clearTimeout(U.pt);U.pt=setTimeout(()=>{U.playing=null;document.querySelectorAll('.vchip.play').forEach(x=>x.classList.remove('play'))},2600);render();toast(L3('ตั้งสำเนียงเริ่มต้นสำหรับโปรเจกต์ใหม่แล้ว','Default accent set for new projects','已设为新项目默认口音'));break;
  case 'fontModal':U.modal={k:'font'};render();break;
