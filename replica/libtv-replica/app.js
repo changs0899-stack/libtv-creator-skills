@@ -403,7 +403,8 @@ function renderWorks() {
   const query = search.value.trim().toLowerCase();
   const filtered = works.filter((work) => {
     const matchesCategory = matchesShowcaseCategory(work, activeFilter);
-    const matchesQuery = !query || `${work.title} ${work.author} ${(work.tags || []).join(' ')}`.toLowerCase().includes(query);
+    const searchText = `${work.title} ${work.author} ${work.summary || ''} ${(work.tags || []).join(' ')} ${(work.tagCodes || []).join(' ')}`.toLowerCase();
+    const matchesQuery = !query || searchText.includes(query);
     return matchesCategory && matchesQuery;
   });
   if (activeSort === 'likes') filtered.sort((a, b) => b.likes - a.likes);
