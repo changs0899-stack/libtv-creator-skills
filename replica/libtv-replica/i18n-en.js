@@ -2,7 +2,7 @@
 window.LIBTV_I18N_EXTRA = window.LIBTV_I18N_EXTRA || {};
 window.LIBTV_I18N_EXTRA.en = {
   exact: {
-    '搜索作者作品': 'Search author works', '没有匹配的作品。': 'No matching works.',
+    '编辑': 'Edit', '搜索作者作品': 'Search author works', '没有匹配的作品。': 'No matching works.',
     // ── navigation / header ─────────────────────────────
     '一体化制作台': 'Studio', '任务中心': 'Tasks', '企业采购': 'Enterprise', '积分超市': 'Credits', '开通会员': 'Membership',
     '2.5Flash特惠': '2.5 Flash deal', '注册 / 登录': 'Sign up / Sign in', '注册新用户': 'Sign up', '注册立领': 'Sign up to claim',
