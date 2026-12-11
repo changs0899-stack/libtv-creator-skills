@@ -91,6 +91,10 @@
 
 - 新增 `Ctrl/Cmd+K` 全局命令面板，可搜索并跳转项目、素材、任务、技能、通知、历史、3D、插件、桌面、活动、学院和精选；实测 12 个命令及中文过滤。
 
+## 2026-12-11 Pages 线上验收
+
+- 新增 `scripts/pages_smoke.py`；实测线上 `/desktop` 显示 3 个官方安装包，首页命令面板 12 项、作品卡 20 张，`pageerror=[]`。报告见 `pages-smoke.json`。
+
 ## 2026-12-11 公开仓库安全
 
 - 新增 `scripts/scan_public_secrets.py` 并接入 CI：扫描 FAL/OpenAI/GitHub/AWS token、私钥、长 Bearer 和本机个人路径；本地当前结果 `public secret scan: clean`。超过 2MB 的二进制、非 UTF-8 媒体和数据库跳过内容正则检查。
