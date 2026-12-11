@@ -91,6 +91,10 @@
 
 - 新增 `Ctrl/Cmd+K` 全局命令面板，可搜索并跳转项目、素材、任务、技能、通知、历史、3D、插件、桌面、活动、学院和精选；实测 12 个命令及中文过滤。
 
+## 2026-12-11 公开仓库安全
+
+- 新增 `scripts/scan_public_secrets.py` 并接入 CI：扫描 FAL/OpenAI/GitHub/AWS token、私钥和长 Bearer；本地当前结果 `public secret scan: clean`。超过 2MB 的二进制和媒体跳过内容正则检查。
+
 ## 2026-12-11 音量控制
 
 - 项目表单新增旁白音量 0–2、BGM 音量 0–1，直接接入现有 FFmpeg 双轨混音参数；配置随统一 JSON metadata 往返。实测 1.4 保存及 390px 布局正常。
