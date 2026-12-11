@@ -19,6 +19,15 @@ class FFmpegCommandTests(unittest.TestCase):
         self.assertIn("yuv420p", cmd)
         self.assertEqual(cmd[-1], "out.mp4")
 
+    def test_ken_burns_filter(self):
+        shot = {"kind": "image", "localPath": "a.png", "durationSec": 2, "kenBurns": "zoom_in",
+                "width": 1080, "height": 1920, "videoFilter": "scale=1080:1920,fps=30,format=yuv420p"}
+        cmd = segment_command("ffmpeg", shot, Path("out.mp4"), 30)
+        vf = cmd[cmd.index("-vf") + 1]
+        self.assertIn("zoompan=", vf)
+        self.assertIn("d=60", vf)
+        self.assertNotIn("-loop", cmd)
+
     def test_subtitle_style_filter(self):
         text = subtitle_filter({"subtitleStyle": {"fontSize": 28, "position": "top", "outline": 3}})
         self.assertIn("FontSize=28", text)

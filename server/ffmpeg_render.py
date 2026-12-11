@@ -26,10 +26,32 @@ LOOK_FILTERS = {
 }
 
 
+def ken_burns_filter(preset: str, frames: int, width: int = 1080, height: int = 1920, fps: int = 30) -> str:
+    frames = max(1, frames)
+    center_x = "iw/2-(iw/zoom/2)"
+    center_y = "ih/2-(ih/zoom/2)"
+    if preset == "zoom_in":
+        z = "min(zoom+0.0008,1.15)"
+        x, y = center_x, center_y
+    elif preset == "zoom_out":
+        z = "if(eq(on,0),1.15,max(1.0,zoom-0.0008))"
+        x, y = center_x, center_y
+    elif preset in {"pan_left", "pan_right"}:
+        z = "1.12"
+        direction = "on" if preset == "pan_left" else f"({frames}-on)"
+        x, y = f"(iw-iw/zoom)*{direction}/{frames}", center_y
+    else:
+        return ""
+    return f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={width}x{height}:fps={fps}"
+
+
 def segment_command(ffmpeg: str, shot: dict, output: Path, fps: int) -> list[str]:
     source = shot["localPath"]
     video_filter = shot["videoFilter"]
     duration = float(shot["durationSec"])
+    use_ken_burns = shot["kind"] == "image" and shot.get("kenBurns") in {"zoom_in", "zoom_out", "pan_left", "pan_right"}
+    if use_ken_burns:
+        video_filter += "," + ken_burns_filter(shot["kenBurns"], max(1, round(duration * fps)), int(shot.get("width") or 1080), int(shot.get("height") or 1920), fps)
     if LOOK_FILTERS.get(shot.get("look")):
         video_filter += "," + LOOK_FILTERS[shot["look"]]
     if shot["kind"] == "video" and abs(float(shot.get("speed") or 1.0) - 1.0) > 0.001:
@@ -43,7 +65,7 @@ def segment_command(ffmpeg: str, shot: dict, output: Path, fps: int) -> list[str
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-pix_fmt", "yuv420p", str(output),
     ]
-    if shot["kind"] == "image":
+    if shot["kind"] == "image" and not use_ken_burns:
         return [ffmpeg, "-y", "-loop", "1", "-i", source, "-t", str(shot["durationSec"])] + common[4:]
     trim_start = float(shot.get("trimStart") or 0)
     if trim_start > 0:
