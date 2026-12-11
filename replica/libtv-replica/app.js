@@ -2981,6 +2981,10 @@ document.querySelector('[data-action="upload"]').addEventListener('click', () =>
 document.querySelector('[data-action="skills"]').addEventListener('click', openSkills);
 document.querySelector('[data-action="tools"]')?.addEventListener('click', openMoreMenu);
 document.querySelectorAll('[data-action="login"]').forEach((button) => button.addEventListener('click', openLogin));
+document.querySelectorAll('[data-home-activity]').forEach((link) => link.addEventListener('click', (event) => {
+  event.preventDefault();
+  navigatePublicPage('activity-detail', true, Number(link.dataset.homeActivity));
+}));
 document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', (event) => {
   event.preventDefault();
   runAction(button.dataset.view);
