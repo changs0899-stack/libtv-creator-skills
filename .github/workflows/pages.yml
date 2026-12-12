@@ -1,6 +1,6 @@
 name: Deploy Beymo studio to GitHub Pages
 
-# Publishes only the user's own Framecraft/Beymo studio.
+# Publishes only the user's own Beymo homepage (/beymo/) and Framecraft studio (/studio/).
 # The LibTV replica under replica/libtv-replica stays in the repo for reference
 # and is NOT published (third-party brand, tutorials and artwork).
 
@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - 'replica/libtv-replica/libtv-studio/**'
+      - 'replica/libtv-replica/beymo/**'
       - 'replica/libtv-replica/STUDIO-PRODUCTION-STANDARD.md'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -36,13 +37,15 @@ jobs:
           # Do not publish third-party tutorial text
           sed -i '/academy-articles\.js/d' _site/studio/index.html
           cp replica/libtv-replica/STUDIO-PRODUCTION-STANDARD.md _site/
+          mkdir -p _site/beymo
+          cp -r replica/libtv-replica/beymo/. _site/beymo/
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <html lang="zh-Hans"><head><meta charset="utf-8">
           <title>Beymo Creator Studio</title>
-          <meta http-equiv="refresh" content="0; url=studio/">
-          <link rel="canonical" href="studio/">
-          </head><body><a href="studio/">Beymo Creator Studio</a></body></html>
+          <meta http-equiv="refresh" content="0; url=beymo/">
+          <link rel="canonical" href="beymo/">
+          </head><body><a href="beymo/">Beymo</a> · <a href="studio/">Studio</a></body></html>
           HTML
           cp _site/index.html _site/404.html
           touch _site/.nojekyll

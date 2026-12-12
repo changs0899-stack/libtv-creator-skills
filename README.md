@@ -2,7 +2,8 @@
 
 ## 公开演示
 
-- Beymo 制作台（Framecraft Studio）：<https://changs0899-stack.github.io/beymo-creator-skills/>
+- Beymo 主页：<https://changs0899-stack.github.io/beymo-creator-skills/beymo/>
+- Beymo 制作台（Framecraft Studio）：<https://changs0899-stack.github.io/beymo-creator-skills/studio/>
 - 复刻源码目录：[`replica/libtv-replica`](replica/libtv-replica/)
 
 GitHub Pages 提供静态浏览、学院进度、浏览器项目/资产和技能导入。SQLite、任务队列、TTS、Seed-VC、订单和完整备份需运行 `python -m server.app` 与 `python -m server.worker --loop`，或使用 Docker。
