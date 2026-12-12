@@ -1,6 +1,6 @@
 {
   "_note": "20秒分段接龙长镜头：泰国女孩第一次在俄罗斯小镇看雪。image 换成你生成好的首帧图（URL 或 /api/artifacts/xxx.png）。运行：python -m server.chain examples/chain-snow-russia.json --out snow.mp4",
-  "image": "REPLACE_WITH_FIRST_FRAME_URL",
+  "image": "https://v3b.fal.media/files/b/0ab61e09/BA6IHHXlLynuvr8_N-DXy_bbOoqj84.png",
   "model": "fal-ai/kling-video/v2.1/standard/image-to-video",
   "segments": [
     {"seconds": 5, "prompt": "镜头缓慢从女孩眼睛的极近特写向后拉远，逐渐揭示她完整的面部和红色围巾，女孩缓慢抬头望向天空，眼睛睁大，嘴巴微微张开，雪花持续缓缓飘落。动作连贯顺畅，画面稳定，不跳帧，人物面部不变形"},
