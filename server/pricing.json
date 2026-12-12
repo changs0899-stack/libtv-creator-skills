@@ -2,6 +2,7 @@
   "_note": "Cost estimates in CREDITS (1 credit ≈ 0.01 USD). Edit to match your provider invoices; override path with STUDIO_PRICING.",
   "image.generate": {"default": 4, "fal-ai/nano-banana-2.1": 4, "comfyui": 0},
   "video.generate": {"default_per_second": 10, "comfyui_per_second": 0},
+  "video.chain": {"default_per_second": 10},
   "tts.speak": {"default_per_second": 0},
   "seedvc.convert": {"default_per_second": 0},
   "render.timeline": {"default": 0}
