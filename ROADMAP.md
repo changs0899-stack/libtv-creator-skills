@@ -2,7 +2,7 @@
 
 ## 阶段验收 · 2026-12-09
 
-- 仓库已公开并启用 GitHub Pages：<https://changs0899-stack.github.io/libtv-creator-skills/>；约 273 个文件、16 个技能包。
+- 仓库已公开并启用 GitHub Pages：<https://changs0899-stack.github.io/beymo-creator-skills/>；约 273 个文件、16 个技能包。
 - 25 项后端/worker 测试通过；完整 Chrome E2E 通过，覆盖公开内容、会员、作者页、任务与 Provider、技能中心、学院、中英泰切换、静态模式任务/订单、导演台六镜生成/审阅/筛选、Framecraft 分镜导入。
 - 本地制作闭环：项目/分镜、CSV/SRT/EDL/审阅报告、统一 project.json 往返、Framecraft brief、批量图像/视频任务草稿、Provider 注册与分发、FAL 图像执行/归档、图片版本、镜头回写、人工审阅、重试/取消/成本、完整备份。
 - 尚未实测：真实视频 Provider 生成、FAL 计费生成、LibTV 账号/报名/官方云目录、真实支付、Docker 镜像构建（本机无 daemon）、长文多语审校。上述项均保留状态与接口，未将计划写成成功结果。

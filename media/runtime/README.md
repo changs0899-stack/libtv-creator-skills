@@ -1,7 +1,7 @@
 # LibTV Studio · public runtime media
 
 Public media for the 《ประตูข้างหลัง》 (Bangkok door) example in
-[libtv-creator-skills](https://github.com/changs0899-stack/libtv-creator-skills):
+[beymo-creator-skills](https://github.com/changs0899-stack/beymo-creator-skills):
 storyboard frames, QA checks, contact sheets, preview GIFs and **silent** clips / timelines (v1, v2).
 
 **Not included (kept private):** all narration, voice and mix audio, the two narrated films

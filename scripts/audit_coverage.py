@@ -107,8 +107,8 @@ def main() -> int:
             functional["ui"] = run_suite("ui", SUITES["ui"])
     report = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "publicRepository": "changs0899-stack/libtv-creator-skills",
-        "pages": "https://changs0899-stack.github.io/libtv-creator-skills/",
+        "publicRepository": "changs0899-stack/beymo-creator-skills",
+        "pages": "https://changs0899-stack.github.io/beymo-creator-skills/",
         "skills": skills,
         "codeMarkers": results,
         "implemented": sum(results.values()),

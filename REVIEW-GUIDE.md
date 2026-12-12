@@ -2,11 +2,8 @@
 
 ## 在线审查
 
-- 公开站点：<https://changs0899-stack.github.io/libtv-creator-skills/>
-- 活动：<https://changs0899-stack.github.io/libtv-creator-skills/activity>
-- 学院：<https://changs0899-stack.github.io/libtv-creator-skills/academy>
-- 桌面端：<https://changs0899-stack.github.io/libtv-creator-skills/desktop>
-- 3D-BOX：<https://changs0899-stack.github.io/libtv-creator-skills/3d-box>
+- 公开站点（Beymo 制作台）：<https://changs0899-stack.github.io/beymo-creator-skills/>
+- LibTV 复刻仅保留在仓库 `replica/libtv-replica/` 供本地参考，不再发布为公开网站；本地查看方法见下方“本地启动”。
 
 线上为静态版本，使用公开内容快照和浏览器本地存储；任务 worker、SQLite、FFmpeg、AI Editor 文件桥接需要本地服务。
 

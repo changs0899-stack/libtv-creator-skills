@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="https://changs0899-stack.github.io/libtv-creator-skills")
+    ap.add_argument("--base", default="https://changs0899-stack.github.io/beymo-creator-skills")
     ap.add_argument("--chrome", default=r"C:\Program Files\Google\Chrome\Application\chrome.exe")
     ap.add_argument("--out", default="")
     args = ap.parse_args()

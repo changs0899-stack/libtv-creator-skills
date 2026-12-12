@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "libtv-creator-skills"
+name = "beymo-creator-skills"
 version = "0.4.0"
 description = "Reusable AI video/song skills with an offline skill router and project scaffolder"
 readme = "README.md"

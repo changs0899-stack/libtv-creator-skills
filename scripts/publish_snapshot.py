@@ -63,7 +63,7 @@ def collect() -> list[tuple[Path, str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", default="changs0899-stack/libtv-creator-skills")
+    ap.add_argument("--repo", default="changs0899-stack/beymo-creator-skills")
     ap.add_argument("--tag", default="studio-snapshot-20261204")
     ap.add_argument("--title", default="Thai studio workspace snapshot 2026-12-04")
     args = ap.parse_args()

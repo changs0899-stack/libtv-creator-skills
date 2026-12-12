@@ -61,5 +61,5 @@ LibTV 单文件可直接使用五段正文；文件夹模式必须在根目录�
 ## 同步
 
 ```bash
-python scripts/sync_github.py --owner YOUR_GITHUB_USER --repo libtv-creator-skills
+python scripts/sync_github.py --owner YOUR_GITHUB_USER --repo beymo-creator-skills
 ```

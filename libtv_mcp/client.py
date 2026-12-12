@@ -53,7 +53,7 @@ class LibTVMCPClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "User-Agent": "libtv-creator-skills/0.1",
+            "User-Agent": "beymo-creator-skills/0.1",
         }
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
@@ -128,7 +128,7 @@ class LibTVMCPClient:
         result = self.request("initialize", {
             "protocolVersion": "2025-06-18",
             "capabilities": {},
-            "clientInfo": {"name": "libtv-creator-skills", "version": "0.1.0"},
+            "clientInfo": {"name": "beymo-creator-skills", "version": "0.1.0"},
         })
         self.server_info = result.get("serverInfo")
         # notifications/initialized has no id and no response body.
@@ -160,7 +160,7 @@ class LibTVMCPClient:
         headers = {
             "Authorization": f"Bearer {self.token}",
             "Mcp-Session-Id": self.session_id,
-            "User-Agent": "libtv-creator-skills/0.1",
+            "User-Agent": "beymo-creator-skills/0.1",
         }
         req = urllib.request.Request(self.url, method="DELETE", headers=headers)
         try:

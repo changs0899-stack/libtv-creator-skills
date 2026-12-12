@@ -29,7 +29,7 @@ DEFAULT_SCOPES = [
 
 
 def _get_json(url: str) -> dict[str, Any]:
-    req = urllib.request.Request(url, headers={"User-Agent": "libtv-creator-skills/0.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "beymo-creator-skills/0.1"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
 
@@ -39,7 +39,7 @@ def _post_form(url: str, data: dict[str, str]) -> dict[str, Any]:
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "Content-Type": "application/x-www-form-urlencoded",
         "Accept": "application/json",
-        "User-Agent": "libtv-creator-skills/0.1",
+        "User-Agent": "beymo-creator-skills/0.1",
     })
     try:
         with urllib.request.urlopen(req, timeout=45) as r:

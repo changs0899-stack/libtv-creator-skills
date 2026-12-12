@@ -2,8 +2,7 @@
 
 ## 公开演示
 
-- LibTV 复刻与公开内容：<https://changs0899-stack.github.io/libtv-creator-skills/>
-- 一体化制作台 Framecraft Studio：<https://changs0899-stack.github.io/libtv-creator-skills/libtv-studio/index.html>
+- Beymo 制作台（Framecraft Studio）：<https://changs0899-stack.github.io/beymo-creator-skills/>
 - 复刻源码目录：[`replica/libtv-replica`](replica/libtv-replica/)
 
 GitHub Pages 提供静态浏览、学院进度、浏览器项目/资产和技能导入。SQLite、任务队列、TTS、Seed-VC、订单和完整备份需运行 `python -m server.app` 与 `python -m server.worker --loop`，或使用 Docker。
@@ -146,7 +145,7 @@ python -m libtv_mcp.cli export-tools --out generated
 ## 同步到 GitHub
 
 ```bash
-python scripts/sync_github.py --owner YOUR_GITHUB_USER --repo libtv-creator-skills
+python scripts/sync_github.py --owner YOUR_GITHUB_USER --repo beymo-creator-skills
 ```
 
 同步只上传代码、技能和文本示例，自动排除 token、媒体文件、缓存与密钥。
@@ -156,7 +155,7 @@ python scripts/sync_github.py --owner YOUR_GITHUB_USER --repo libtv-creator-skil
 日常修改技能、提示词、代码、字幕和 QA 后：
 
 ```bash
-python scripts/sync_github.py --owner changs0899-stack --repo libtv-creator-skills
+python scripts/sync_github.py --owner changs0899-stack --repo beymo-creator-skills
 ```
 
 里程碑版本把 MP4、WAV、关键帧和素材署名打成 ZIP，上传到私有仓库的 Pre-release：

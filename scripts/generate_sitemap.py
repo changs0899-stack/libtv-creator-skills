@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "replica" / "libtv-replica"
-BASE = "https://changs0899-stack.github.io/libtv-creator-skills"
+BASE = "https://changs0899-stack.github.io/beymo-creator-skills"
 
 app = (WEB / "app.js").read_text(encoding="utf-8")
 match = re.search(r"const activityIds = \[([0-9,]+)\]", app)

@@ -33,7 +33,7 @@ def find_gh() -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--owner", default=None)
-    ap.add_argument("--repo", default="libtv-creator-skills")
+    ap.add_argument("--repo", default="beymo-creator-skills")
     ap.add_argument("--branch", default="main")
     ap.add_argument("--root", default=".")
     args = ap.parse_args()

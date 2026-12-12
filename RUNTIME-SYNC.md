@@ -27,11 +27,11 @@ python scripts/sync_runtime.py --push
 
 ## 恢复
 
-将私有仓库中的目录按相对路径复制回 `libtv-creator-skills`，例如：
+将私有仓库中的目录按相对路径复制回 `beymo-creator-skills`，例如：
 
 ```bash
-cp -R examples /path/to/libtv-creator-skills/
-cp -R server/data /path/to/libtv-creator-skills/server/
+cp -R examples /path/to/beymo-creator-skills/
+cp -R server/data /path/to/beymo-creator-skills/server/
 ```
 
 该私有仓库可能包含本地项目路径、声音参考和生成历史，请勿改为公开。
