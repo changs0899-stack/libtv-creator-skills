@@ -89,6 +89,11 @@ class StudioServerTests(unittest.TestCase):
         status, body, ctype = self.request("/academy")
         self.assertEqual(status, 200)
         self.assertIn("text/html", ctype)
+        for route, marker in (("/beymo/", "beymo"), ("/libtv-studio/", "Framecraft Studio")):
+            status, body, ctype = self.request(route)
+            self.assertEqual(status, 200, route)
+            self.assertIn("text/html", ctype)
+            self.assertIn(marker, body)
 
     def test_progress_roundtrip(self):
         status, body, _ = self.request("/api/academy/progress", "POST", {"articleId": "a1", "done": True})

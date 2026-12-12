@@ -721,7 +721,9 @@ class StudioHandler(BaseHTTPRequestHandler):
     def _serve_static(self, path: str):
         root = self.static_root.resolve()
         candidate = (root / path.lstrip("/")).resolve()
-        if path == "/" or not Path(path).suffix:
+        if candidate.is_dir():
+            candidate = candidate / "index.html"
+        elif path == "/" or not Path(path).suffix:
             candidate = root / "index.html"
         if not candidate.is_relative_to(root) or not candidate.is_file():
             self.send_error(404)

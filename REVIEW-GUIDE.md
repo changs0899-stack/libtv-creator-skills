@@ -2,7 +2,9 @@
 
 ## 在线审查
 
-- 公开站点（Beymo 制作台）：<https://changs0899-stack.github.io/beymo-creator-skills/>
+- Beymo 主页：<https://changs0899-stack.github.io/beymo-creator-skills/beymo/>
+- Framecraft Studio：<https://changs0899-stack.github.io/beymo-creator-skills/studio/>
+- 根入口：<https://changs0899-stack.github.io/beymo-creator-skills/>
 - LibTV 复刻仅保留在仓库 `replica/libtv-replica/` 供本地参考，不再发布为公开网站；本地查看方法见下方“本地启动”。
 
 线上为静态版本，使用公开内容快照和浏览器本地存储；任务 worker、SQLite、FFmpeg、AI Editor 文件桥接需要本地服务。
@@ -14,7 +16,13 @@ python -m pip install -r requirements.txt
 python -m server.app
 ```
 
-默认地址为 `http://127.0.0.1:8787`。FFmpeg 不在 PATH 时设置 `FFMPEG_PATH` 为本机 ffmpeg 可执行文件；渲染还需要 ffprobe 的完整验收脚本可在 CI 环境运行。
+默认地址为 `http://127.0.0.1:8787`：
+
+- Beymo：`http://127.0.0.1:8787/beymo/`
+- Studio：`http://127.0.0.1:8787/libtv-studio/`
+- LibTV 参考复刻：`http://127.0.0.1:8787/`
+
+FFmpeg 不在 PATH 时设置 `FFMPEG_PATH` 为本机 ffmpeg 可执行文件；渲染还需要 ffprobe 的完整验收脚本可在 CI 环境运行。
 
 ## 建议检查路径
 
@@ -29,7 +37,8 @@ python -m server.app
 ## 已验证
 
 - 59 项后端/worker 测试。
-- CI 的完整服务端/FFmpeg pipeline 与真实浏览器 E2E。
+- 最新本地真实浏览器 UI E2E：13/13 步通过，包含 SRT/EDL/CSV、渲染回写、成片播放、ZIP 发布包、指标导入和 390px 弹窗。
+- Beymo 视频实测可播放；本地 `/beymo/`、`/libtv-studio/` 目录索引可访问。
 - 524 条公开 Feed、20 份活动规则、15 篇学院文章、16 个技能、3 个桌面安装包。
 - 真实图片调色/转场/字幕渲染和双轨音频淡化混音。
 - 线上 Pages 冒烟、390px 弹窗与多档平板/桌面宽度检查。
