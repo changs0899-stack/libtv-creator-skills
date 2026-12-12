@@ -253,6 +253,11 @@ def run_task(task: dict, db_path: Path | None = None) -> dict:
         if provider == "fal":
             return run_fal_video(payload, task["id"])
         raise ValueError(f"video.generate needs provider fal or comfyui, got {provider!r}")
+    if task["kind"] == "video.chain":
+        if (payload.get("provider") or "fal") != "fal":
+            raise ValueError("video.chain currently supports provider fal only")
+        from .chain import run_chain
+        return run_chain(payload, task["id"], ARTIFACT_DIR, run_fal_video)
     if task["kind"] != "tts.speak":
         raise ValueError(f"unsupported task kind: {task['kind']}")
     text = str(payload.get("text") or "").strip()
@@ -375,7 +380,7 @@ def run_once(db_path: Path = DEFAULT_DB):
         updated = update_task(db_path, task["id"], "completed", result=result, cost=cost)
         if task["kind"] == "image.generate":
             link_image_to_project(db_path, task, result)
-        elif task["kind"] == "video.generate":
+        elif task["kind"] in {"video.generate", "video.chain"}:
             link_video_to_project(db_path, task, result)
         elif task["kind"] == "render.timeline":
             link_render_to_project(db_path, task, result)

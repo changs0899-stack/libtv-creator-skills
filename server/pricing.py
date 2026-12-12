@@ -25,7 +25,7 @@ def estimate_cost(kind: str, payload: dict, result: dict, table: dict | None = N
         unit = prices.get(model, prices.get(provider, prices.get("default", 0)))
         count = len(result.get("artifacts") or result.get("images") or []) or 1
         return round(float(unit) * count, 4)
-    if kind in {"video.generate", "tts.speak", "seedvc.convert"}:
+    if kind in {"video.generate", "video.chain", "tts.speak", "seedvc.convert"}:
         unit = prices.get(f"{model}_per_second", prices.get(f"{provider}_per_second",
                           prices.get("default_per_second", 0)))
         seconds = float(result.get("seconds") or result.get("durationSec") or payload.get("seconds") or 0)

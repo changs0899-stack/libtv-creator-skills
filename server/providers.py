@@ -16,7 +16,7 @@ def provider_status() -> dict:
     providers = [
         {
             "id": "fal", "label": "FAL", "configured": fal_configured,
-            "kinds": ["image.generate", "video.generate"],
+            "kinds": ["image.generate", "video.generate", "video.chain"],
             "models": ["nano-banana-2.1", "seedream-5-pro", "gpt-image-2.5-flare"],
             "executable": True,
             "note": "key present; billing and model access are verified only on execution",
