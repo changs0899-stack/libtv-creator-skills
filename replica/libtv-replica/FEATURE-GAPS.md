@@ -1,5 +1,12 @@
 # 功能覆盖与待补清单
 
+## 2026-12-12 付费视频真实验收
+
+- FAL Key 已从 Windows 用户环境解析；Kling v2.1 image-to-video 真实任务 `task_837c6fd28d47444d` 经 API → worker → FAL → artifacts 全链路完成。
+- 生成 5.04 秒 H.264 MP4，17,965,307 bytes，浏览器 `readyState=4`、无解码错误。
+- 修复 FAL 状态轮询瞬时超时和 Windows CDN 证书下载问题；新增轮询重试测试。FFMPEG_PATH 已配置，API 与 worker 正在运行。
+- VoiceStudio `:3900` 当前未启动，因此 TTS 本地配音暂不可用；不影响本次视频生成与 FFmpeg 渲染链路。
+
 ## 2026-12-12 全量复检
 
 - 最新远程已将公开 Pages 调整为 Beymo 主页 + Framecraft Studio，LibTV 仅保留本地参考。
